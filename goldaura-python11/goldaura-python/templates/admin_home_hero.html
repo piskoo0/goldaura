@@ -256,11 +256,11 @@
         <div>
           <span class="eyebrow">Administration Hero</span>
           <h1 style="margin:0; color:#f4eedf;">Modifier le Hero d'accueil</h1>
-          <p class="hero-editor-notice">Organisation claire, sections logiques et aperÃ§u dynamique en direct.</p>
+          <p class="hero-editor-notice">Organisation claire, sections logiques et aperçu dynamique en direct.</p>
         </div>
         <div class="editor-actions">
           <button class="btn btn-gold" type="submit" form="hero-form">Enregistrer</button>
-          <button class="btn btn-ghost" type="submit" form="hero-form" name="action" value="reset_hero_defaults">RÃ©initialiser</button>
+          <button class="btn btn-ghost" type="submit" form="hero-form" name="action" value="reset_hero_defaults">Réinitialiser</button>
         </div>
       </div>
 
@@ -268,7 +268,7 @@
         <div class="hero-section-card">
           <span class="section-title">Contenu textuel</span>
           <div class="hero-field">
-            <label for="eyebrow">Ã‰tiquette supÃ©rieure</label>
+            <label for="eyebrow">Étiquette supérieure</label>
             <input id="eyebrow" name="eyebrow" type="text" value="{{ hero.eyebrow }}" placeholder="Collection 2026" />
           </div>
           <div class="hero-field">
@@ -276,7 +276,7 @@
             <input id="headline" name="headline" type="text" value="{{ hero.headline }}" required />
           </div>
           <div class="hero-field">
-            <label for="highlight">Texte en Ã©vidence</label>
+            <label for="highlight">Texte en évidence</label>
             <input id="highlight" name="highlight" type="text" value="{{ hero.highlight }}" />
           </div>
           <div class="hero-field">
@@ -286,19 +286,19 @@
         </div>
 
         <div class="hero-section-card">
-          <span class="section-title">MÃ©dia de fond</span>
+          <span class="section-title">Média de fond</span>
           <div class="hero-field">
-            <label for="media_url">URL image, vidÃ©o ou lien YouTube</label>
-            <input id="media_url" name="media_url" type="text" value="{{ hero.background_video_url or hero.background_url or '' }}" placeholder="URL image, vidÃ©o ou lien YouTube..." />
+            <label for="media_url">URL image, vidéo ou lien YouTube</label>
+            <input id="media_url" name="media_url" type="text" value="{{ hero.background_video_url or hero.background_url or '' }}" placeholder="URL image, vidéo ou lien YouTube..." />
           </div>
           <div class="hero-field hero-upload-field">
-            <label for="media_file_video">Uploader une vidÃ©o MP4</label>
+            <label for="media_file_video">Uploader une vidéo MP4</label>
             <div class="upload-button-row">
-              <button type="button" id="uploadVideoButton" class="btn btn-secondary">Uploader une vidÃ©o</button>
+              <button type="button" id="uploadVideoButton" class="btn btn-secondary">Uploader une vidéo</button>
             </div>
             <input id="media_file_video" name="media_file_video" type="file" accept="video/mp4" style="display:none;" />
           </div>
-          <p class="hero-editor-notice">La vidÃ©o uploadÃ©e remplace l'image de fond et joue en autoplay, muet, en boucle, plein Ã©cran.</p>
+          <p class="hero-editor-notice">La vidéo uploadée remplace l'image de fond et joue en autoplay, muet, en boucle, plein écran.</p>
         </div>
 
         <div class="hero-section-card">
@@ -312,7 +312,7 @@
             </select>
           </div>
           <div class="hero-field">
-            <div class="range-label"><span>OpacitÃ© du masque</span><span id="opacityValue">{{ hero.overlay_opacity or 30 }}%</span></div>
+            <div class="range-label"><span>Opacité du masque</span><span id="opacityValue">{{ hero.overlay_opacity or 30 }}%</span></div>
             <input id="overlay_opacity" name="overlay_opacity" type="range" min="0" max="100" value="{{ hero.overlay_opacity or 30 }}" />
           </div>
           <div class="hero-field">
@@ -338,7 +338,7 @@
             <select id="text_transform" name="text_transform">
               <option value="none" {% if hero.text_transform == 'none' %}selected{% endif %}>Normal</option>
               <option value="uppercase" {% if hero.text_transform == 'uppercase' %}selected{% endif %}>Majuscules</option>
-              <option value="capitalize" {% if hero.text_transform == 'capitalize' %}selected{% endif %}>CapitalisÃ©</option>
+              <option value="capitalize" {% if hero.text_transform == 'capitalize' %}selected{% endif %}>Capitalisé</option>
             </select>
           </div>
         </div>
@@ -348,10 +348,10 @@
     <div class="hero-preview-panel">
       <div class="hero-preview-top">
         <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-          <span class="badge"><i class="bi bi-eye-fill"></i> AperÃ§u live</span>
+          <span class="badge"><i class="bi bi-eye-fill"></i> Aperçu live</span>
           <a class="btn btn-ghost btn-sm" href="{{ url_for('index') }}" target="_blank" rel="noopener">Voir la page</a>
         </div>
-        <div class="hero-editor-notice">Toutes les modifications sont visibles immÃ©diatement.</div>
+        <div class="hero-editor-notice">Toutes les modifications sont visibles immédiatement.</div>
       </div>
       <div class="hero-preview-card">
         <div id="heroVisual" class="hero-visual" style="{% if hero.background_url %}background-image: url('{{ hero.background_url }}');{% else %}background: linear-gradient(135deg, rgba(18,18,18,0.98), rgba(30,30,30,0.95));{% endif %}">
@@ -362,9 +362,9 @@
           <div id="heroOverlay" class="hero-overlay" style="background: rgba(0,0,0,{{ (hero.overlay_opacity or 30) / 100 }});"></div>
           <div id="heroCopy" class="hero-copy" data-position="{{ hero.text_position or 'center' }}" style="--hero-text-color: {{ hero.text_color or '#ffffff' }}; --hero-transform: {{ hero.text_transform or 'none' }};">
             <span id="previewEyebrow" class="eyebrow">{{ hero.eyebrow or 'Collection 2026' }}</span>
-            <h1 id="previewHeadline">{{ hero.headline or 'GOLD Aura â€” L\'Ã‰lÃ©gance dorÃ©e' }}</h1>
+            <h1 id="previewHeadline">{{ hero.headline or 'GOLD Aura — L\'Élégance dorée' }}</h1>
             {% if hero.highlight %}<div id="previewHighlight" class="hero-highlight">{{ hero.highlight }}</div>{% else %}<div id="previewHighlight" class="hero-highlight"></div>{% endif %}
-            <p id="previewSubheadline">{{ hero.subheadline or 'DÃ©couvrez nos crÃ©ations de parfumerie et cosmÃ©tiques de prestige.' }}</p>
+            <p id="previewSubheadline">{{ hero.subheadline or 'Découvrez nos créations de parfumerie et cosmétiques de prestige.' }}</p>
           </div>
         </div>
       </div>
@@ -424,9 +424,9 @@
       });
 
       preview.eyebrow.textContent = values.eyebrow || 'Collection 2026';
-      preview.headline.textContent = values.headline || 'GOLD Aura â€” L\'Ã‰lÃ©gance dorÃ©e';
+      preview.headline.textContent = values.headline || 'GOLD Aura — L\'Élégance dorée';
       preview.highlight.textContent = values.highlight || '';
-      preview.subheadline.textContent = values.subheadline || 'DÃ©couvrez nos crÃ©ations de parfumerie et cosmÃ©tiques de prestige.';
+      preview.subheadline.textContent = values.subheadline || 'Découvrez nos créations de parfumerie et cosmétiques de prestige.';
       preview.copy.dataset.position = values.text_position || 'center';
       preview.copy.style.setProperty('--hero-text-color', values.text_color || '#ffffff');
       preview.copy.style.setProperty('--hero-button-color', values.button_color || '#c9a84c');

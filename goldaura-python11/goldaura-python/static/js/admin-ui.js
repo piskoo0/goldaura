@@ -57,31 +57,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Sticky Save: clone primary save button to a small sticky bar when original is out of view
-  const formActions = document.querySelectorAll('.form-actions, .admin-header .admin-actions');
-  formActions.forEach(function(actions){
-    const saveBtn = actions.querySelector('.btn-gold, .btn-primary');
-    if(!saveBtn) return;
-    const stickyBar = document.createElement('div');
-    stickyBar.className = 'admin-save-sticky';
-    stickyBar.style.display = 'none';
-    const clone = saveBtn.cloneNode(true);
-    clone.addEventListener('click', function(){ saveBtn.click(); });
-    stickyBar.appendChild(clone);
-    document.body.appendChild(stickyBar);
-
-    const observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.intersectionRatio < 1){
-          stickyBar.style.display = 'flex';
-        } else {
-          stickyBar.style.display = 'none';
-        }
-      });
-    }, { threshold: [1] });
-    observer.observe(saveBtn);
-  });
-
   // small UX: animate cards into view
   document.querySelectorAll('.admin-content .admin-page > *').forEach(function(el, idx){
     el.style.animation = 'fadeIn .28s ease var(--delay, 0ms) both';

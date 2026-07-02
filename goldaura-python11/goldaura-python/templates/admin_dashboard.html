@@ -1,5 +1,5 @@
 ﻿{% extends "admin_base.html" %}
-{% block title %}Dashboard â€” GOLD Aura{% endblock %}
+{% block title %}Dashboard — GOLD Aura{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
 {% block sidebar_active %}dashboard{% endblock %}
 
@@ -8,7 +8,7 @@
   <!-- HEADER -->
   <div class="dashboard-header">
     <div class="header-left">
-      <h1 class="header-greeting">Bonjour, <strong>{{ current_admin['username'] or current_admin['full_name'] or 'Admin' }}</strong> ðŸ‘‹</h1>
+      <h1 class="header-greeting">Bonjour, <strong>{{ current_admin['username'] or current_admin['full_name'] or 'Admin' }}</strong> </h1>
       <p class="header-subtitle">Tableau de bord</p>
     </div>
     
@@ -20,33 +20,33 @@
         </div>
         <div class="meta-divider"></div>
         <div class="meta-item">
-          <span class="meta-label">DerniÃ¨re sync</span>
-          <span class="meta-value">Ã€ l'instant</span>
+          <span class="meta-label">Dernière sync</span>
+          <span class="meta-value">À l'instant</span>
         </div>
       </div>
-      <button class="btn-refresh" title="Actualiser les donnÃ©es">â†»</button>
+      <button class="btn-refresh" title="Actualiser les données">↻</button>
     </div>
   </div>
 
   <!-- SEARCH BAR -->
   <div class="dashboard-search">
     <input type="search" placeholder="Rechercher produits, commandes, clients..." aria-label="Recherche globale" class="search-input">
-    <span class="search-icon">ðŸ”</span>
+    <span class="search-icon"></span>
   </div>
 
   <!-- STATS GRID - 4 columns -->
   <div class="stats-grid">
     <div class="stat-card stat-card--revenue">
-      <div class="stat-icon">ðŸ’°</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Chiffre d'affaires</p>
         <p class="stat-value">{{ total_revenue|MAD }}</p>
-        <p class="stat-change positive">+12% vs pÃ©riode prÃ©cÃ©dente</p>
+        <p class="stat-change positive">+12% vs période précédente</p>
       </div>
     </div>
 
     <div class="stat-card stat-card--orders">
-      <div class="stat-icon">ðŸ“¦</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Commandes</p>
         <p class="stat-value">{{ total_orders }}</p>
@@ -55,7 +55,7 @@
     </div>
 
     <div class="stat-card stat-card--customers">
-      <div class="stat-icon">ðŸ‘¥</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Clients</p>
         <p class="stat-value">{{ total_customers }}</p>
@@ -64,7 +64,7 @@
     </div>
 
     <div class="stat-card stat-card--products">
-      <div class="stat-icon">ðŸ›</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Produits</p>
         <p class="stat-value">{{ total_products }}</p>
@@ -73,16 +73,16 @@
     </div>
 
     <div class="stat-card stat-card--categories">
-      <div class="stat-icon">ðŸ“‚</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
-        <p class="stat-label">CatÃ©gories</p>
+        <p class="stat-label">Catégories</p>
         <p class="stat-value">{{ total_categories }}</p>
-        <p class="stat-change neutral">Bien organisÃ©</p>
+        <p class="stat-change neutral">Bien organisé</p>
       </div>
     </div>
 
     <div class="stat-card stat-card--shipping">
-      <div class="stat-icon">ðŸšš</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Livraisons</p>
         <p class="stat-value">{{ delivered_orders }}</p>
@@ -91,20 +91,20 @@
     </div>
 
     <div class="stat-card stat-card--stock">
-      <div class="stat-icon">âš </div>
+      <div class="stat-icon">!</div>
       <div class="stat-content">
         <p class="stat-label">Stock faible</p>
         <p class="stat-value">{{ low_stock_products|length }}</p>
-        <p class="stat-change negative">Ã€ rÃ©approvisionner</p>
+        <p class="stat-change negative">À réapprovisionner</p>
       </div>
     </div>
 
     <div class="stat-card stat-card--favorites">
-      <div class="stat-icon">â­</div>
+      <div class="stat-icon"></div>
       <div class="stat-content">
         <p class="stat-label">Favoris</p>
         <p class="stat-value">{{ total_favorites }}</p>
-        <p class="stat-change neutral">Produits aimÃ©s</p>
+        <p class="stat-change neutral">Produits aimés</p>
       </div>
     </div>
   </div>
@@ -116,7 +116,7 @@
       <div class="card-header">
         <div>
           <h2 class="card-title">Chiffre d'affaires</h2>
-          <p class="card-subtitle">Ã‰volution quotidienne</p>
+          <p class="card-subtitle">Évolution quotidienne</p>
         </div>
         <div class="card-controls">
           <button class="btn-period {% if period == 'today' %}active{% endif %}" data-period="today">Aujourd'hui</button>
@@ -164,10 +164,10 @@
     <section class="card card-full">
       <div class="card-header">
         <div>
-          <h2 class="card-title">DerniÃ¨res commandes</h2>
-          <p class="card-subtitle">5 derniÃ¨res transactions</p>
+          <h2 class="card-title">Dernières commandes</h2>
+          <p class="card-subtitle">5 dernières transactions</p>
         </div>
-        <a href="{{ url_for('history') }}" class="btn-link">Voir tout â†’</a>
+        <a href="{{ url_for('history') }}" class="btn-link">Voir tout →</a>
       </div>
       {% if recent_orders %}
       <div class="table-compact">
@@ -182,7 +182,7 @@
           {% for order in recent_orders[:5] %}
           <div class="table-row">
             <div class="col-order"><strong>#{{ order['id'] }}</strong></div>
-            <div class="col-client">{{ order['user_username'] or order['full_name'] or 'InvitÃ©' }}</div>
+            <div class="col-client">{{ order['user_username'] or order['full_name'] or 'Invité' }}</div>
             <div class="col-amount">{{ order['total_eur']|MAD }}</div>
             <div class="col-status"><span class="badge badge-{{ order['status']|lower|replace(' ', '-') }}">{{ order['status'] }}</span></div>
             <div class="col-date">{{ order['created_at'][:10] }}</div>
@@ -208,9 +208,9 @@
           <div class="item-badge">{{ loop.index }}</div>
           <div class="item-info">
             <strong>{{ product['name'] }}</strong>
-            <p>{{ product['units_sold'] }} unitÃ©s â€¢ {{ product['revenue']|MAD }}</p>
+            <p>{{ product['units_sold'] }} unités • {{ product['revenue']|MAD }}</p>
           </div>
-          <div class="item-meta">ðŸ“ˆ</div>
+          <div class="item-meta"></div>
         </div>
         {% endfor %}
       </div>
@@ -223,23 +223,23 @@
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">Stock faible</h2>
-        <p class="card-subtitle">Ã€ rÃ©approvisionner</p>
+        <p class="card-subtitle">À réapprovisionner</p>
       </div>
       {% if low_stock_products %}
       <div class="list-stack">
         {% for product in low_stock_products[:5] %}
         <div class="list-item">
-          <div class="item-badge warning">âš </div>
+          <div class="item-badge warning">!</div>
           <div class="item-info">
             <strong>{{ product['name'] }}</strong>
-            <p>{{ product['stock'] }} unitÃ©(s) restante(s)</p>
+            <p>{{ product['stock'] }} unité(s) restante(s)</p>
           </div>
           <div class="item-meta">{{ product['stock'] }}</div>
         </div>
         {% endfor %}
       </div>
       {% else %}
-      <p class="empty-state">Tous les produits bien approvisionnÃ©s.</p>
+      <p class="empty-state">Tous les produits bien approvisionnés.</p>
       {% endif %}
     </section>
   </div>
@@ -249,36 +249,36 @@
     <!-- Activity Feed -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">ActivitÃ© rÃ©cente</h2>
+        <h2 class="card-title">Activité récente</h2>
         <p class="card-subtitle">Derniers changements</p>
       </div>
       <div class="activity-feed">
         <div class="activity-item">
-          <div class="activity-dot">âœ”</div>
+          <div class="activity-dot">✓</div>
           <div class="activity-text">
             <strong>Nouvelle commande</strong>
-            <p>Commande #1245 reÃ§ue de Pierre L.</p>
+            <p>Commande #1245 reçue de Pierre L.</p>
             <span>Il y a 2 minutes</span>
           </div>
         </div>
         <div class="activity-item">
-          <div class="activity-dot">âœŽ</div>
+          <div class="activity-dot">Edit</div>
           <div class="activity-text">
-            <strong>Produit modifiÃ©</strong>
-            <p>"Sac Signature" prix mis Ã  jour</p>
+            <strong>Produit modifié</strong>
+            <p>"Sac Signature" prix mis à jour</p>
             <span>Il y a 15 minutes</span>
           </div>
         </div>
         <div class="activity-item">
-          <div class="activity-dot">ðŸ“¦</div>
+          <div class="activity-dot"></div>
           <div class="activity-text">
-            <strong>Livraison confirmÃ©e</strong>
-            <p>Commande #1244 livrÃ©e</p>
+            <strong>Livraison confirmée</strong>
+            <p>Commande #1244 livrée</p>
             <span>Il y a 1 heure</span>
           </div>
         </div>
         <div class="activity-item">
-          <div class="activity-dot">ðŸ‘¥</div>
+          <div class="activity-dot"></div>
           <div class="activity-text">
             <strong>Nouveau client</strong>
             <p>Sarah M. inscrite</p>
@@ -292,16 +292,16 @@
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">Actions rapides</h2>
-        <p class="card-subtitle">AccÃ¨s directs</p>
+        <p class="card-subtitle">Accès directs</p>
       </div>
       <div class="action-buttons">
-        <a href="{{ url_for('admin_product_add') }}" class="action-btn">âž• Produit</a>
-        <a href="{{ url_for('admin_categories') }}" class="action-btn">âž• CatÃ©gorie</a>
-        <a href="{{ url_for('history') }}" class="action-btn">ðŸ“‹ Commandes</a>
-        <a href="{{ url_for('admin_shipping') }}" class="action-btn">ðŸšš Livraison</a>
+        <a href="{{ url_for('admin_product_add') }}" class="action-btn">+ Produit</a>
+        <a href="{{ url_for('admin_categories') }}" class="action-btn">+ Catégorie</a>
+        <a href="{{ url_for('history') }}" class="action-btn">Commandes</a>
+        <a href="{{ url_for('admin_shipping') }}" class="action-btn"> Livraison</a>
         {% if is_ceo(user) %}
-        <a href="{{ url_for('admin_users') }}" class="action-btn">ðŸ‘¥ Utilisateurs</a>
-        <a href="{{ url_for('admin_settings') }}" class="action-btn">âš™ ParamÃ¨tres</a>
+        <a href="{{ url_for('admin_users') }}" class="action-btn"> Utilisateurs</a>
+        <a href="{{ url_for('admin_settings') }}" class="action-btn"> Paramètres</a>
         {% endif %}
       </div>
     </section>

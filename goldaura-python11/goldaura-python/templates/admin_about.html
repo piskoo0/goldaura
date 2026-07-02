@@ -1,6 +1,6 @@
 ﻿{% extends "admin_base.html" %}
-{% block title %}Ã€ propos | GOLD Aura Admin{% endblock %}
-{% block page_title %}Ã€ propos{% endblock %}
+{% block title %}À propos | GOLD Aura Admin{% endblock %}
+{% block page_title %}À propos{% endblock %}
 {% block sidebar_active %}about{% endblock %}
 {% block extra_head %}
 <style>
@@ -65,7 +65,7 @@
     white-space: nowrap;
   }
   .save-status::before {
-    content: 'âœ“';
+    content: "✓";
     color: #21804d;
     font-size: 0.95rem;
     line-height: 1;
@@ -588,27 +588,27 @@
     <div class="about-editor-header">
       <a href="{{ url_for('admin') }}" class="about-back" aria-label="Retour au tableau de bord"><i class="bi bi-arrow-left"></i></a>
       <div class="about-editor-title">
-        <h1>Ã€ propos</h1>
-        <p>GÃ©rez le contenu de votre page Ã€ propos</p>
+        <h1>À propos</h1>
+        <p>Gérez le contenu de votre page À propos</p>
       </div>
       <div id="saveStatus" class="save-status" role="status">
         <span class="save-status__copy">
-          <strong id="saveStatusTitle">EnregistrÃ©</strong>
-          <small id="saveStatusDetail">PrÃªt Ã  modifier</small>
+          <strong id="saveStatusTitle">Enregistré</strong>
+          <small id="saveStatusDetail">Prêt à modifier</small>
         </span>
       </div>
       <button id="saveSticky" class="btn btn-gold about-save" type="submit" form="about-form"><i class="bi bi-floppy"></i><span>Enregistrer</span></button>
       <button class="about-more" type="button" aria-label="Plus d'options"><i class="bi bi-three-dots-vertical"></i></button>
     </div>
 
-    <div class="about-editor-tabs" role="tablist" aria-label="Sections de la page Ã€ propos">
-      <button class="tab-btn active" data-tab="general" type="button"><i class="bi bi-file-earmark-text"></i>GÃ©nÃ©ral</button>
+    <div class="about-editor-tabs" role="tablist" aria-label="Sections de la page À propos">
+      <button class="tab-btn active" data-tab="general" type="button"><i class="bi bi-file-earmark-text"></i>Général</button>
       <button class="tab-btn" data-tab="hero" type="button"><i class="bi bi-image"></i>Hero</button>
       <button class="tab-btn" data-tab="story" type="button"><i class="bi bi-book"></i>Story</button>
       <button class="tab-btn" data-tab="values" type="button"><i class="bi bi-star"></i>Valeurs</button>
-      <button class="tab-btn" data-tab="media" type="button"><i class="bi bi-images"></i>MÃ©dia</button>
+      <button class="tab-btn" data-tab="media" type="button"><i class="bi bi-images"></i>Média</button>
       <button class="tab-btn" data-tab="seo" type="button"><i class="bi bi-search"></i>SEO</button>
-      <button class="tab-btn" data-tab="preview" type="button"><i class="bi bi-eye"></i>AperÃ§u</button>
+      <button class="tab-btn" data-tab="preview" type="button"><i class="bi bi-eye"></i>Aperçu</button>
     </div>
 
     <form id="about-form" method="post" action="{{ url_for('admin_about') }}" enctype="multipart/form-data" class="about-admin-shell">
@@ -629,7 +629,7 @@
             <div class="panel-card-body">
               <div class="about-field">
                 <label for="title">Titre</label>
-                <div class="helper-text">Titre principal affichÃ© en en-tÃªte de la page.</div>
+                <div class="helper-text">Titre principal affiché en en-tête de la page.</div>
                 <input id="title" name="title" type="text" value="{{ about.title }}" maxlength="100" required />
                 <div class="field-meta"><span></span><span data-count-for="title">{{ about.title|length }} / 100</span></div>
               </div>
@@ -664,7 +664,7 @@
                 <div class="panel-card-title panel-card-title--inline">
                   <span class="panel-icon"><i class="bi bi-pencil"></i></span>
                   <div>
-                    <h3>RÃ©sumÃ© principal</h3>
+                    <h3>Résumé principal</h3>
                   </div>
                 </div>
                 <i class="bi bi-chevron-up" aria-hidden="true"></i>
@@ -682,7 +682,7 @@
               <div class="panel-card-header panel-card-header--compact">
                 <div class="panel-card-title panel-card-title--inline">
                   <span class="panel-icon"><i class="bi bi-list-ul"></i></span>
-                  <h3>RÃ©sumÃ© secondaire</h3>
+                  <h3>Résumé secondaire</h3>
                 </div>
                 <i class="bi bi-chevron-up" aria-hidden="true"></i>
               </div>
@@ -697,7 +697,7 @@
 
           <aside class="about-tip">
             <i class="bi bi-lightbulb"></i>
-            <span class="about-tip__copy"><strong>Conseil</strong><small>Prenez le temps de rÃ©diger un contenu clair et inspirant. C'est ce qui inspire confiance Ã  vos clients.</small></span>
+            <span class="about-tip__copy"><strong>Conseil</strong><small>Prenez le temps de rédiger un contenu clair et inspirant. C'est ce qui inspire confiance à vos clients.</small></span>
             <a href="{{ url_for('about') }}" target="_blank" rel="noopener">Voir la page <i class="bi bi-box-arrow-up-right"></i></a>
           </aside>
         </div>
@@ -707,7 +707,7 @@
       <div class="about-card tab-panel" data-tab-panel="hero" hidden>
         <div class="about-card-header">
           <div>
-            <h2>ðŸŽ¯ Hero Section</h2>
+            <h2>Hero Section</h2>
             <p>Badge, titre et image de couverture.</p>
           </div>
           <div class="card-actions">
@@ -718,7 +718,7 @@
           <div class="about-field">
             <label for="highlighted_value">Badge / Valeur</label>
             <input id="highlighted_value" name="highlighted_value" type="text" value="{{ about.highlighted_value }}" />
-            <div class="helper-text">Court libellÃ© mis en avant sur le hero.</div>
+            <div class="helper-text">Court libellé mis en avant sur le hero.</div>
           </div>
           <div class="about-field">
             <label>Cover image</label>
@@ -727,7 +727,7 @@
                 {% if about.image_url %}
                   <img src="{{ product_image_url(about.image_url) }}" alt="cover" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'" />
                 {% else %}
-                  <div class="media-preview__placeholder">AperÃ§u de l'image</div>
+                  <div class="media-preview__placeholder">Aperçu de l'image</div>
                 {% endif %}
               </div>
               <div class="media-controls">
@@ -735,7 +735,7 @@
                 <button type="button" class="btn btn-ghost btn-upload">Upload</button>
                 <button type="button" class="btn btn-ghost btn-replace">Replace</button>
                 <button type="button" class="btn btn-ghost btn-delete">Delete</button>
-                <div class="helper-text">RecommandÃ© : 1600Ã—900 â€¢ Maximum : {{ MAX_IMAGE_SIZE // (1024 * 1024) }} Mo</div>
+                <div class="helper-text">Recommandé : 1600x900 • Maximum : {{ MAX_IMAGE_SIZE // (1024 * 1024) }} Mo</div>
               </div>
             </div>
           </div>
@@ -754,8 +754,8 @@
       <div class="about-card tab-panel" data-tab-panel="story" hidden>
         <div class="about-card-header">
           <div>
-            <h2>ðŸ“– Story Section</h2>
-            <p>Texte Ã  gauche/droite avec image.</p>
+            <h2>Story Section</h2>
+            <p>Texte à gauche/droite avec image.</p>
           </div>
           <div class="card-actions">
             <button type="button" class="card-toggle" aria-expanded="true">Collapse</button>
@@ -768,14 +768,14 @@
               {% for paragraph in about.paragraphs %}
               <div class="paragraph-card" data-paragraph-card draggable="true">
                 <div class="paragraph-card__header">
-                  <div class="drag-handle">â˜°</div>
+                  <div class="drag-handle">☰</div>
                   <h3>Paragraphe {{ loop.index }}</h3>
                   <div class="paragraph-actions">
-                    <button type="button" class="btn btn-ghost btn-up">â†‘</button>
-                    <button type="button" class="btn btn-ghost btn-down">â†“</button>
-                    <button type="button" class="btn btn-ghost btn-duplicate">âŽ˜</button>
-                    <button type="button" class="btn btn-ghost" data-remove-paragraph>ðŸ—‘ï¸</button>
-                    <button type="button" class="card-toggle">â–¾</button>
+                    <button type="button" class="btn btn-ghost btn-up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-down">↓</button>
+                    <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                    <button type="button" class="btn btn-ghost" data-remove-paragraph>Delete</button>
+                    <button type="button" class="card-toggle">▾</button>
                   </div>
                 </div>
                 <div class="paragraph-card__fields">
@@ -795,7 +795,7 @@
                         {% if paragraph.image_url %}
                           <img src="{{ product_image_url(paragraph.image_url) }}" alt="paragraph image" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'" />
                         {% else %}
-                          <div class="media-preview__placeholder">AperÃ§u</div>
+                          <div class="media-preview__placeholder">Aperçu</div>
                         {% endif %}
                       </div>
                       <div class="media-controls">
@@ -803,7 +803,7 @@
                         <button type="button" class="btn btn-ghost btn-upload">Upload</button>
                         <button type="button" class="btn btn-ghost btn-replace">Replace</button>
                         <button type="button" class="btn btn-ghost btn-delete">Delete</button>
-                        <div class="helper-text">RecommandÃ© : 1200Ã—800 â€¢ Maximum : {{ MAX_IMAGE_SIZE // (1024 * 1024) }} Mo</div>
+                        <div class="helper-text">Recommandé : 1200x800 • Maximum : {{ MAX_IMAGE_SIZE // (1024 * 1024) }} Mo</div>
                       </div>
                     </div>
                     <input type="hidden" name="paragraph_image_url[]" value="{{ paragraph.image_url }}" />
@@ -821,7 +821,7 @@
       <div class="about-card tab-panel" data-tab-panel="values" hidden>
         <div class="about-card-header">
           <div>
-            <h2>ðŸ’Ž Values</h2>
+            <h2>Values</h2>
             <p>Cards with icon, title and description.</p>
           </div>
         </div>
@@ -836,10 +836,10 @@
                 <input type="text" name="value_description[]" value="{{ value.description }}" placeholder="Description" />
               </div>
               <div class="value-actions">
-                <button type="button" class="btn btn-ghost btn-up">â†‘</button>
-                <button type="button" class="btn btn-ghost btn-down">â†“</button>
-                <button type="button" class="btn btn-ghost btn-duplicate">âŽ˜</button>
-                <button type="button" class="btn btn-ghost" data-remove-value>âœ•</button>
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
               </div>
             </div>
             {% endfor %}
@@ -852,13 +852,13 @@
       <div class="about-card tab-panel" data-tab-panel="media" hidden>
         <div class="about-card-header">
           <div>
-            <h2>ðŸ–¼ï¸ MÃ©dias</h2>
+            <h2> Médias</h2>
             <p>Cover image, video URL and uploads.</p>
           </div>
         </div>
         <div class="about-field">
-          <label for="media_url">URL image, vidÃ©o ou lien YouTube</label>
-          <input id="media_url" name="media_url" type="text" value="{{ about.video_url or about.image_url or '' }}" placeholder="URL image, vidÃ©o ou lien YouTube..." />
+          <label for="media_url">URL image, vidéo ou lien YouTube</label>
+          <input id="media_url" name="media_url" type="text" value="{{ about.video_url or about.image_url or '' }}" placeholder="URL image, vidéo ou lien YouTube..." />
           <div class="helper-text">YouTube links will be embedded automatically.</div>
         </div>
         <div class="about-field">
@@ -869,7 +869,7 @@
                 {% if about.image_url %}
                   <img id="coverPreviewImage" src="{{ product_image_url(about.image_url) }}" alt="Image de couverture" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
                 {% else %}
-                  <div class="media-preview__placeholder">AperÃ§u de l'image de couverture</div>
+                  <div class="media-preview__placeholder">Aperçu de l'image de couverture</div>
                 {% endif %}
               </div>
               <div class="media-controls">
@@ -878,7 +878,7 @@
                 <button type="button" class="btn btn-ghost btn-upload">Upload Image</button>
                 <button type="button" class="btn btn-ghost btn-upload-video">Upload Video</button>
                 <button type="button" class="btn btn-ghost btn-delete" data-delete-media>Delete</button>
-                <div class="helper-text">RecommandÃ© : 1600Ã—900 â€¢ Maximum : {{ MAX_IMAGE_SIZE // (1024 * 1024) }} Mo</div>
+                <div class="helper-text">Recommandé : 1600x900 • Maximum : {{ MAX_IMAGE_SIZE // (1024 * 1024) }} Mo</div>
               </div>
             </div>
           </div>
@@ -889,14 +889,14 @@
       <div class="about-card tab-panel" data-tab-panel="seo" hidden>
         <div class="about-card-header">
           <div>
-            <h2>ðŸ”Ž SEO</h2>
-            <p>MÃ©ta titre et description (optionnel).</p>
+            <h2>SEO</h2>
+            <p>Méta titre et description (optionnel).</p>
           </div>
         </div>
         <div class="about-field">
           <label for="meta_title">Meta Title</label>
           <input id="meta_title" name="meta_title" type="text" value="{{ about.meta_title if about.meta_title is defined else '' }}" />
-          <div class="helper-text">Titre utilisÃ© par les moteurs de recherche.</div>
+          <div class="helper-text">Titre utilisé par les moteurs de recherche.</div>
         </div>
         <div class="about-field">
           <label for="meta_description">Meta Description</label>
@@ -908,18 +908,18 @@
       <div class="about-card tab-panel" data-tab-panel="preview" hidden>
         <div class="about-card-header">
           <div>
-            <h2>ðŸ‘ï¸ AperÃ§u</h2>
-            <p>Visualisation rapide du contenu enregistrÃ©.</p>
+            <h2> Aperçu</h2>
+            <p>Visualisation rapide du contenu enregistré.</p>
           </div>
         </div>
         <div class="card-body">
-          <p>PrÃ©visualisation en direct non disponible dans cet Ã©diteur. Enregistrez les modifications et consultez la page publique pour voir le rendu final.</p>
+          <p>Prévisualisation en direct non disponible dans cet éditeur. Enregistrez les modifications et consultez la page publique pour voir le rendu final.</p>
         </div>
       </div>
 
       <div class="form-actions">
         <button class="btn btn-gold" type="submit">Enregistrer</button>
-        <button class="btn btn-ghost" type="submit" name="action" value="reset_about_defaults">RÃ©initialiser</button>
+        <button class="btn btn-ghost" type="submit" name="action" value="reset_about_defaults">Réinitialiser</button>
       </div>
     </form>
   </div>
@@ -958,15 +958,15 @@
 
     function markDirty() {
       if (!saveStatus) return;
-      if (saveStatusTitle) saveStatusTitle.textContent = 'Non enregistrÃ©';
+      if (saveStatusTitle) saveStatusTitle.textContent = 'Non enregistré';
       if (saveStatusDetail) saveStatusDetail.textContent = 'Modifications en attente';
       saveStatus.classList.add('dirty');
     }
 
     function resetSaveStatus() {
       if (!saveStatus) return;
-      if (saveStatusTitle) saveStatusTitle.textContent = 'EnregistrÃ©';
-      if (saveStatusDetail) saveStatusDetail.textContent = 'PrÃªt Ã  modifier';
+      if (saveStatusTitle) saveStatusTitle.textContent = 'Enregistré';
+      if (saveStatusDetail) saveStatusDetail.textContent = 'Prêt à modifier';
       saveStatus.classList.remove('dirty');
     }
 
@@ -990,9 +990,9 @@
           <input type="text" name="value_description[]" value="${description.replace(/"/g, '&quot;')}" placeholder="Description" />
         </div>
         <div class="value-actions">
-          <button type="button" class="btn btn-ghost btn-up">â†‘</button>
-          <button type="button" class="btn btn-ghost btn-down">â†“</button>
-          <button type="button" class="btn btn-ghost" data-remove-value title="Supprimer cette valeur">âœ•</button>
+          <button type="button" class="btn btn-ghost btn-up">↑</button>
+          <button type="button" class="btn btn-ghost btn-down">↓</button>
+          <button type="button" class="btn btn-ghost" data-remove-value title="Supprimer cette valeur">×</button>
         </div>
       `;
       wrapper.querySelector('[data-remove-value]').addEventListener('click', () => wrapper.remove());
@@ -1006,13 +1006,13 @@
       wrapper.draggable = true;
       wrapper.innerHTML = `
         <div class="paragraph-card__header">
-          <div class="drag-handle">â˜°</div>
+          <div class="drag-handle">☰</div>
           <h3>Paragraphe</h3>
           <div class="paragraph-actions">
-            <button type="button" class="btn btn-ghost btn-up">â†‘</button>
-            <button type="button" class="btn btn-ghost btn-down">â†“</button>
-            <button type="button" class="btn btn-ghost btn-duplicate">âŽ˜</button>
-            <button type="button" class="btn btn-ghost" data-remove-paragraph title="Supprimer ce paragraphe">ðŸ—‘ï¸</button>
+            <button type="button" class="btn btn-ghost btn-up">↑</button>
+            <button type="button" class="btn btn-ghost btn-down">↓</button>
+            <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+            <button type="button" class="btn btn-ghost" data-remove-paragraph title="Supprimer ce paragraphe">Delete</button>
             <button type="button" class="card-toggle" aria-expanded="true">Collapse</button>
           </div>
         </div>
@@ -1134,9 +1134,9 @@
           { command: 'bold', label: 'B' },
           { command: 'italic', label: 'I' },
           { command: 'underline', label: 'U' },
-          { command: 'insertUnorderedList', label: 'â€¢ List' },
+          { command: 'insertUnorderedList', label: '• List' },
           { command: 'insertOrderedList', label: '1. List' },
-          { command: 'formatBlock', arg: 'blockquote', label: 'â€œâ€' }
+          { command: 'formatBlock', arg: 'blockquote', label: 'Quote' }
         ];
 
         controls.forEach(({ command, arg, label }) => {
@@ -1177,7 +1177,7 @@
       if (!coverPreview) return;
       coverPreview.innerHTML = '';
       if (!url) {
-        coverPreview.innerHTML = '<div class="media-preview__placeholder">AperÃ§u de l\'image de couverture</div>';
+        coverPreview.innerHTML = '<div class="media-preview__placeholder">Aperçu de l\'image de couverture</div>';
         return;
       }
       const youtubeRx = /(?:youtube\.com.*v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i;
@@ -1239,7 +1239,7 @@
       btnUpload?.addEventListener('click', () => fileInput?.click());
       btnReplace?.addEventListener('click', () => fileInput?.click());
       btnDelete?.addEventListener('click', () => {
-        if (preview) preview.innerHTML = '<div class="media-preview__placeholder">AperÃ§u</div>';
+        if (preview) preview.innerHTML = '<div class="media-preview__placeholder">Aperçu</div>';
         const hidden = wrapper.querySelector('input[type="hidden"]');
         if (hidden) hidden.value = '';
         markDirty();

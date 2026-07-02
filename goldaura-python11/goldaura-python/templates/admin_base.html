@@ -123,6 +123,15 @@
           </a>
         </div>
         <div class="admin-topbar__actions">
+          <form class="admin-command-search" action="{{ url_for('admin_products') }}" method="get" role="search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Recherche admin">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" class="admin-icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="admin-notification-dot" aria-hidden="true"></span>
+          </button>
           <a href="{{ url_for('index') }}" class="admin-view-site-btn" target="_blank" rel="noopener">
             <i data-lucide="eye"></i>
             <span>Voir le site</span>

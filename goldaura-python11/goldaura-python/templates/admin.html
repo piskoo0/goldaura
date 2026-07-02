@@ -1831,68 +1831,6 @@
       });
     }
 
-    var mojibakePattern = /[ÃÂâð]/;
-
-    function decodeMojibake(text) {
-      if (!text || !mojibakePattern.test(text)) {
-        return text;
-      }
-
-      try {
-        var bytes = Uint8Array.from(Array.from(text).map(function (char) {
-          return char.charCodeAt(0) & 0xff;
-        }));
-        var decoded = new TextDecoder('utf-8').decode(bytes);
-        if (decoded && decoded.indexOf('�') === -1) {
-          return decoded;
-        }
-      } catch (error) {
-      }
-
-      return text
-        .replace(/Ã©/g, 'é')
-        .replace(/Ã¨/g, 'è')
-        .replace(/Ãª/g, 'ê')
-        .replace(/Ã«/g, 'ë')
-        .replace(/Ã /g, 'à')
-        .replace(/Ã¢/g, 'â')
-        .replace(/Ã§/g, 'ç')
-        .replace(/Ã®/g, 'î')
-        .replace(/Ã¯/g, 'ï')
-        .replace(/Ã´/g, 'ô')
-        .replace(/Ã¹/g, 'ù')
-        .replace(/Ã»/g, 'û')
-        .replace(/Ã‰/g, 'É')
-        .replace(/Ãˆ/g, 'È')
-        .replace(/Ã€/g, 'À')
-        .replace(/Ã‡/g, 'Ç')
-        .replace(/â€¢/g, '•')
-        .replace(/â†’/g, '→')
-        .replace(/â€”/g, '—')
-        .replace(/â€“/g, '–');
-    }
-
-    function repairNodeText(root) {
-      if (!root) {
-        return;
-      }
-
-      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      var node;
-
-      while ((node = walker.nextNode())) {
-        if (!node.nodeValue || !node.nodeValue.trim()) {
-          continue;
-        }
-
-        var repaired = decodeMojibake(node.nodeValue);
-        if (repaired !== node.nodeValue) {
-          node.nodeValue = repaired;
-        }
-      }
-    }
-
-    repairNodeText(document.body);
   });
 </script>
 {% endblock %}
