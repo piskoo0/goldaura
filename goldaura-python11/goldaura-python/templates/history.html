@@ -305,6 +305,7 @@
           {% endif %}
         </tbody>
       </table>
+    </div>
   <script>
     async function downloadAndOpenInvoice(oid) {
       const pdfUrl = `/admin/orders/${oid}/invoice.pdf`;
@@ -330,7 +331,6 @@
       }
     }
   </script>
-    </div>
   </div>
 </section>
 {% block extra_scripts %}

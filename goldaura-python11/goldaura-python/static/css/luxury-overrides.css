@@ -1931,3 +1931,312 @@ body.admin-body [style*="color: black"] {
 
 
 
+
+/* ==========================================================
+   GOLD Aura Admin Release QA Overrides
+   Loaded after page-local styles to enforce the final SaaS system.
+   ========================================================== */
+body.admin-body {
+  --qa-bg: #111111;
+  --qa-sidebar: #161616;
+  --qa-card: #1B1B1B;
+  --qa-card-2: #202020;
+  --qa-input: #181818;
+  --qa-border: rgba(212,175,55,.12);
+  --qa-gold: #D4AF37;
+  --qa-blue: #2E8BFF;
+  --qa-text: #FFFFFF;
+  --qa-text-2: rgba(255,255,255,.72);
+  --qa-muted: rgba(255,255,255,.45);
+  --qa-radius: 18px;
+  --qa-shadow: 0 24px 70px rgba(0,0,0,.38);
+}
+
+body.admin-body .admin-page,
+body.admin-body .admin-panel,
+body.admin-body .about-admin-shell,
+body.admin-body .about-card,
+body.admin-body .panel-card,
+body.admin-body .about-topbar,
+body.admin-body .settings-draft-section,
+body.admin-body .section,
+body.admin-body .product-card,
+body.admin-body .admin-table-card,
+body.admin-body .audit-table-wrapper,
+body.admin-body .audit-counter,
+body.admin-body .user-modal-card {
+  background: linear-gradient(180deg, rgba(32,32,32,.98), rgba(24,24,24,.98)) !important;
+  color: var(--qa-text) !important;
+  border: 1px solid var(--qa-border) !important;
+  border-radius: var(--qa-radius) !important;
+  box-shadow: var(--qa-shadow) !important;
+}
+
+body.admin-body .admin-page,
+body.admin-body .admin-panel,
+body.admin-body .about-admin-shell {
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+body.admin-body .admin-header,
+body.admin-body .about-editor-header,
+body.admin-body .about-topbar,
+body.admin-body .panel-card-header,
+body.admin-body .card-header {
+  background: linear-gradient(135deg, rgba(212,175,55,.10), rgba(255,255,255,.035)) !important;
+  color: var(--qa-text) !important;
+  border: 1px solid var(--qa-border) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 46px rgba(0,0,0,.28) !important;
+}
+
+body.admin-body h1,
+body.admin-body h2,
+body.admin-body h3,
+body.admin-body h4,
+body.admin-body .about-editor-title h1,
+body.admin-body .about-card-header h2,
+body.admin-body .panel-card-title h3,
+body.admin-body .page-intro h1 {
+  color: var(--qa-text) !important;
+}
+
+body.admin-body p,
+body.admin-body small,
+body.admin-body .note,
+body.admin-body .helper-text,
+body.admin-body .about-card-header p,
+body.admin-body .panel-card-title p,
+body.admin-body .page-intro p,
+body.admin-body .panel-card-footer,
+body.admin-body .field-meta,
+body.admin-body .draft-status,
+body.admin-body .media-preview__placeholder {
+  color: var(--qa-text-2) !important;
+}
+
+body.admin-body input,
+body.admin-body textarea,
+body.admin-body select,
+body.admin-body .about-field input[type="text"],
+body.admin-body .about-field select,
+body.admin-body .about-field textarea,
+body.admin-body .paragraph-card__fields input,
+body.admin-body .paragraph-card__fields textarea,
+body.admin-body .rich-editor,
+body.admin-body .rich-editor__content {
+  background: var(--qa-input) !important;
+  color: var(--qa-text) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 14px !important;
+}
+
+body.admin-body .rich-editor-toolbar,
+body.admin-body .media-upload,
+body.admin-body .media-preview,
+body.admin-body .value-item,
+body.admin-body .paragraph-card,
+body.admin-body .about-tip,
+body.admin-body .save-status,
+body.admin-body .tab-btn,
+body.admin-body .about-editor-tabs,
+body.admin-body .card-toggle,
+body.admin-body .about-back,
+body.admin-body .about-more {
+  background: rgba(255,255,255,.04) !important;
+  color: var(--qa-text-2) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: none !important;
+}
+
+body.admin-body .tab-btn.active,
+body.admin-body .about-editor-tabs .tab-btn.active,
+body.admin-body .btn-primary,
+body.admin-body .btn-gold,
+body.admin-body .btn.btn-gold,
+body.admin-body .action-pill--accent {
+  background: linear-gradient(145deg, #E8C75A, #D4AF37) !important;
+  color: #111111 !important;
+  border-color: rgba(212,175,55,.55) !important;
+  box-shadow: 0 16px 36px rgba(212,175,55,.18) !important;
+}
+
+body.admin-body .btn-outline,
+body.admin-body .btn-ghost,
+body.admin-body .btn-dark,
+body.admin-body .btn-outline-gold,
+body.admin-body .btn.btn-ghost,
+body.admin-body .action-pill,
+body.admin-body .action-dropdown-menu,
+body.admin-body .action-dropdown-link {
+  background: rgba(255,255,255,.045) !important;
+  color: var(--qa-text) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+}
+
+body.admin-body .btn-danger,
+body.admin-body .btn-outline-danger,
+body.admin-body .action-dropdown-link--danger {
+  background: rgba(231,76,60,.12) !important;
+  color: #ffb0a8 !important;
+  border-color: rgba(231,76,60,.26) !important;
+}
+
+body.admin-body .table-responsive,
+body.admin-body .admin-table-card,
+body.admin-body .shipping-table-shell,
+body.admin-body .dashboard-table-wrap,
+body.admin-body .audit-table-wrapper {
+  overflow: auto !important;
+  border-radius: 20px !important;
+  background: var(--qa-card) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.26) !important;
+}
+
+body.admin-body table,
+body.admin-body .table,
+body.admin-body .admin-table,
+body.admin-body .cart-table,
+body.admin-body .dashboard-table,
+body.admin-body .audit-table,
+body.admin-body .user-table,
+body.admin-body .order-table {
+  width: 100% !important;
+  min-width: 760px;
+  background: transparent !important;
+  color: var(--qa-text) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+body.admin-body thead th,
+body.admin-body .admin-table thead th,
+body.admin-body .cart-table thead th,
+body.admin-body .dashboard-table thead th,
+body.admin-body .audit-table th,
+body.admin-body .table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: rgba(24,24,24,.96) !important;
+  color: var(--qa-muted) !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+  font-size: .74rem !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+body.admin-body td,
+body.admin-body th,
+body.admin-body .admin-table td,
+body.admin-body .cart-table td,
+body.admin-body .dashboard-table td,
+body.admin-body .audit-table td,
+body.admin-body .table td {
+  color: var(--qa-text-2) !important;
+  border-color: rgba(255,255,255,.06) !important;
+  vertical-align: middle;
+}
+
+body.admin-body tbody tr,
+body.admin-body .admin-table tbody tr,
+body.admin-body .cart-table tbody tr,
+body.admin-body .dashboard-table tbody tr,
+body.admin-body .audit-table tbody tr {
+  background: transparent !important;
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+body.admin-body tbody tr:hover,
+body.admin-body .admin-table tbody tr:hover,
+body.admin-body .cart-table tbody tr:hover,
+body.admin-body .dashboard-table tbody tr:hover,
+body.admin-body .audit-table tbody tr:hover {
+  background: rgba(212,175,55,.08) !important;
+}
+
+body.admin-body .status-badge,
+body.admin-body .audit-badge,
+body.admin-body .badge,
+body.admin-body .draft-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border-radius: 999px !important;
+  padding: .42rem .72rem !important;
+  background: rgba(212,175,55,.14) !important;
+  color: #E8C75A !important;
+  border: 1px solid rgba(212,175,55,.22) !important;
+  font-weight: 800;
+}
+
+body.admin-body .status-badge-paid,
+body.admin-body .status-badge-delivered,
+body.admin-body .audit-badge.success {
+  background: rgba(46,204,113,.12) !important;
+  color: #8ff0b4 !important;
+  border-color: rgba(46,204,113,.24) !important;
+}
+
+body.admin-body .status-badge-cancelled,
+body.admin-body .status-badge-refunded,
+body.admin-body .audit-badge.error,
+body.admin-body .audit-badge.critical {
+  background: rgba(231,76,60,.12) !important;
+  color: #ffb0a8 !important;
+  border-color: rgba(231,76,60,.26) !important;
+}
+
+body.admin-body .order-filter-group,
+body.admin-body .shipping-publish-actions,
+body.admin-body .settings-draft-section form,
+body.admin-body .admin-filter-bar {
+  background: rgba(27,27,27,.92) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 20px !important;
+  padding: 14px !important;
+}
+
+body.admin-body .order-action-toolbar,
+body.admin-body .card-actions,
+body.admin-body .admin-actions,
+body.admin-body .filter-actions {
+  gap: .65rem !important;
+}
+
+body.admin-body .product-thumb,
+body.admin-body .media-preview img,
+body.admin-body .media-preview video,
+body.admin-body .media-preview iframe {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  background: #111111 !important;
+}
+
+body.admin-body .row-deleted {
+  opacity: .5;
+  filter: grayscale(.4);
+}
+
+@media (max-width: 900px) {
+  body.admin-body .about-editor-header,
+  body.admin-body .about-general-grid,
+  body.admin-body .section-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.admin-body .about-editor-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    border-radius: 20px !important;
+  }
+
+  body.admin-body table,
+  body.admin-body .table,
+  body.admin-body .admin-table,
+  body.admin-body .cart-table {
+    min-width: 720px;
+  }
+}

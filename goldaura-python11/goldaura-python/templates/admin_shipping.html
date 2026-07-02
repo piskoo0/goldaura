@@ -3,11 +3,16 @@
 {% block page_title %}Livraison{% endblock %}
 {% block sidebar_active %}shipping{% endblock %}
 {% block content %}
-<section class="admin-page">
-  <h1>Frais de livraison par ville</h1>
-  <p>Ajoutez, modifiez ou supprimez les frais de livraison pour chaque ville.</p>
+<section class="admin-page admin-shipping-page">
+  <div class="admin-header">
+    <div>
+      <span class="eyebrow">Logistique</span>
+      <h1>Frais de livraison par ville</h1>
+      <p class="note">Ajoutez, modifiez ou supprimez les frais de livraison pour chaque ville.</p>
+    </div>
+  </div>
 
-  <div class="admin-actions">
+  <div class="admin-actions shipping-publish-actions">
     <form method="post" action="{{ url_for('admin_shipping_publish') }}" style="display:inline;">
       <button class="btn btn-dark">Publier les modifications</button>
     </form>
@@ -27,7 +32,7 @@
     </form>
   </section>
 
-  <table class="cart-table shipping-table">
+  <div class="admin-table-card shipping-table-shell"><table class="cart-table shipping-table">
     <thead>
       <tr>
         <th>ID</th>
@@ -96,7 +101,7 @@
 
   <section class="section settings-draft-section">
     <h2>Codes postaux par ville</h2>
-    <table class="cart-table postal-table">
+    <div class="admin-table-card shipping-table-shell"><table class="cart-table postal-table">
       <thead>
         <tr>
           <th>ID</th>
@@ -181,7 +186,7 @@
           </td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 </section>
 {% endblock %}

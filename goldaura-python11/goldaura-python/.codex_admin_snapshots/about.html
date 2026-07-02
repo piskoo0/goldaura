@@ -1,0 +1,2037 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À propos | GOLD Aura Admin</title>
+<meta name="description" content="Administration GOLD Aura">
+<link rel="icon" href="http://127.0.0.1:5000/static/img/logo-goldaura.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/style.css">
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/admin.css">
+
+<style>
+  .about-admin-shell {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .about-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.35rem 1.5rem;
+    border-radius: 26px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.03);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .page-intro {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 280px;
+  }
+  .page-intro .eyebrow {
+    color: #C9A84C;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .page-intro h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 2.2vw, 2.6rem);
+    line-height: 1.05;
+    color: #ffffff;
+  }
+  .page-intro p {
+    margin: 0;
+    color: #bab0a1;
+    max-width: 44rem;
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .save-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(47, 154, 91, 0.18);
+    background: rgba(221, 246, 227, 0.95);
+    color: #214d31;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .save-status::before {
+    content: "✓";
+    color: #21804d;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 0.35rem 0 0;
+  }
+  .tab-btn {
+    border: 1px solid rgba(36,32,26,0.12);
+    border-radius: 999px;
+    background: rgba(248,243,236,0.95);
+    color: #4d463f;
+    padding: 0.7rem 1rem;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 200ms ease;
+  }
+  .tab-btn.active {
+    background: #fff;
+    border-color: #d4af37;
+    color: #191816;
+    box-shadow: 0 10px 24px rgba(18, 16, 15, 0.12);
+  }
+  .about-card {
+    background: #ffffff;
+    border: 1px solid rgba(36, 32, 26, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(18, 16, 15, 0.08);
+    padding: 1.75rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .about-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(212, 175, 55, 0.22);
+  }
+  .about-card.collapsed > :not(.about-card-header) {
+    display: none;
+  }
+  .about-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(36,32,26,0.08);
+    padding-bottom: 1rem;
+  }
+  .about-card-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #25201c;
+  }
+  .about-card-header p {
+    margin: 0;
+    color: #6f675d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .card-toggle {
+    border: 1px solid rgba(36,32,26,0.12);
+    background: #faf4eb;
+    color: #4d463f;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+  }
+  .card-toggle:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-1px);
+  }
+  .card-body {
+    display: grid;
+    gap: 1rem;
+  }
+  .about-card.collapsed .card-body {
+    display: none;
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.3fr);
+    gap: 1.5rem;
+  }
+  .panel-card {
+    background: #faf6f0;
+    border: 1px solid rgba(36, 32, 26, 0.06);
+    border-radius: 24px;
+    box-shadow: 0 18px 30px rgba(18, 16, 15, 0.05);
+    overflow: hidden;
+  }
+  .panel-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15rem 1.25rem;
+    gap: 1rem;
+    background: #fffaf5;
+    border-bottom: 1px solid rgba(36, 32, 26, 0.06);
+  }
+  .panel-card-title {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .panel-card-title h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    color: #25201c;
+  }
+  .panel-card-title p {
+    margin: 0;
+    color: #6f675d;
+    font-size: 0.92rem;
+  }
+  .panel-card-body {
+    padding: 1.35rem 1.25rem 1.3rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .panel-card-footer {
+    padding: 0.9rem 1.25rem 1.25rem;
+    border-top: 1px solid rgba(36, 32, 26, 0.06);
+    color: #6f675d;
+    font-size: 0.92rem;
+  }
+  .panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(201, 168, 76, 0.12);
+    color: #b68322;
+    font-size: 1rem;
+  }
+  .about-field {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .about-field label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #d6c187;
+  }
+  .about-field input[type="text"],
+  .about-field select,
+  .about-field textarea {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid rgba(36, 32, 26, 0.12);
+    background: #ffffff;
+    color: #211d19;
+    padding: 1rem 1.1rem;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .about-field textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  .about-field input:focus,
+  .about-field select:focus,
+  .about-field textarea:focus {
+    outline: none;
+    border-color: rgba(201,168,76,0.9);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.12);
+  }
+  .rich-editor {
+    display: grid;
+    gap: 0.5rem;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(36,32,26,0.12);
+    background: #ffffff;
+  }
+  .rich-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.8rem 1rem;
+    background: #f7f2e6;
+    border-bottom: 1px solid rgba(36,32,26,0.08);
+  }
+  .rich-editor-toolbar button {
+    border: 1px solid rgba(36,32,26,0.12);
+    border-radius: 999px;
+    background: transparent;
+    color: #4d463f;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 200ms ease, border-color 200ms ease;
+  }
+  .rich-editor-toolbar button:hover {
+    background: rgba(36,32,26,0.06);
+    border-color: rgba(36,32,26,0.16);
+  }
+  .rich-editor__content {
+    min-height: 150px;
+    padding: 1rem 1rem 1.25rem;
+    color: #211d19;
+    background: #ffffff;
+    outline: none;
+    overflow-y: auto;
+    line-height: 1.7;
+  }
+  .rich-editor__content:focus {
+    box-shadow: inset 0 0 0 3px rgba(201,168,76,0.12);
+  }
+  .helper-text {
+    color: #a79f7f;
+    font-size: 0.92rem;
+  }
+  .media-upload {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 22px;
+    border: 1px solid rgba(36,32,26,0.08);
+    background: #faf4eb;
+  }
+  .media-preview {
+    width: 100%;
+    min-height: 180px;
+    border-radius: 22px;
+    background: #f8f3ec;
+    border: 1px solid rgba(36,32,26,0.08);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: #6f675d;
+  }
+  .media-preview img,
+  .media-preview video,
+  .media-preview iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .media-controls .btn {
+    min-width: 110px;
+  }
+  .value-item,
+  .paragraph-card {
+    background: #fbf5ef;
+    border: 1px solid rgba(36,32,26,0.08);
+    border-radius: 22px;
+    padding: 1rem;
+  }
+  .value-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+  .value-item__inputs {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .paragraph-actions,
+  .value-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .drag-handle {
+    color: #c9a84c;
+    font-size: 1rem;
+    cursor: grab;
+  }
+  .value-actions button,
+  .paragraph-actions button {
+    min-width: 42px;
+  }
+  .paragraph-card__header {
+    gap: 0.75rem;
+  }
+  .paragraph-card__fields input,
+  .paragraph-card__fields textarea {
+    background: #ffffff;
+    border: 1px solid rgba(36,32,26,0.12);
+    border-radius: 16px;
+    padding: 1rem;
+    color: #211d19;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 0.25rem;
+  }
+  .btn.btn-gold {
+    background: #c9a84c;
+    color: var(--text-primary);
+    border-radius: 24px;
+    border: 1px solid rgba(201,168,76,0.9);
+    box-shadow: 0 18px 28px rgba(201,168,76,0.13);
+  }
+  .btn.btn-gold:hover {
+    background: #d4b86c;
+  }
+  .btn.btn-ghost {
+    color: #4d463f;
+    background: rgba(248,243,236,0.95);
+    border: 1px solid rgba(36,32,26,0.1);
+  }
+  .btn.btn-ghost:hover {
+    background: rgba(36,32,26,0.06);
+  }
+  @media (max-width: 1024px) {
+    .about-topbar {
+      padding: 1rem 1rem;
+    }
+    .about-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .save-status {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 768px) {
+    .about-admin-shell { gap: 1.2rem; }
+    .about-card { padding: 1.35rem; }
+    .about-card-header { flex-direction: column; align-items: stretch; }
+    .card-actions { justify-content: flex-start; }
+    .media-preview { min-height: 150px; }
+    .about-actions { justify-content: space-between; }
+    .tab-btn { flex: 1 1 auto; text-align: center; }
+  }
+
+  .admin-page { background-color: #f7f2e6; }
+  .admin-panel { background-color: transparent; }
+  .admin-page, .admin-page .admin-panel, .admin-page .admin-main, .admin-page .admin-content { color: #161312; }
+  .about-card { background: #ffffff; border-color: rgba(36, 32, 26, 0.08); }
+  .about-card-header h2 { color: #25201c; }
+  .about-card-header p { color: #6f675d; }
+  .about-field label { color: #4d463f; }
+  .about-field input[type="text"], .about-field select, .about-field textarea { background: #ffffff !important; color: #211d19 !important; border: 1px solid rgba(36,32,26,0.12) !important; }
+  .media-preview__placeholder { color: #6f675d; }
+  .about-topbar { background: #ffffff; border-color: rgba(36, 32, 26, 0.08); box-shadow: 0 20px 40px rgba(18, 16, 15, 0.06); }
+  .page-intro h1 { color: #25201c; }
+  .page-intro p { color: #6f675d; }
+  .about-topbar { padding: 1.35rem 1.5rem; }
+  .page-intro .eyebrow { color: #c29d41; }
+  .tab-btn { background: rgba(248, 243, 236, 0.95); border-color: rgba(36,32,26,0.12); color: #4d463f; }
+
+  /* About editor refresh */
+  .admin-page {
+    padding: 1.25rem;
+    border: 1px solid rgba(28, 25, 22, 0.06);
+    border-radius: 28px;
+    background: #fbfaf8;
+    box-shadow: 0 24px 70px rgba(34, 29, 24, 0.08);
+  }
+  .about-editor-header {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 1fr) auto auto auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.25rem 0 1.25rem;
+    border-bottom: 1px solid rgba(36, 32, 26, 0.08);
+  }
+  .about-back,
+  .about-more {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(36, 32, 26, 0.09);
+    border-radius: 50%;
+    background: #fff;
+    color: #171512;
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+  .about-editor-title h1 {
+    margin: 0;
+    color: #171512;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.85rem, 2.4vw, 2.45rem);
+  }
+  .about-editor-title p {
+    margin: 0.2rem 0 0;
+    color: #716a62;
+    font-size: 0.95rem;
+  }
+  .about-editor-header .save-status {
+    min-width: 205px;
+    padding: 0.65rem 0.9rem;
+    border-radius: 18px;
+    background: #fff;
+    border-color: rgba(36, 32, 26, 0.08);
+    color: #25211d;
+  }
+  .save-status__copy { display: grid; gap: 0.12rem; }
+  .save-status__copy strong { font-size: 0.9rem; }
+  .save-status__copy small { color: #817a72; font-size: 0.78rem; }
+  .save-status.dirty { border-color: rgba(201, 162, 39, 0.35); background: #fffaf0; }
+  .about-save {
+    min-height: 48px;
+    padding-inline: 1.3rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 14px !important;
+    font-weight: 700;
+  }
+  .about-editor-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0.3rem;
+    border: 1px solid rgba(36, 32, 26, 0.09);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(34, 29, 24, 0.05);
+  }
+  .about-editor-tabs .tab-btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-color: transparent;
+    background: transparent;
+    font-weight: 600;
+  }
+  .about-editor-tabs .tab-btn.active {
+    border-color: #d3a92e;
+    color: #a5750a;
+    background: #fff;
+  }
+  .about-admin-shell { max-width: none; margin: 0; gap: 1.25rem; }
+  .tab-panel[data-tab-panel='general'] {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tab-panel[data-tab-panel='general']:hover { transform: none; border-color: transparent; }
+  .about-general-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(480px, 1.8fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .about-general-stack { display: grid; gap: 1.25rem; }
+  .about-general-grid .panel-card { background: #fff; }
+  .panel-card-header--compact { padding: 1rem 1.15rem; }
+  .panel-card-title--inline {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .field-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #817a72;
+    font-size: 0.78rem;
+  }
+  .about-tip {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid rgba(201, 162, 39, 0.16);
+    border-radius: 18px;
+    background: linear-gradient(90deg, #fffaf0, #fbf8f2);
+    color: #4d463f;
+  }
+  .about-tip i { color: #bd8b18; font-size: 1.3rem; }
+  .about-tip__copy { display: grid; gap: 0.15rem; flex: 1; }
+  .about-tip__copy small { color: #7a736a; }
+  .about-tip a { color: #aa7708; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .about-field textarea#alternate_summary { min-height: 92px; }
+  @media (max-width: 1180px) {
+    .about-editor-header { grid-template-columns: auto 1fr auto auto; }
+    .about-editor-header .save-status { display: none; }
+    .about-editor-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 24px; }
+    .about-general-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .admin-page { padding: 0.85rem; border-radius: 20px; }
+    .about-editor-header { grid-template-columns: auto 1fr auto; gap: 0.65rem; }
+    .about-more { display: none; }
+    .about-save span { display: none; }
+    .about-save { width: 48px; padding: 0 !important; }
+    .about-editor-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 20px; }
+    .about-tip { align-items: flex-start; flex-wrap: wrap; }
+  }
+</style>
+
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/luxury-overrides.css">
+</head>
+<body class="admin-body">
+  <div class="admin-sidebar-overlay" aria-hidden="true"></div>
+  <div class="admin-app">
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-sidebar__brand">
+        <div class="admin-sidebar__logo">GA</div>
+        <div>
+          <h2>GOLD Aura</h2>
+          <p>Administration</p>
+        </div>
+      </a>
+      
+      <nav class="admin-nav">
+        <div class="admin-nav-group" aria-label="Main">
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/products" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+            <span class="nav-label">Produits</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/categories" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="tags"></i></span>
+            <span class="nav-label">Catégories</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Content">
+          <a href="http://127.0.0.1:5000/admin/website-builder" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="panels-top-left"></i></span>
+            <span class="nav-label">Website Builder</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/homepage" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="home"></i></span>
+            <span class="nav-label">Accueil</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/about" class="admin-nav-link active" aria-current="page">
+            <span class="nav-icon"><i data-lucide="info"></i></span>
+            <span class="nav-label">À propos</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/home/hero" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="image"></i></span>
+            <span class="nav-label">Hero</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Shop">
+          <a href="/history" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+            <span class="nav-label">Commandes</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/shipping" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="truck"></i></span>
+            <span class="nav-label">Livraison</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="System">
+          <a href="http://127.0.0.1:5000/admin/statistics" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <span class="nav-label">Statistiques</span>
+          </a>
+          
+          <a href="http://127.0.0.1:5000/admin/audit-logs" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shield-check"></i></span>
+            <span class="nav-label">Audit Logs</span>
+          </a>
+          
+          
+          <a href="http://127.0.0.1:5000/admin/users" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="users"></i></span>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/settings" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label">Paramètres</span>
+          </a>
+          
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        
+        <a href="/logout" class="admin-nav-link">
+          <span class="nav-icon"><i data-lucide="log-out"></i></span>
+          <span class="nav-label">Déconnexion</span>
+        </a>
+        
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="admin-mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-topbar__brand">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>À propos</h1>
+            </div>
+          </a>
+        </div>
+        <div class="admin-topbar__actions">
+          <form class="admin-command-search" action="http://127.0.0.1:5000/admin/products" method="get" role="search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Recherche admin">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" class="admin-icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="admin-notification-dot" aria-hidden="true"></span>
+          </button>
+          <a href="/" class="admin-view-site-btn" target="_blank" rel="noopener">
+            <i data-lucide="eye"></i>
+            <span>Voir le site</span>
+          </a>
+          <div class="admin-user-menu">
+            <button type="button" class="admin-user-menu__button" aria-haspopup="true" aria-expanded="false">
+              <span class="admin-topbar__avatar">G</span>
+              <span class="admin-user-menu__identity">
+                <strong>goldaura</strong>
+                <span>CEO</span>
+              </span>
+              <i data-lucide="chevron-down" class="admin-user-menu__chevron"></i>
+            </button>
+            <div class="admin-user-menu__dropdown" role="menu">
+              <a href="/profile" role="menuitem"><i data-lucide="user"></i><span>Mon profil</span></a>
+              <a href="http://127.0.0.1:5000/admin/settings" role="menuitem"><i data-lucide="settings"></i><span>Paramètres</span></a>
+              <a href="/" target="_blank" rel="noopener" role="menuitem"><i data-lucide="home"></i><span>Voir le site</span></a>
+              <a href="/logout" role="menuitem" class="admin-user-menu__logout"><i data-lucide="log-out"></i><span>Déconnexion</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        
+          
+        
+
+        
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="about-editor-header">
+      <a href="http://127.0.0.1:5000/admin" class="about-back" aria-label="Retour au tableau de bord"><i class="bi bi-arrow-left"></i></a>
+      <div class="about-editor-title">
+        <h1>À propos</h1>
+        <p>Gérez le contenu de votre page À propos</p>
+      </div>
+      <div id="saveStatus" class="save-status" role="status">
+        <span class="save-status__copy">
+          <strong id="saveStatusTitle">Enregistré</strong>
+          <small id="saveStatusDetail">Prêt à modifier</small>
+        </span>
+      </div>
+      <button id="saveSticky" class="btn btn-gold about-save" type="submit" form="about-form"><i class="bi bi-floppy"></i><span>Enregistrer</span></button>
+      <button class="about-more" type="button" aria-label="Plus d'options"><i class="bi bi-three-dots-vertical"></i></button>
+    </div>
+
+    <div class="about-editor-tabs" role="tablist" aria-label="Sections de la page À propos">
+      <button class="tab-btn active" data-tab="general" type="button"><i class="bi bi-file-earmark-text"></i>Général</button>
+      <button class="tab-btn" data-tab="hero" type="button"><i class="bi bi-image"></i>Hero</button>
+      <button class="tab-btn" data-tab="story" type="button"><i class="bi bi-book"></i>Story</button>
+      <button class="tab-btn" data-tab="values" type="button"><i class="bi bi-star"></i>Valeurs</button>
+      <button class="tab-btn" data-tab="media" type="button"><i class="bi bi-images"></i>Média</button>
+      <button class="tab-btn" data-tab="seo" type="button"><i class="bi bi-search"></i>SEO</button>
+      <button class="tab-btn" data-tab="preview" type="button"><i class="bi bi-eye"></i>Aperçu</button>
+    </div>
+
+    <form id="about-form" method="post" action="http://127.0.0.1:5000/admin/about" enctype="multipart/form-data" class="about-admin-shell">
+
+      <!-- General Tab -->
+      <div class="about-card tab-panel" data-tab-panel="general">
+        <div class="about-general-grid">
+          <section class="panel-card">
+            <div class="panel-card-header panel-card-header--compact">
+              <div class="panel-card-title panel-card-title--inline">
+                <span class="panel-icon"><i class="bi bi-file-earmark-text"></i></span>
+                <div>
+                  <h3>Informations de la section</h3>
+                </div>
+              </div>
+              <i class="bi bi-chevron-up" aria-hidden="true"></i>
+            </div>
+            <div class="panel-card-body">
+              <div class="about-field">
+                <label for="title">Titre</label>
+                <div class="helper-text">Titre principal affiché en en-tête de la page.</div>
+                <input id="title" name="title" type="text" value="La Maison" maxlength="100" required />
+                <div class="field-meta"><span></span><span data-count-for="title">9 / 100</span></div>
+              </div>
+              <div class="about-field">
+                <label for="subtitle">Sous-titre / slogan</label>
+                <div class="helper-text">Petit sous-titre sous le titre principal.</div>
+                <input id="subtitle" name="subtitle" type="text" value="L&#39;art de l&#39;or et de l&#39;élégance" maxlength="150" />
+                <div class="field-meta"><span></span><span data-count-for="subtitle">30 / 150</span></div>
+              </div>
+              <div class="about-field">
+                <label for="alignment">Alignement du texte</label>
+                <div class="helper-text">Position du contenu sur la page publique.</div>
+                <select id="alignment" name="alignment">
+                  <option value="left" selected>Gauche</option>
+                  <option value="center" >Centre</option>
+                  <option value="right" >Droite</option>
+                </select>
+              </div>
+              <div class="about-field">
+                <label>Visible</label>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="visibleToggle" name="visible"  />
+                  <label class="form-check-label" for="visibleToggle">Afficher cette section sur la page publique</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="about-general-stack">
+            <section class="panel-card">
+              <div class="panel-card-header panel-card-header--compact">
+                <div class="panel-card-title panel-card-title--inline">
+                  <span class="panel-icon"><i class="bi bi-pencil"></i></span>
+                  <div>
+                    <h3>Résumé principal</h3>
+                  </div>
+                </div>
+                <i class="bi bi-chevron-up" aria-hidden="true"></i>
+              </div>
+              <div class="panel-card-body">
+                <div class="helper-text">Texte court d'introduction (format riche disponible).</div>
+                <div class="about-field">
+                  <div class="rich-editor" data-input-id="summary">GOLD Aura est une marque de luxe, dédiée à la beauté et à l&#39;élégance. Nous proposons une sélection haut de gamme de produits de parfumerie et cosmétiques enrichis en ingrédients nobles.</div>
+                  <textarea id="summary" name="summary" class="visually-hidden">GOLD Aura est une marque de luxe, dédiée à la beauté et à l&#39;élégance. Nous proposons une sélection haut de gamme de produits de parfumerie et cosmétiques enrichis en ingrédients nobles.</textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-card-header panel-card-header--compact">
+                <div class="panel-card-title panel-card-title--inline">
+                  <span class="panel-icon"><i class="bi bi-list-ul"></i></span>
+                  <h3>Résumé secondaire</h3>
+                </div>
+                <i class="bi bi-chevron-up" aria-hidden="true"></i>
+              </div>
+              <div class="panel-card-body">
+                <div class="about-field">
+                  <textarea id="alternate_summary" name="alternate_summary" maxlength="300" rows="3">Une maison où chaque détail brille et chaque parfum raconte une histoire.</textarea>
+                  <div class="field-meta"><span></span><span data-count-for="alternate_summary">73 / 300</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="about-tip">
+            <i class="bi bi-lightbulb"></i>
+            <span class="about-tip__copy"><strong>Conseil</strong><small>Prenez le temps de rédiger un contenu clair et inspirant. C'est ce qui inspire confiance à vos clients.</small></span>
+            <a href="/a-propos" target="_blank" rel="noopener">Voir la page <i class="bi bi-box-arrow-up-right"></i></a>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Hero Tab -->
+      <div class="about-card tab-panel" data-tab-panel="hero" hidden>
+        <div class="about-card-header">
+          <div>
+            <h2>Hero Section</h2>
+            <p>Badge, titre et image de couverture.</p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="card-toggle" aria-expanded="true">Collapse</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="about-field">
+            <label for="highlighted_value">Badge / Valeur</label>
+            <input id="highlighted_value" name="highlighted_value" type="text" value="Luxe, audace et raffinement" />
+            <div class="helper-text">Court libellé mis en avant sur le hero.</div>
+          </div>
+          <div class="about-field">
+            <label>Cover image</label>
+            <div class="media-upload" data-target-input="media_file_image">
+              <div class="media-preview" id="mainCoverPreview">
+                
+                  <div class="media-preview__placeholder">Aperçu de l'image</div>
+                
+              </div>
+              <div class="media-controls">
+                <input type="file" name="media_file_image" accept="image/*" class="visually-hidden" />
+                <button type="button" class="btn btn-ghost btn-upload">Upload</button>
+                <button type="button" class="btn btn-ghost btn-replace">Replace</button>
+                <button type="button" class="btn btn-ghost btn-delete">Delete</button>
+                <div class="helper-text">Recommandé : 1600x900 • Maximum : 25 Mo</div>
+              </div>
+            </div>
+          </div>
+          <div class="about-field">
+            <label for="text_align">Alignement du texte</label>
+            <select id="text_align" name="alignment">
+              <option value="left" selected>Gauche</option>
+              <option value="center" >Centre</option>
+              <option value="right" >Droite</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Tab -->
+      <div class="about-card tab-panel" data-tab-panel="story" hidden>
+        <div class="about-card-header">
+          <div>
+            <h2>Story Section</h2>
+            <p>Texte à gauche/droite avec image.</p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="card-toggle" aria-expanded="true">Collapse</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="about-field">
+            <label>Paragraph blocks</label>
+            <div id="paragraphsContainer" class="about-paragraphs" data-draggable-list>
+              
+              <div class="paragraph-card" data-paragraph-card draggable="true">
+                <div class="paragraph-card__header">
+                  <div class="drag-handle">☰</div>
+                  <h3>Paragraphe 1</h3>
+                  <div class="paragraph-actions">
+                    <button type="button" class="btn btn-ghost btn-up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-down">↓</button>
+                    <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                    <button type="button" class="btn btn-ghost" data-remove-paragraph>Delete</button>
+                    <button type="button" class="card-toggle">▾</button>
+                  </div>
+                </div>
+                <div class="paragraph-card__fields">
+                  <div class="about-field">
+                    <label>Titre</label>
+                    <input type="text" name="paragraph_title[]" value="" placeholder="Titre du paragraphe" />
+                  </div>
+                  <div class="about-field">
+                    <label>Contenu</label>
+                    <div class="rich-editor" data-input-id="paragraph_content_0">Depuis sa création, GOLD Aura célèbre l&#39;élégance intemporelle à travers une maroquinerie d&#39;exception. Chaque pièce est imaginée comme un bijou : pensée pour durer, façonnée pour briller.</div>
+                    <textarea id="paragraph_content_0" name="paragraph_content[]" class="visually-hidden">Depuis sa création, GOLD Aura célèbre l&#39;élégance intemporelle à travers une maroquinerie d&#39;exception. Chaque pièce est imaginée comme un bijou : pensée pour durer, façonnée pour briller.</textarea>
+                  </div>
+                  <div class="about-field">
+                    <label>Image</label>
+                    <div class="media-upload" data-target-input="paragraph_image[]">
+                      <div class="media-preview">
+                        
+                          <img src="http://127.0.0.1:5000/static/uploads/media/BUREAU-0fdbce1d3a0e4cbaad5e2afbfc4a9fac.png" alt="paragraph image" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'" />
+                        
+                      </div>
+                      <div class="media-controls">
+                        <input type="file" name="paragraph_image[]" accept="image/*" class="visually-hidden" />
+                        <button type="button" class="btn btn-ghost btn-upload">Upload</button>
+                        <button type="button" class="btn btn-ghost btn-replace">Replace</button>
+                        <button type="button" class="btn btn-ghost btn-delete">Delete</button>
+                        <div class="helper-text">Recommandé : 1200x800 • Maximum : 25 Mo</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="paragraph_image_url[]" value="uploads/media/BUREAU-0fdbce1d3a0e4cbaad5e2afbfc4a9fac.png" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="paragraph-card" data-paragraph-card draggable="true">
+                <div class="paragraph-card__header">
+                  <div class="drag-handle">☰</div>
+                  <h3>Paragraphe 2</h3>
+                  <div class="paragraph-actions">
+                    <button type="button" class="btn btn-ghost btn-up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-down">↓</button>
+                    <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                    <button type="button" class="btn btn-ghost" data-remove-paragraph>Delete</button>
+                    <button type="button" class="card-toggle">▾</button>
+                  </div>
+                </div>
+                <div class="paragraph-card__fields">
+                  <div class="about-field">
+                    <label>Titre</label>
+                    <input type="text" name="paragraph_title[]" value="" placeholder="Titre du paragraphe" />
+                  </div>
+                  <div class="about-field">
+                    <label>Contenu</label>
+                    <div class="rich-editor" data-input-id="paragraph_content_1">Nos ateliers conjuguent savoir-faire artisanal et matériaux nobles — cuirs pleine fleur, chaînes plaquées or, finitions polies à la main.</div>
+                    <textarea id="paragraph_content_1" name="paragraph_content[]" class="visually-hidden">Nos ateliers conjuguent savoir-faire artisanal et matériaux nobles — cuirs pleine fleur, chaînes plaquées or, finitions polies à la main.</textarea>
+                  </div>
+                  <div class="about-field">
+                    <label>Image</label>
+                    <div class="media-upload" data-target-input="paragraph_image[]">
+                      <div class="media-preview">
+                        
+                          <img src="http://127.0.0.1:5000/static/uploads/media/BUREAU-a402b527be714674b90c407906e9c025.png" alt="paragraph image" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'" />
+                        
+                      </div>
+                      <div class="media-controls">
+                        <input type="file" name="paragraph_image[]" accept="image/*" class="visually-hidden" />
+                        <button type="button" class="btn btn-ghost btn-upload">Upload</button>
+                        <button type="button" class="btn btn-ghost btn-replace">Replace</button>
+                        <button type="button" class="btn btn-ghost btn-delete">Delete</button>
+                        <div class="helper-text">Recommandé : 1200x800 • Maximum : 25 Mo</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="paragraph_image_url[]" value="uploads/media/BUREAU-a402b527be714674b90c407906e9c025.png" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="paragraph-card" data-paragraph-card draggable="true">
+                <div class="paragraph-card__header">
+                  <div class="drag-handle">☰</div>
+                  <h3>Paragraphe 3</h3>
+                  <div class="paragraph-actions">
+                    <button type="button" class="btn btn-ghost btn-up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-down">↓</button>
+                    <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                    <button type="button" class="btn btn-ghost" data-remove-paragraph>Delete</button>
+                    <button type="button" class="card-toggle">▾</button>
+                  </div>
+                </div>
+                <div class="paragraph-card__fields">
+                  <div class="about-field">
+                    <label>Titre</label>
+                    <input type="text" name="paragraph_title[]" value="" placeholder="Titre du paragraphe" />
+                  </div>
+                  <div class="about-field">
+                    <label>Contenu</label>
+                    <div class="rich-editor" data-input-id="paragraph_content_2">Nous sommes fiers de proposer un service client personnalisé, avec des conseils sur mesure et une livraison rapide dans tout le pays.</div>
+                    <textarea id="paragraph_content_2" name="paragraph_content[]" class="visually-hidden">Nous sommes fiers de proposer un service client personnalisé, avec des conseils sur mesure et une livraison rapide dans tout le pays.</textarea>
+                  </div>
+                  <div class="about-field">
+                    <label>Image</label>
+                    <div class="media-upload" data-target-input="paragraph_image[]">
+                      <div class="media-preview">
+                        
+                          <img src="http://127.0.0.1:5000/static/uploads/media/BUREAU-6561acb72fc04ad8bef733fb65acd12b.png" alt="paragraph image" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'" />
+                        
+                      </div>
+                      <div class="media-controls">
+                        <input type="file" name="paragraph_image[]" accept="image/*" class="visually-hidden" />
+                        <button type="button" class="btn btn-ghost btn-upload">Upload</button>
+                        <button type="button" class="btn btn-ghost btn-replace">Replace</button>
+                        <button type="button" class="btn btn-ghost btn-delete">Delete</button>
+                        <div class="helper-text">Recommandé : 1200x800 • Maximum : 25 Mo</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="paragraph_image_url[]" value="uploads/media/BUREAU-6561acb72fc04ad8bef733fb65acd12b.png" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="paragraph-card" data-paragraph-card draggable="true">
+                <div class="paragraph-card__header">
+                  <div class="drag-handle">☰</div>
+                  <h3>Paragraphe 4</h3>
+                  <div class="paragraph-actions">
+                    <button type="button" class="btn btn-ghost btn-up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-down">↓</button>
+                    <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                    <button type="button" class="btn btn-ghost" data-remove-paragraph>Delete</button>
+                    <button type="button" class="card-toggle">▾</button>
+                  </div>
+                </div>
+                <div class="paragraph-card__fields">
+                  <div class="about-field">
+                    <label>Titre</label>
+                    <input type="text" name="paragraph_title[]" value="ssssssssssssssssssssssssss" placeholder="Titre du paragraphe" />
+                  </div>
+                  <div class="about-field">
+                    <label>Contenu</label>
+                    <div class="rich-editor" data-input-id="paragraph_content_3">ssssssssssssssssssssssssss</div>
+                    <textarea id="paragraph_content_3" name="paragraph_content[]" class="visually-hidden">ssssssssssssssssssssssssss</textarea>
+                  </div>
+                  <div class="about-field">
+                    <label>Image</label>
+                    <div class="media-upload" data-target-input="paragraph_image[]">
+                      <div class="media-preview">
+                        
+                          <div class="media-preview__placeholder">Aperçu</div>
+                        
+                      </div>
+                      <div class="media-controls">
+                        <input type="file" name="paragraph_image[]" accept="image/*" class="visually-hidden" />
+                        <button type="button" class="btn btn-ghost btn-upload">Upload</button>
+                        <button type="button" class="btn btn-ghost btn-replace">Replace</button>
+                        <button type="button" class="btn btn-ghost btn-delete">Delete</button>
+                        <div class="helper-text">Recommandé : 1200x800 • Maximum : 25 Mo</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="paragraph_image_url[]" value="" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="paragraph-card" data-paragraph-card draggable="true">
+                <div class="paragraph-card__header">
+                  <div class="drag-handle">☰</div>
+                  <h3>Paragraphe 5</h3>
+                  <div class="paragraph-actions">
+                    <button type="button" class="btn btn-ghost btn-up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-down">↓</button>
+                    <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                    <button type="button" class="btn btn-ghost" data-remove-paragraph>Delete</button>
+                    <button type="button" class="card-toggle">▾</button>
+                  </div>
+                </div>
+                <div class="paragraph-card__fields">
+                  <div class="about-field">
+                    <label>Titre</label>
+                    <input type="text" name="paragraph_title[]" value="ssssssssssssssssssssssss" placeholder="Titre du paragraphe" />
+                  </div>
+                  <div class="about-field">
+                    <label>Contenu</label>
+                    <div class="rich-editor" data-input-id="paragraph_content_4">sssssssssssssssssss</div>
+                    <textarea id="paragraph_content_4" name="paragraph_content[]" class="visually-hidden">sssssssssssssssssss</textarea>
+                  </div>
+                  <div class="about-field">
+                    <label>Image</label>
+                    <div class="media-upload" data-target-input="paragraph_image[]">
+                      <div class="media-preview">
+                        
+                          <div class="media-preview__placeholder">Aperçu</div>
+                        
+                      </div>
+                      <div class="media-controls">
+                        <input type="file" name="paragraph_image[]" accept="image/*" class="visually-hidden" />
+                        <button type="button" class="btn btn-ghost btn-upload">Upload</button>
+                        <button type="button" class="btn btn-ghost btn-replace">Replace</button>
+                        <button type="button" class="btn btn-ghost btn-delete">Delete</button>
+                        <div class="helper-text">Recommandé : 1200x800 • Maximum : 25 Mo</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="paragraph_image_url[]" value="" />
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+            <button type="button" class="add-paragraph" id="addParagraphButton">+ Ajouter un paragraphe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values Tab -->
+      <div class="about-card tab-panel" data-tab-panel="values" hidden>
+        <div class="about-card-header">
+          <div>
+            <h2>Values</h2>
+            <p>Cards with icon, title and description.</p>
+          </div>
+        </div>
+        <fieldset class="about-field">
+          <label>Values</label>
+          <div class="values-list" id="valuesList" data-draggable-list>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="La Maison" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="L&#39;Art De L&#39;Or Et De L&#39;Élégance" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles." placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire." placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Image" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Luxe, Audace Et Raffinement" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Uploads/Media/Bureau-6561Acb72Fc04Ad8Bef733Fb65Acd12B.Png|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Uploads/Media/Bureau-6561Acb72Fc04Ad8Bef733Fb65Acd12B.Png|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Uploads/Media/Bureau-6561Acb72Fc04Ad8Bef733Fb65Acd12B.Png|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Uploads/Media/Bureau-6561Acb72Fc04Ad8Bef733Fb65Acd12B.Png|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Uploads/Media/Bureau-6561Acb72Fc04Ad8Bef733Fb65Acd12B.Png|Image|Uploads/Media/Bureau-Eacc0Bb0D4Ee4244Bc710256C9D05Ae4.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Uploads/Media/Bureau-Eacc0Bb0D4Ee4244Bc710256C9D05Ae4.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Uploads/Media/Bureau-Eacc0Bb0D4Ee4244Bc710256C9D05Ae4.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Uploads/Media/Bureau-Eacc0Bb0D4Ee4244Bc710256C9D05Ae4.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Uploads/Media/Bureau-Eacc0Bb0D4Ee4244Bc710256C9D05Ae4.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Uploads/Media/Esith-Couleur-600X315-Cropped-2-Aeb255Af7B024D7D84Be19Df239760Fe.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Uploads/Media/Bureau-324Ad17122Ba434Fb03Adb4Ecd1Bca7D.Png|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|La Maison|L&#39;Art De L&#39;Or Et De L&#39;Élégance|Gold Aura Est Une Marque De Luxe, Dédiée À La Beauté Et À L&#39;Élégance. Nous Proposons Une Sélection Haut De Gamme De Produits De Parfumerie Et Cosmétiques Enrichis En Ingrédients Nobles.|Une Maison Où Chaque Détail Brille Et Chaque Parfum Raconte Une Histoire.|Image|Luxe, Audace Et Raffinement|Artisanat|Dorure|Exclusivité|Émotion|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left|Playfair Display|#111111|#4A4A4A|#333333|#Ffffff|#D4Af37|Left|Fade|Left" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Playfair Display" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="#111111" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="#4A4A4A" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="#333333" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="#Ffffff" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="#D4Af37" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Left" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Fade" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="Left" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+            <div class="value-item" data-value-item draggable="true">
+              <div class="value-item__inputs">
+                <input type="text" name="value_icon[]" value="bi-star-fill" placeholder="Icon (bi-*)" />
+                <input type="text" name="value_title[]" value="" placeholder="Titre" />
+                <input type="text" name="value_description[]" value="" placeholder="Description" />
+              </div>
+              <div class="value-actions">
+                <button type="button" class="btn btn-ghost btn-up">↑</button>
+                <button type="button" class="btn btn-ghost btn-down">↓</button>
+                <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+                <button type="button" class="btn btn-ghost" data-remove-value>×</button>
+              </div>
+            </div>
+            
+          </div>
+          <button type="button" class="add-paragraph" id="addValueButton">+ Ajouter une valeur</button>
+        </fieldset>
+      </div>
+
+      <!-- Media Tab -->
+      <div class="about-card tab-panel" data-tab-panel="media" hidden>
+        <div class="about-card-header">
+          <div>
+            <h2> Médias</h2>
+            <p>Cover image, video URL and uploads.</p>
+          </div>
+        </div>
+        <div class="about-field">
+          <label for="media_url">URL image, vidéo ou lien YouTube</label>
+          <input id="media_url" name="media_url" type="text" value="" placeholder="URL image, vidéo ou lien YouTube..." />
+          <div class="helper-text">YouTube links will be embedded automatically.</div>
+        </div>
+        <div class="about-field">
+          <label>Or upload media files</label>
+          <div class="media-upload-row">
+            <div class="media-upload" data-target-input="media_file_image">
+              <div class="media-preview" id="coverPreview">
+                
+                  <div class="media-preview__placeholder">Aperçu de l'image de couverture</div>
+                
+              </div>
+              <div class="media-controls">
+                <input type="file" name="media_file_image" accept="image/*" class="visually-hidden" />
+                <input type="file" name="media_file_video" accept="video/*" class="visually-hidden" />
+                <button type="button" class="btn btn-ghost btn-upload">Upload Image</button>
+                <button type="button" class="btn btn-ghost btn-upload-video">Upload Video</button>
+                <button type="button" class="btn btn-ghost btn-delete" data-delete-media>Delete</button>
+                <div class="helper-text">Recommandé : 1600x900 • Maximum : 25 Mo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO Tab (keeps existing fields but grouped) -->
+      <div class="about-card tab-panel" data-tab-panel="seo" hidden>
+        <div class="about-card-header">
+          <div>
+            <h2>SEO</h2>
+            <p>Méta titre et description (optionnel).</p>
+          </div>
+        </div>
+        <div class="about-field">
+          <label for="meta_title">Meta Title</label>
+          <input id="meta_title" name="meta_title" type="text" value="" />
+          <div class="helper-text">Titre utilisé par les moteurs de recherche.</div>
+        </div>
+        <div class="about-field">
+          <label for="meta_description">Meta Description</label>
+          <textarea id="meta_description" name="meta_description"></textarea>
+        </div>
+      </div>
+
+      <!-- Preview Tab -->
+      <div class="about-card tab-panel" data-tab-panel="preview" hidden>
+        <div class="about-card-header">
+          <div>
+            <h2> Aperçu</h2>
+            <p>Visualisation rapide du contenu enregistré.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Prévisualisation en direct non disponible dans cet éditeur. Enregistrez les modifications et consultez la page publique pour voir le rendu final.</p>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-gold" type="submit">Enregistrer</button>
+        <button class="btn btn-ghost" type="submit" name="action" value="reset_about_defaults">Réinitialiser</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="http://127.0.0.1:5000/static/js/draft.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin_responsive.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-ui.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-tab-state.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('about-form');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const saveStatus = document.getElementById('saveStatus');
+    const saveStatusTitle = document.getElementById('saveStatusTitle');
+    const saveStatusDetail = document.getElementById('saveStatusDetail');
+    const saveSticky = document.getElementById('saveSticky');
+    const undoBtn = document.getElementById('undoBtn');
+    const valuesList = document.getElementById('valuesList');
+    const addValueButton = document.getElementById('addValueButton');
+    const paragraphsContainer = document.getElementById('paragraphsContainer');
+    const addParagraphButton = document.getElementById('addParagraphButton');
+    const mediaUrlField = document.getElementById('media_url');
+    const coverPreview = document.getElementById('coverPreview');
+
+    if (window.AdminTabState && typeof window.AdminTabState.setActiveTab === 'function') {
+      const initialTab = new URLSearchParams(window.location.search).get('tab') || 'general';
+      window.AdminTabState.setActiveTab(initialTab, { persist: false, updateUrl: false });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.AdminTabState && typeof window.AdminTabState.setActiveTab === 'function') {
+          window.AdminTabState.setActiveTab(btn.dataset.tab, { persist: true, updateUrl: true });
+        }
+      });
+    });
+
+    function markDirty() {
+      if (!saveStatus) return;
+      if (saveStatusTitle) saveStatusTitle.textContent = 'Non enregistré';
+      if (saveStatusDetail) saveStatusDetail.textContent = 'Modifications en attente';
+      saveStatus.classList.add('dirty');
+    }
+
+    function resetSaveStatus() {
+      if (!saveStatus) return;
+      if (saveStatusTitle) saveStatusTitle.textContent = 'Enregistré';
+      if (saveStatusDetail) saveStatusDetail.textContent = 'Prêt à modifier';
+      saveStatus.classList.remove('dirty');
+    }
+
+    document.querySelectorAll('[maxlength]').forEach((field) => {
+      const counter = document.querySelector(`[data-count-for="${field.id}"]`);
+      if (!counter) return;
+      const updateCounter = () => { counter.textContent = `${field.value.length} / ${field.maxLength}`; };
+      field.addEventListener('input', updateCounter);
+      updateCounter();
+    });
+
+    function createValueItem(icon = 'bi-star-fill', title = '', description = '') {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'value-item';
+      wrapper.dataset.valueItem = '';
+      wrapper.draggable = true;
+      wrapper.innerHTML = `
+        <div class="value-item__inputs">
+          <input type="text" name="value_icon[]" value="${icon.replace(/"/g, '&quot;')}" placeholder="Icon (bi-*)" />
+          <input type="text" name="value_title[]" value="${title.replace(/"/g, '&quot;')}" placeholder="Titre" />
+          <input type="text" name="value_description[]" value="${description.replace(/"/g, '&quot;')}" placeholder="Description" />
+        </div>
+        <div class="value-actions">
+          <button type="button" class="btn btn-ghost btn-up">↑</button>
+          <button type="button" class="btn btn-ghost btn-down">↓</button>
+          <button type="button" class="btn btn-ghost" data-remove-value title="Supprimer cette valeur">×</button>
+        </div>
+      `;
+      wrapper.querySelector('[data-remove-value]').addEventListener('click', () => wrapper.remove());
+      return wrapper;
+    }
+
+    function createParagraphCard(title = '', content = '') {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'paragraph-card';
+      wrapper.dataset.paragraphCard = '';
+      wrapper.draggable = true;
+      wrapper.innerHTML = `
+        <div class="paragraph-card__header">
+          <div class="drag-handle">☰</div>
+          <h3>Paragraphe</h3>
+          <div class="paragraph-actions">
+            <button type="button" class="btn btn-ghost btn-up">↑</button>
+            <button type="button" class="btn btn-ghost btn-down">↓</button>
+            <button type="button" class="btn btn-ghost btn-duplicate">Duplicate</button>
+            <button type="button" class="btn btn-ghost" data-remove-paragraph title="Supprimer ce paragraphe">Delete</button>
+            <button type="button" class="card-toggle" aria-expanded="true">Collapse</button>
+          </div>
+        </div>
+        <div class="paragraph-card__fields">
+          <div class="about-field">
+            <label>Titre</label>
+            <input type="text" name="paragraph_title[]" value="${title.replace(/"/g, '&quot;')}" placeholder="Titre du paragraphe" />
+          </div>
+          <div class="about-field">
+            <label>Contenu</label>
+            <textarea name="paragraph_content[]" rows="4" placeholder="Texte du paragraphe">${content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+          </div>
+          <input type="hidden" name="paragraph_image_url[]" value="" />
+        </div>
+      `;
+      wrapper.querySelector('[data-remove-paragraph]').addEventListener('click', () => {
+        wrapper.remove();
+        updateParagraphHeaders();
+      });
+      wrapper.querySelector('.card-toggle').addEventListener('click', () => {
+        wrapper.classList.toggle('collapsed');
+        wrapper.querySelector('.card-toggle').textContent = wrapper.classList.contains('collapsed') ? 'Expand' : 'Collapse';
+      });
+      return wrapper;
+    }
+
+    function updateParagraphHeaders() {
+      const cards = paragraphsContainer?.querySelectorAll('[data-paragraph-card]') || [];
+      cards.forEach((card, index) => {
+        const heading = card.querySelector('.paragraph-card__header h3');
+        if (heading) heading.textContent = `Paragraphe ${index + 1}`;
+      });
+    }
+
+    addValueButton?.addEventListener('click', () => {
+      valuesList?.appendChild(createValueItem());
+      markDirty();
+    });
+
+    valuesList?.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-remove-value], .btn-up, .btn-down');
+      if (!button) return;
+      const item = button.closest('[data-value-item]');
+      if (!item) return;
+      if (button.matches('[data-remove-value]')) {
+        item.remove();
+        markDirty();
+      }
+      if (button.classList.contains('btn-up') && item.previousElementSibling) {
+        item.parentNode.insertBefore(item, item.previousElementSibling);
+        markDirty();
+      }
+      if (button.classList.contains('btn-down') && item.nextElementSibling) {
+        item.parentNode.insertBefore(item.nextElementSibling, item);
+        markDirty();
+      }
+    });
+
+    addParagraphButton?.addEventListener('click', () => {
+      paragraphsContainer?.appendChild(createParagraphCard());
+      updateParagraphHeaders();
+      markDirty();
+    });
+
+    paragraphsContainer?.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-remove-paragraph], .btn-up, .btn-down, .btn-duplicate, .card-toggle');
+      if (!button) return;
+      const card = button.closest('[data-paragraph-card]');
+      if (!card) return;
+      if (button.matches('[data-remove-paragraph]')) {
+        card.remove();
+        updateParagraphHeaders();
+        markDirty();
+        return;
+      }
+      if (button.classList.contains('btn-up') && card.previousElementSibling) {
+        card.parentNode.insertBefore(card, card.previousElementSibling);
+        updateParagraphHeaders();
+        markDirty();
+        return;
+      }
+      if (button.classList.contains('btn-down') && card.nextElementSibling) {
+        card.parentNode.insertBefore(card.nextElementSibling, card);
+        updateParagraphHeaders();
+        markDirty();
+        return;
+      }
+      if (button.classList.contains('btn-duplicate')) {
+        const clone = card.cloneNode(true);
+        clone.querySelectorAll('[data-remove-paragraph]').forEach(el => el.addEventListener('click', () => { clone.remove(); updateParagraphHeaders(); markDirty(); }));
+        clone.querySelector('.card-toggle')?.addEventListener('click', () => {
+          clone.classList.toggle('collapsed');
+          clone.querySelector('.card-toggle').textContent = clone.classList.contains('collapsed') ? 'Expand' : 'Collapse';
+        });
+        paragraphsContainer?.insertBefore(clone, card.nextSibling);
+        updateParagraphHeaders();
+        markDirty();
+        return;
+      }
+      if (button.classList.contains('card-toggle')) {
+        const expanded = !card.classList.toggle('collapsed');
+        button.textContent = expanded ? 'Collapse' : 'Expand';
+        button.setAttribute('aria-expanded', expanded);
+      }
+    });
+
+    function initRichEditors() {
+      document.querySelectorAll('.rich-editor').forEach((editor) => {
+        const initialValue = editor.innerHTML.trim();
+        editor.innerHTML = '';
+        const toolbar = document.createElement('div');
+        toolbar.className = 'rich-editor-toolbar';
+        const content = document.createElement('div');
+        content.className = 'rich-editor__content';
+        content.contentEditable = 'true';
+        content.innerHTML = initialValue;
+
+        const controls = [
+          { command: 'bold', label: 'B' },
+          { command: 'italic', label: 'I' },
+          { command: 'underline', label: 'U' },
+          { command: 'insertUnorderedList', label: '• List' },
+          { command: 'insertOrderedList', label: '1. List' },
+          { command: 'formatBlock', arg: 'blockquote', label: 'Quote' }
+        ];
+
+        controls.forEach(({ command, arg, label }) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = label;
+          button.addEventListener('click', () => {
+            document.execCommand(command, false, arg || null);
+            content.focus();
+            syncEditor();
+          });
+          toolbar.appendChild(button);
+        });
+
+        editor.appendChild(toolbar);
+        editor.appendChild(content);
+
+        const inputId = editor.dataset.inputId;
+        const textarea = inputId ? document.getElementById(inputId) : null;
+
+        function syncEditor() {
+          if (textarea) textarea.value = content.innerHTML;
+          markDirty();
+        }
+
+        content.addEventListener('input', syncEditor);
+        content.addEventListener('blur', syncEditor);
+      });
+    }
+
+    initRichEditors();
+
+    form?.querySelectorAll('input, textarea, select').forEach(element => {
+      element.addEventListener('input', markDirty);
+    });
+
+    function updateCoverPreview(url) {
+      if (!coverPreview) return;
+      coverPreview.innerHTML = '';
+      if (!url) {
+        coverPreview.innerHTML = '<div class="media-preview__placeholder">Aperçu de l\'image de couverture</div>';
+        return;
+      }
+      const youtubeRx = /(?:youtube\.com.*v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i;
+      const videoExtRx = /\.(mp4|webm|ogv|mov|avi|mkv)(?:\?.*)?$/i;
+      if (youtubeRx.test(url)) {
+        const id = (url.match(youtubeRx) || [])[1];
+        if (id) {
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + id;
+          iframe.frameBorder = '0';
+          iframe.allowFullscreen = true;
+          iframe.style.width = '100%';
+          iframe.style.height = '100%';
+          coverPreview.appendChild(iframe);
+          return;
+        }
+      }
+      if (videoExtRx.test(url)) {
+        const video = document.createElement('video');
+        video.src = url;
+        video.playsInline = true;
+        video.muted = true;
+        video.loop = true;
+        video.style.width = '100%';
+        video.style.height = '100%';
+        video.style.objectFit = 'cover';
+        video.addEventListener('error', function () {
+          coverPreview.innerHTML = '<div class="media-preview__placeholder">URL video non valide ou introuvable</div>';
+        });
+        coverPreview.appendChild(video);
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Image de couverture';
+      img.addEventListener('error', function () {
+        coverPreview.innerHTML = '<div class="media-preview__placeholder">URL non valide ou image introuvable</div>';
+      });
+      img.addEventListener('load', function () {
+        coverPreview.innerHTML = '';
+        coverPreview.appendChild(img);
+      });
+    }
+
+    mediaUrlField?.addEventListener('input', function () {
+      updateCoverPreview(mediaUrlField.value.trim());
+    });
+
+    if (mediaUrlField?.value.trim()) {
+      updateCoverPreview(mediaUrlField.value.trim());
+    }
+
+    document.querySelectorAll('.media-upload').forEach(wrapper => {
+      const fileInput = wrapper.querySelector('input[type="file"]');
+      const preview = wrapper.querySelector('.media-preview');
+      const btnUpload = wrapper.querySelector('.btn-upload');
+      const btnReplace = wrapper.querySelector('.btn-replace');
+      const btnDelete = wrapper.querySelector('.btn-delete');
+      btnUpload?.addEventListener('click', () => fileInput?.click());
+      btnReplace?.addEventListener('click', () => fileInput?.click());
+      btnDelete?.addEventListener('click', () => {
+        if (preview) preview.innerHTML = '<div class="media-preview__placeholder">Aperçu</div>';
+        const hidden = wrapper.querySelector('input[type="hidden"]');
+        if (hidden) hidden.value = '';
+        markDirty();
+      });
+      fileInput?.addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (preview) preview.innerHTML = `<img src="${ev.target.result}" />`;
+          markDirty();
+        };
+        reader.readAsDataURL(f);
+      });
+    });
+
+    if (undoBtn) {
+      undoBtn.addEventListener('click', function () {
+        form?.reset();
+        window.location.reload();
+      });
+    }
+
+    const collapsibles = document.querySelectorAll('.card-toggle');
+    collapsibles.forEach(button => {
+      button.addEventListener('click', function () {
+        const card = button.closest('.about-card, .paragraph-card');
+        if (!card) return;
+        const expanded = !card.classList.toggle('collapsed');
+        button.textContent = expanded ? 'Collapse' : 'Expand';
+        button.setAttribute('aria-expanded', expanded);
+      });
+    });
+
+    form?.addEventListener('submit', function () {
+      if (saveStatusTitle) saveStatusTitle.textContent = 'Enregistrement...';
+      if (saveStatusDetail) saveStatusDetail.textContent = 'Veuillez patienter';
+    });
+  });
+</script>
+
+</body>
+</html>

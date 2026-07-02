@@ -5227,7 +5227,7 @@ body.modal-open {
   margin: 0 auto;
   border-radius: 18px;
   overflow: hidden;
-  background: #202020fff;
+  background: #111111;
   border: 1px solid rgba(15, 15, 15, 0.4);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
   transform: scale(var(--builder-preview-scale));
@@ -5267,7 +5267,7 @@ body.modal-open {
   width: 100%;
   min-height: 72dvh;
   border: 0;
-  background: #202020fff;
+  background: #111111;
 }
 
 .builder-preview-surface {
@@ -7184,14 +7184,16 @@ select:focus,
   box-shadow: 0 0 24px rgba(46,139,255,.45) !important;
 }
 
-[style*="background:#202020"],
-[style*="background: #202020"],
-[style*="background:#202020fff"],
-[style*="background: #202020fff"],
-[style*="background:#202020"],
-[style*="background: #202020"],
-[style*="background:#202020af5"],
-[style*="background: #202020af5"] {
+body.admin-body [style*="background:#fff"],
+body.admin-body [style*="background: #fff"],
+body.admin-body [style*="background:#ffffff"],
+body.admin-body [style*="background: #ffffff"],
+body.admin-body [style*="background:white"],
+body.admin-body [style*="background: white"],
+body.admin-body [style*="background:#fcfaf6"],
+body.admin-body [style*="background: #fcfaf6"],
+body.admin-body [style*="background:#fffaf5"],
+body.admin-body [style*="background: #fffaf5"] {
   background: var(--admin-card) !important;
   color: var(--admin-text) !important;
   border-color: var(--admin-border-soft) !important;
@@ -7396,3 +7398,271 @@ body.admin-body ::selection {
 .builder-selection-toolbar button {
   border-radius: 999px !important;
 }
+
+/* ==========================================================
+   GOLD Aura Admin 10/10 Final Interaction Polish
+   ========================================================== */
+body.admin-body * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212,175,55,.34) transparent;
+}
+
+body.admin-body *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body.admin-body *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.admin-body *::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(212,175,55,.34);
+  background-clip: content-box;
+}
+
+body.admin-body a:focus-visible,
+body.admin-body button:focus-visible,
+body.admin-body input:focus-visible,
+body.admin-body textarea:focus-visible,
+body.admin-body select:focus-visible,
+body.admin-body [tabindex]:focus-visible {
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(46,139,255,.34), 0 0 0 6px rgba(46,139,255,.10) !important;
+  border-color: rgba(46,139,255,.72) !important;
+}
+
+body.admin-body .btn:disabled,
+body.admin-body button:disabled,
+body.admin-body .btn.disabled,
+body.admin-body .btn[aria-disabled="true"],
+body.admin-body button[aria-disabled="true"] {
+  opacity: .42 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+  filter: grayscale(.25);
+}
+
+body.admin-body .btn.is-loading,
+body.admin-body button.is-loading,
+body.admin-body [data-loading="true"] {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+body.admin-body .btn.is-loading::after,
+body.admin-body button.is-loading::after,
+body.admin-body [data-loading="true"]::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.28);
+  border-top-color: var(--admin-gold);
+  animation: adminSpin 760ms linear infinite;
+}
+
+@keyframes adminSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes adminFadeUp {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes adminModalIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes adminShimmer {
+  to { transform: translateX(100%); }
+}
+
+body.admin-body .admin-page > *,
+body.admin-body .dashboard-container > *,
+body.admin-body .admin-panel > * {
+  animation: adminFadeUp 240ms cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform, opacity;
+}
+
+body.admin-body .modal.show .modal-dialog,
+body.admin-body .user-modal-backdrop:not(.is-hidden) .user-modal-card {
+  animation: adminModalIn 220ms cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform, opacity;
+}
+
+body.admin-body .modal-backdrop.show,
+body.admin-body .user-modal-backdrop {
+  background: rgba(0,0,0,.68) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body.admin-body .empty-state,
+body.admin-body .user-modal-empty,
+body.admin-body .builder-empty-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 28px !important;
+  text-align: center;
+  border-radius: var(--admin-radius-lg) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212,175,55,.14), transparent 18rem),
+    linear-gradient(180deg, rgba(32,32,32,.96), rgba(21,21,21,.96)) !important;
+  border: 1px dashed rgba(212,175,55,.24) !important;
+  color: var(--admin-text-2) !important;
+}
+
+body.admin-body .empty-state::before,
+body.admin-body .user-modal-empty::before,
+body.admin-body .builder-empty-card::before {
+  content: "";
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(212,175,55,.95), rgba(232,199,90,.78)),
+    var(--admin-gold);
+  box-shadow: 0 18px 38px rgba(212,175,55,.16);
+  mask: radial-gradient(circle at 50% 35%, transparent 0 8px, #000 9px), linear-gradient(#000 0 0);
+}
+
+body.admin-body .skeleton,
+body.admin-body .is-skeleton,
+body.admin-body [data-skeleton] {
+  position: relative;
+  overflow: hidden;
+  color: transparent !important;
+  background: rgba(255,255,255,.055) !important;
+  border-radius: 14px !important;
+}
+
+body.admin-body .skeleton::after,
+body.admin-body .is-skeleton::after,
+body.admin-body [data-skeleton]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+  animation: adminShimmer 1.35s ease-in-out infinite;
+}
+
+body.admin-body .table-row input[type="checkbox"],
+body.admin-body table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+}
+
+body.admin-body tr:has(input[type="checkbox"]:checked),
+body.admin-body .table-row:has(input[type="checkbox"]:checked) {
+  background: rgba(46,139,255,.10) !important;
+  box-shadow: inset 3px 0 0 var(--admin-selection);
+}
+
+body.admin-body .status-success,
+body.admin-body .badge-success,
+body.admin-body .badge-delivered,
+body.admin-body .status-pill--success {
+  background: rgba(46,204,113,.12) !important;
+  color: #8ff0b4 !important;
+  border-color: rgba(46,204,113,.24) !important;
+}
+
+body.admin-body .status-danger,
+body.admin-body .badge-danger,
+body.admin-body .badge-cancelled,
+body.admin-body .status-pill--danger {
+  background: rgba(231,76,60,.12) !important;
+  color: #ffb0a8 !important;
+  border-color: rgba(231,76,60,.26) !important;
+}
+
+body.admin-body .status-warning,
+body.admin-body .badge-warning,
+body.admin-body .badge-pending,
+body.admin-body .status-pill--warning {
+  background: rgba(212,175,55,.14) !important;
+  color: var(--admin-gold-2) !important;
+  border-color: rgba(212,175,55,.26) !important;
+}
+
+body.admin-body .admin-mobile-toggle {
+  border-radius: 14px !important;
+  border: 1px solid var(--admin-border-soft) !important;
+  background: rgba(255,255,255,.05) !important;
+}
+
+body.admin-body .admin-sidebar-overlay.is-visible {
+  background: rgba(0,0,0,.68) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.builder-bottom-zoom,
+.builder-preview-controls,
+.builder-device-switch {
+  background: rgba(255,255,255,.045) !important;
+  border: 1px solid rgba(255,255,255,.07) !important;
+  border-radius: 18px !important;
+}
+
+.builder-preview-zoom__select,
+.builder-page .builder-page-switcher select {
+  cursor: pointer;
+}
+
+.builder-preview-surface:not([hidden]) {
+  animation: adminFadeUp 180ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.admin-body *,
+  body.admin-body *::before,
+  body.admin-body *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.admin-body .admin-content {
+    padding: 12px !important;
+  }
+
+  body.admin-body .admin-header,
+  body.admin-body .dashboard-header,
+  body.admin-body .card-header {
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  body.admin-body .product-item {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.admin-body .product-item__image {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  body.admin-body .btn,
+  body.admin-body button,
+  body.admin-body .admin-view-site-btn {
+    min-height: 44px;
+  }
+}
+

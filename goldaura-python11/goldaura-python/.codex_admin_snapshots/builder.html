@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Builder | GOLD Aura Admin</title>
+<meta name="description" content="Administration GOLD Aura">
+<link rel="icon" href="http://127.0.0.1:5000/static/img/logo-goldaura.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/style.css">
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/admin.css">
+
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/luxury-overrides.css">
+</head>
+<body class="admin-body">
+  <div class="admin-sidebar-overlay" aria-hidden="true"></div>
+  <div class="admin-app">
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-sidebar__brand">
+        <div class="admin-sidebar__logo">GA</div>
+        <div>
+          <h2>GOLD Aura</h2>
+          <p>Administration</p>
+        </div>
+      </a>
+      
+      <nav class="admin-nav">
+        <div class="admin-nav-group" aria-label="Main">
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/products" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+            <span class="nav-label">Produits</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/categories" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="tags"></i></span>
+            <span class="nav-label">Catégories</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Content">
+          <a href="http://127.0.0.1:5000/admin/website-builder" class="admin-nav-link active" aria-current="page">
+            <span class="nav-icon"><i data-lucide="panels-top-left"></i></span>
+            <span class="nav-label">Website Builder</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/homepage" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="home"></i></span>
+            <span class="nav-label">Accueil</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/about" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="info"></i></span>
+            <span class="nav-label">À propos</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/home/hero" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="image"></i></span>
+            <span class="nav-label">Hero</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Shop">
+          <a href="/history" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+            <span class="nav-label">Commandes</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/shipping" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="truck"></i></span>
+            <span class="nav-label">Livraison</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="System">
+          <a href="http://127.0.0.1:5000/admin/statistics" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <span class="nav-label">Statistiques</span>
+          </a>
+          
+          <a href="http://127.0.0.1:5000/admin/audit-logs" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shield-check"></i></span>
+            <span class="nav-label">Audit Logs</span>
+          </a>
+          
+          
+          <a href="http://127.0.0.1:5000/admin/users" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="users"></i></span>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/settings" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label">Paramètres</span>
+          </a>
+          
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        
+        <a href="/logout" class="admin-nav-link">
+          <span class="nav-icon"><i data-lucide="log-out"></i></span>
+          <span class="nav-label">Déconnexion</span>
+        </a>
+        
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="admin-mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-topbar__brand">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>Website Builder</h1>
+            </div>
+          </a>
+        </div>
+        <div class="admin-topbar__actions">
+          <form class="admin-command-search" action="http://127.0.0.1:5000/admin/products" method="get" role="search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Recherche admin">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" class="admin-icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="admin-notification-dot" aria-hidden="true"></span>
+          </button>
+          <a href="/" class="admin-view-site-btn" target="_blank" rel="noopener">
+            <i data-lucide="eye"></i>
+            <span>Voir le site</span>
+          </a>
+          <div class="admin-user-menu">
+            <button type="button" class="admin-user-menu__button" aria-haspopup="true" aria-expanded="false">
+              <span class="admin-topbar__avatar">G</span>
+              <span class="admin-user-menu__identity">
+                <strong>goldaura</strong>
+                <span>CEO</span>
+              </span>
+              <i data-lucide="chevron-down" class="admin-user-menu__chevron"></i>
+            </button>
+            <div class="admin-user-menu__dropdown" role="menu">
+              <a href="/profile" role="menuitem"><i data-lucide="user"></i><span>Mon profil</span></a>
+              <a href="http://127.0.0.1:5000/admin/settings" role="menuitem"><i data-lucide="settings"></i><span>Paramètres</span></a>
+              <a href="/" target="_blank" rel="noopener" role="menuitem"><i data-lucide="home"></i><span>Voir le site</span></a>
+              <a href="/logout" role="menuitem" class="admin-user-menu__logout"><i data-lucide="log-out"></i><span>Déconnexion</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        
+          
+        
+
+        
+<section
+  class="admin-page builder-page builder-studio"
+  data-builder-app
+  data-initial-page="main.index"
+  data-pages-api="/admin/website-builder/api/pages"
+  data-page-api-base="/admin/website-builder/api/pages/__page_key__"
+  data-components-api="/admin/website-builder/api/components"
+  data-media-api="/admin/website-builder/api/media"
+  data-draft-api-base="/admin/website-builder/api/pages/__page_key__/draft"
+  data-publish-api-base="/admin/website-builder/api/pages/__page_key__/publish"
+>
+  <div class="builder-studio__frame">
+    <div class="builder-studio__backdrop" aria-hidden="true">
+      <span class="builder-studio__halo builder-studio__halo--one"></span>
+      <span class="builder-studio__halo builder-studio__halo--two"></span>
+      <span class="builder-studio__grid"></span>
+    </div>
+
+    <div class="builder-shell builder-shell--studio" data-builder-shell>
+      <aside class="builder-sidebar builder-rail builder-rail--left" id="builder-sidebar">
+        <div class="builder-rail__scroll">
+          <div class="builder-studio-brand">
+            <div class="builder-studio-brand__mark" aria-hidden="true">
+              <span>GA</span>
+            </div>
+            <div class="builder-studio-brand__copy">
+              <span class="eyebrow">GOLD Aura Studio</span>
+              <h2>Website Builder</h2>
+              <p>Craft premium storefront moments with a live luxury editing canvas.</p>
+            </div>
+          </div>
+
+          <div class="builder-studio-snapshot">
+            <article class="builder-snapshot-card builder-snapshot-card--accent">
+              <span class="builder-snapshot-card__label">Pages</span>
+              <strong data-builder-page-count>4</strong>
+              <small>Live routes ready to curate</small>
+            </article>
+            <article class="builder-snapshot-card">
+              <span class="builder-snapshot-card__label">Layers</span>
+              <strong data-builder-layer-count>0</strong>
+              <small>Preview structure detected live</small>
+            </article>
+            <article class="builder-snapshot-card">
+              <span class="builder-snapshot-card__label">Library</span>
+              <strong data-builder-library-count>20</strong>
+              <small>Assets and components on hand</small>
+            </article>
+          </div>
+
+          <section class="builder-sidebar__section builder-sidebar__section--pages" data-builder-sidebar-section="pages" aria-expanded="true">
+            <button type="button" class="builder-sidebar__section-toggle" data-builder-sidebar-toggle="pages">
+              <span>
+                <span class="eyebrow">Storefront map</span>
+                <h3>Pages</h3>
+              </span>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="builder-insight-card builder-insight-card--active-page">
+              <span class="eyebrow">Current focus</span>
+              <strong data-builder-active-page-label>Choose which live page you want to edit.</strong>
+              <p>Switch routes instantly and keep the preview synced with the live storefront structure.</p>
+            </div>
+            <div class="builder-page-list builder-scroll-stack" data-builder-page-list aria-label="Storefront pages"></div>
+          </section>
+
+          <section class="builder-sidebar__section builder-sidebar__section--layers" data-builder-sidebar-section="layers" aria-expanded="true">
+            <button type="button" class="builder-sidebar__section-toggle" data-builder-sidebar-toggle="layers">
+              <span>
+                <span class="eyebrow">Composition</span>
+                <h3>Layers</h3>
+              </span>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="builder-insight-card builder-insight-card--layers">
+              <span class="eyebrow">Live hierarchy</span>
+              <strong>Section navigator</strong>
+              <p data-builder-layer-summary>Preview sections will appear here.</p>
+            </div>
+            <div class="builder-layer-list builder-scroll-stack" data-builder-layer-list>
+              <div class="builder-empty-card">
+                <h4>Preview loading</h4>
+                <p>The live page structure will appear here as soon as the preview is ready.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-sidebar__section builder-sidebar__section--library" data-builder-sidebar-section="library" aria-expanded="true">
+            <button type="button" class="builder-sidebar__section-toggle builder-sidebar__section-toggle--library" data-builder-sidebar-toggle="library">
+              <span class="builder-sidebar__section-heading">
+                <span class="eyebrow">Creative inventory</span>
+                <h3 data-builder-library-title>Assets</h3>
+                <p data-builder-library-description>Search images and video already available for this storefront.</p>
+              </span>
+              <span class="builder-sidebar__section-meta">
+                <strong>31</strong>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <div class="builder-library-tabs" role="tablist" aria-label="Builder library">
+              <button type="button" class="builder-library-tab is-active" data-builder-library-tab="assets" aria-selected="true">
+                <span>Assets</span>
+                <strong data-builder-library-tab-count="assets">20</strong>
+              </button>
+              <button type="button" class="builder-library-tab" data-builder-library-tab="components" aria-selected="false">
+                <span>Components</span>
+                <strong data-builder-library-tab-count="components">11</strong>
+              </button>
+            </div>
+
+            <div class="builder-library-pane is-active" data-builder-library-pane="assets">
+              <div class="builder-assets-overview">
+                <div class="builder-assets-overview__icon" aria-hidden="true">
+                  <i class="bi bi-images"></i>
+                </div>
+                <div>
+                  <span>Media library</span>
+                  <strong data-builder-asset-summary>20 assets available</strong>
+                </div>
+              </div>
+              <div class="builder-asset-sources" aria-label="Asset library types">
+                <button type="button" class="builder-asset-source-card is-active" data-builder-asset-filter="all" aria-pressed="true">
+                  <span class="builder-asset-source-card__icon" aria-hidden="true"><i class="bi bi-grid-1x2"></i></span>
+                  <span class="builder-asset-source-card__copy">
+                    <strong>Image Library</strong>
+                    <small>Campaign stills, cutouts, and product photography.</small>
+                  </span>
+                  <span class="builder-asset-source-card__count" data-builder-asset-filter-count="all">20</span>
+                </button>
+                <button type="button" class="builder-asset-source-card" data-builder-asset-filter="video" aria-pressed="false">
+                  <span class="builder-asset-source-card__icon" aria-hidden="true"><i class="bi bi-play-btn"></i></span>
+                  <span class="builder-asset-source-card__copy">
+                    <strong>Video Library</strong>
+                    <small>Motion-led hero scenes and editorial reels.</small>
+                  </span>
+                  <span class="builder-asset-source-card__count" data-builder-asset-filter-count="video">0</span>
+                </button>
+                <button type="button" class="builder-asset-source-card" data-builder-asset-filter="svg" aria-pressed="false">
+                  <span class="builder-asset-source-card__icon" aria-hidden="true"><i class="bi bi-bezier2"></i></span>
+                  <span class="builder-asset-source-card__copy">
+                    <strong>SVG</strong>
+                    <small>Scalable marks for editorial details and overlays.</small>
+                  </span>
+                  <span class="builder-asset-source-card__count" data-builder-asset-filter-count="svg">0</span>
+                </button>
+                <button type="button" class="builder-asset-source-card" data-builder-asset-filter="icon" aria-pressed="false">
+                  <span class="builder-asset-source-card__icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                  <span class="builder-asset-source-card__copy">
+                    <strong>Icons</strong>
+                    <small>Luxury symbols and UI accents for premium flows.</small>
+                  </span>
+                  <span class="builder-asset-source-card__count" data-builder-asset-filter-count="icon">0</span>
+                </button>
+              </div>
+              <div class="builder-library-toolbar">
+                <label class="builder-search-field">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <input type="search" placeholder="Search media" data-builder-asset-search>
+                </label>
+                <label class="builder-upload-button">
+                  <input type="file" accept="image/*,video/*" data-builder-asset-upload hidden>
+                  <i class="bi bi-cloud-upload" aria-hidden="true"></i>
+                  <span>Upload</span>
+                </label>
+              </div>
+              <div class="builder-asset-list builder-card-grid" data-builder-asset-list></div>
+            </div>
+
+            <div class="builder-library-pane" data-builder-library-pane="components" hidden>
+              <div class="builder-assets-overview builder-assets-overview--components">
+                <div class="builder-assets-overview__icon" aria-hidden="true">
+                  <i class="bi bi-columns-gap"></i>
+                </div>
+                <div>
+                  <span>Component rack</span>
+                  <strong>Launch-ready sections for luxury storefront storytelling</strong>
+                </div>
+              </div>
+              <div class="builder-library-toolbar builder-library-toolbar--components">
+                <label class="builder-search-field">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <input type="search" placeholder="Search components" data-builder-component-search>
+                </label>
+              </div>
+              <div class="builder-component-list builder-card-grid" data-builder-component-list></div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <button
+        type="button"
+        class="builder-shell__resizer builder-shell__resizer--left"
+        data-builder-resizer="left"
+        aria-label="Resize left sidebar"
+        aria-controls="builder-sidebar"
+        title="Resize left sidebar"
+      ></button>
+
+      <main class="builder-workspace">
+        <header class="builder-toolbar builder-topbar">
+          <div class="builder-toolbar__group builder-toolbar__group--start">
+            <a href="http://127.0.0.1:5000/admin/dashboard" class="builder-toolbar__back">
+              <i class="bi bi-arrow-left"></i>
+              <span>Back</span>
+            </a>
+            <div class="builder-toolbar__meta">
+              <span class="eyebrow">Live editor</span>
+              <div class="builder-toolbar__meta-row">
+                <strong data-builder-toolbar-page-title>Homepage</strong>
+                <span data-builder-toolbar-page-route>/</span>
+              </div>
+            </div>
+            <label class="builder-page-switcher">
+              <span>Page</span>
+              <select data-builder-page-select></select>
+            </label>
+          </div>
+
+          <div class="builder-toolbar__group builder-toolbar__group--center">
+            <div class="builder-device-switch" role="tablist" aria-label="Preview device">
+              <button type="button" class="builder-device-button is-active" data-builder-device="desktop" aria-selected="true">
+                <i class="bi bi-display"></i>
+                <span>Desktop</span>
+              </button>
+              <button type="button" class="builder-device-button" data-builder-device="tablet" aria-selected="false">
+                <i class="bi bi-tablet"></i>
+                <span>Tablet</span>
+              </button>
+              <button type="button" class="builder-device-button" data-builder-device="mobile" aria-selected="false">
+                <i class="bi bi-phone"></i>
+                <span>Mobile</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="builder-toolbar__group builder-toolbar__group--end">
+            <div class="builder-toolbar__history-actions" aria-label="Editing history">
+              <button type="button" class="builder-toolbar__button builder-toolbar__button--icon" data-builder-undo disabled aria-label="Undo">
+                <i class="bi bi-arrow-counterclockwise"></i>
+              </button>
+              <button type="button" class="builder-toolbar__button builder-toolbar__button--icon" data-builder-redo disabled aria-label="Redo">
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+            <a href="/?builder_preview=1&amp;builder_state=draft" target="_blank" rel="noopener" class="builder-toolbar__button" data-builder-preview-link>
+              <i class="bi bi-eye"></i>
+              <span>Preview</span>
+            </a>
+            <button type="button" class="builder-toolbar__button builder-toolbar__button--accent" data-builder-save>
+              <i class="bi bi-save2"></i>
+              <span>Save Draft</span>
+            </button>
+            <button type="button" class="builder-toolbar__button builder-toolbar__button--gold" data-builder-publish>
+              <i class="bi bi-stars"></i>
+              <span>Publish</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="builder-stage-shell">
+          <div class="builder-stage-header">
+            <div class="builder-stage-header__copy">
+              <span class="eyebrow">Studio canvas</span>
+              <h1 data-builder-page-title>Homepage</h1>
+              <p data-builder-page-route>/</p>
+            </div>
+            <div class="builder-stage-status">
+              <div class="builder-stage-chip">
+                <span>Draft</span>
+                <strong data-builder-draft-status>
+                  
+                    v2
+                  
+                </strong>
+              </div>
+              <div class="builder-stage-chip">
+                <span>Published</span>
+                <strong data-builder-published-status>
+                  
+                    Live only
+                  
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-stage-spotlight">
+            <article class="builder-stage-spotlight__card builder-stage-spotlight__card--route">
+              <span class="eyebrow">Experience</span>
+              <strong>Live storefront preview</strong>
+              <p>Refine the page in context and keep every visible layer aligned with the luxury brand story.</p>
+            </article>
+            <article class="builder-stage-spotlight__card builder-stage-spotlight__card--selection">
+              <span class="eyebrow">Selection</span>
+              <strong data-builder-selection-status><i class="bi bi-bounding-box"></i><span>No section selected</span></strong>
+              <p>Click a visible section in the preview or choose one from the layer navigator.</p>
+            </article>
+            <article class="builder-stage-spotlight__card builder-stage-spotlight__card--refresh">
+              <span class="eyebrow">Sync</span>
+              <button type="button" class="builder-preview-refresh" data-builder-refresh-preview>
+                <i class="bi bi-arrow-repeat"></i>
+                <span>Refresh preview</span>
+              </button>
+              <p>Reload the live storefront after edits or publishes to inspect the latest state.</p>
+            </article>
+          </div>
+
+          <div class="builder-stage-body">
+            <div class="builder-preview-stage">
+              <div class="builder-preview-viewport" data-builder-preview-viewport>
+                <div class="builder-preview-browser">
+                  <div class="builder-preview-browser__topbar">
+                    <div class="builder-preview-browser__traffic" aria-hidden="true">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="builder-preview-browser__address" data-builder-preview-address>
+                      /?builder_preview=1&amp;builder_state=draft
+                    </div>
+                    <div class="builder-preview-browser__badge" data-builder-preview-device-label>Desktop</div>
+                  </div>
+                  <div class="builder-preview-browser__canvas">
+                    <div class="builder-preview-device builder-preview-device--desktop" data-builder-preview-device>
+                      <iframe title="Website Builder Preview" data-builder-preview-frame loading="eager"></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="builder-preview-surface" data-builder-preview-surface hidden>
+                <div class="builder-drop-indicator" data-builder-drop-indicator hidden>
+                  <span class="builder-drop-indicator__line"></span>
+                  <span class="builder-drop-indicator__pulse"></span>
+                </div>
+              </div>
+              <div class="builder-preview-overlay" data-builder-preview-overlay hidden>
+                <div class="builder-preview-overlay__message">
+                  <i class="bi bi-window-stack"></i>
+                  <p>Loading the live storefront preview...</p>
+                </div>
+              </div>
+              <div class="builder-selection-toolbar" data-builder-selection-toolbar hidden>
+                <button type="button" data-builder-selection-action="drag" title="Drag to reorder" aria-label="Drag to reorder">
+                  <i class="bi bi-grip-vertical"></i>
+                </button>
+                <button type="button" data-builder-selection-action="move-up" title="Move up" aria-label="Move selection up">
+                  <i class="bi bi-arrow-up"></i>
+                </button>
+                <button type="button" data-builder-selection-action="move-down" title="Move down" aria-label="Move selection down">
+                  <i class="bi bi-arrow-down"></i>
+                </button>
+                <button type="button" data-builder-selection-action="duplicate" title="Duplicate" aria-label="Duplicate selection">
+                  <i class="bi bi-copy"></i>
+                </button>
+                <button type="button" data-builder-selection-action="hide" title="Hide" aria-label="Hide selection">
+                  <i class="bi bi-eye-slash"></i>
+                </button>
+                <button type="button" data-builder-selection-action="delete" title="Delete" aria-label="Delete selection">
+                  <i class="bi bi-trash3"></i>
+                </button>
+                <button type="button" data-builder-selection-action="settings" title="Settings" aria-label="Open selection settings">
+                  <i class="bi bi-sliders"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="builder-stage-footer">
+            <div class="builder-stage-selection" data-builder-selection-chip>
+              <i class="bi bi-cursor"></i>
+              <span>Select a section in the preview to begin editing.</span>
+            </div>
+            <div class="builder-bottom-zoom" aria-label="Preview zoom controls">
+              <span class="builder-bottom-zoom__label">Zoom</span>
+              <div class="builder-bottom-zoom__buttons" data-builder-zoom-buttons>
+                <button type="button" class="builder-bottom-zoom__button" data-builder-zoom-value="0.5">50%</button>
+                <button type="button" class="builder-bottom-zoom__button" data-builder-zoom-value="0.75">75%</button>
+                <button type="button" class="builder-bottom-zoom__button is-active" data-builder-zoom-value="1">100%</button>
+                <button type="button" class="builder-bottom-zoom__button" data-builder-zoom-value="1.25">125%</button>
+                <button type="button" class="builder-bottom-zoom__button" data-builder-zoom-value="fit">Fit</button>
+              </div>
+              <label class="builder-preview-zoom">
+                <span class="builder-preview-zoom__label">Custom</span>
+                <select class="builder-preview-zoom__select" data-builder-zoom-select>
+                  <option value="0.5">50%</option>
+                  <option value="0.75">75%</option>
+                  <option value="1" selected>100%</option>
+                  <option value="1.25">125%</option>
+                  <option value="fit">Fit Screen</option>
+                </select>
+              </label>
+            </div>
+            <div class="builder-stage-feedback" data-builder-feedback>Ready.</div>
+          </footer>
+        </section>
+      </main>
+
+      <button
+        type="button"
+        class="builder-shell__resizer builder-shell__resizer--right"
+        data-builder-resizer="right"
+        aria-label="Resize properties panel"
+        aria-controls="builder-inspector"
+        title="Resize properties panel"
+      ></button>
+
+      <aside class="builder-inspector builder-rail builder-rail--right" id="builder-inspector">
+        <div class="builder-rail__scroll builder-rail__scroll--inspector">
+          <div class="builder-inspector__header">
+            <span class="eyebrow">Properties</span>
+            <h2 data-builder-selected-label>Select a section</h2>
+            <p data-builder-selected-component>Click a visible section in the live preview or choose one from Layers.</p>
+            <div class="builder-inspector__chips">
+              <span class="builder-inspector__chip builder-inspector__chip--accent">Live</span>
+              <span class="builder-inspector__chip" data-builder-inspector-device>Desktop</span>
+            </div>
+          </div>
+
+          <section class="builder-panel-card builder-panel-card--hero">
+            <div class="builder-panel-card__summary">
+              <div>
+                <span class="eyebrow">Selection focus</span>
+                <h3 data-builder-selected-summary>Nothing selected</h3>
+              </div>
+              <div class="builder-panel-card__summary-icon">
+                <i class="bi bi-stars"></i>
+              </div>
+            </div>
+            <p class="builder-panel-card__summary-copy" data-builder-selected-help>Select a section from the live page to edit its content, style, and visibility.</p>
+          </section>
+
+          <div class="builder-inspector-tabs" role="tablist" aria-label="Properties panel sections">
+            <button type="button" class="builder-inspector-tab is-active" data-builder-inspector-tab="content">
+              <i class="bi bi-text-paragraph" aria-hidden="true"></i>
+              <span>Content</span>
+            </button>
+            <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="style">
+              <i class="bi bi-palette2" aria-hidden="true"></i>
+              <span>Style</span>
+            </button>
+            <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="advanced">
+              <i class="bi bi-sliders2" aria-hidden="true"></i>
+              <span>Advanced</span>
+            </button>
+            <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="responsive">
+              <i class="bi bi-phone" aria-hidden="true"></i>
+              <span>Responsive</span>
+            </button>
+          </div>
+
+          <section class="builder-panel-card builder-panel-card--accordion is-active" data-builder-inspector-accordion="content">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="content">
+              <span>
+                <span class="eyebrow">Content</span>
+                <h3>Story and actions</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-content-controls>
+              <div class="builder-empty-card">
+                <h4>No section selected</h4>
+                <p>Pick a layer to reveal text, button, media, and link controls.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="style">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="style">
+              <span>
+                <span class="eyebrow">Style</span>
+                <h3>Typography and color</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-style-controls>
+              <div class="builder-empty-card">
+                <h4>Design controls</h4>
+                <p>Background, spacing, alignment, colors, and radius will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="media">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="content">
+              <span>
+                <span class="eyebrow">Media</span>
+                <h3>Imagery and motion</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-media-controls>
+              <div class="builder-empty-card">
+                <h4>Media controls</h4>
+                <p>Media pickers and replacements will live here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="spacing">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="style">
+              <span>
+                <span class="eyebrow">Spacing</span>
+                <h3>Layout rhythm</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-spacing-controls>
+              <div class="builder-empty-card">
+                <h4>Spacing controls</h4>
+                <p>Padding, margin, and rhythm controls will live here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="typography">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="style">
+              <span>
+                <span class="eyebrow">Typography</span>
+                <h3>Text styling</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-typography-controls>
+              <div class="builder-empty-card">
+                <h4>Typography controls</h4>
+                <p>Font sizing, weight, line-height, and alignment controls will live here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="responsive">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="responsive">
+              <span>
+                <span class="eyebrow">Responsive</span>
+                <h3>Device visibility</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-visibility-controls>
+              <div class="builder-empty-card">
+                <h4>Device visibility</h4>
+                <p>Manage desktop, tablet, and mobile visibility for the selected layer.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="animation">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="advanced">
+              <span>
+                <span class="eyebrow">Motion</span>
+                <h3>Transitions</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-control-stack builder-panel-card__accordion-body" data-builder-animation-controls>
+              <div class="builder-empty-card">
+                <h4>Animation controls</h4>
+                <p>Subtle transitions and motion settings will live here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--accordion" data-builder-inspector-accordion="advanced">
+            <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="advanced">
+              <span>
+                <span class="eyebrow">Advanced</span>
+                <h3>Overrides and section notes</h3>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="builder-panel-card__accordion-body">
+              <div class="builder-control-stack" data-builder-advanced-properties></div>
+            </div>
+          </section>
+
+          <section class="builder-panel-card builder-panel-card--history">
+            <div class="builder-panel-card__head">
+              <div>
+                <span class="eyebrow">Version timeline</span>
+                <h3>Recent saves and publishes</h3>
+              </div>
+            </div>
+            <div class="builder-history-list" data-builder-history-list></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script id="builder-initial-state" type="application/json">{"active_version": {"canonical_url": "", "created_at": "2026-07-02 21:53:38", "created_by": 32, "data": {"elements": [{"content": {"alt": "", "href": "", "placeholder": "", "src": "", "text": "Brillance et audace"}, "label": "GOLD Aura \u2014 L\u0027\u00c9l\u00e9gance dor\u00e9e", "selector": "[data-builder-section-id=\"ga-hero\"] div:nth-of-type(2) \u003e p:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "text"}, {"content": {"alt": "Profile", "href": "", "placeholder": "", "src": "/static/uploads/profiles/goldaura.png", "text": ""}, "label": "Gold Aura Admin image", "selector": "#profile-avatar", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}, {"content": {"alt": "GOLD Aura", "href": "", "placeholder": "", "src": "/static/img/logo-goldaura.png", "text": ""}, "label": "site footer image", "selector": "[data-builder-section-id=\"site-footer\"] div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e img:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}], "sections": []}, "id": 2, "meta_description": "", "meta_keywords": "", "notes": "Saved from builder UI", "og_image": "", "page_key": "main.index", "published_at": "", "seo_title": "", "status": "draft", "title": "Home", "version_number": 2}, "data": {"elements": [{"content": {"alt": "", "href": "", "placeholder": "", "src": "", "text": "Brillance et audace"}, "label": "GOLD Aura \u2014 L\u0027\u00c9l\u00e9gance dor\u00e9e", "selector": "[data-builder-section-id=\"ga-hero\"] div:nth-of-type(2) \u003e p:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "text"}, {"content": {"alt": "Profile", "href": "", "placeholder": "", "src": "/static/uploads/profiles/goldaura.png", "text": ""}, "label": "Gold Aura Admin image", "selector": "#profile-avatar", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}, {"content": {"alt": "GOLD Aura", "href": "", "placeholder": "", "src": "/static/img/logo-goldaura.png", "text": ""}, "label": "site footer image", "selector": "[data-builder-section-id=\"site-footer\"] div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e img:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}], "sections": []}, "draft_version": {"canonical_url": "", "created_at": "2026-07-02 21:53:38", "created_by": 32, "data": {"elements": [{"content": {"alt": "", "href": "", "placeholder": "", "src": "", "text": "Brillance et audace"}, "label": "GOLD Aura \u2014 L\u0027\u00c9l\u00e9gance dor\u00e9e", "selector": "[data-builder-section-id=\"ga-hero\"] div:nth-of-type(2) \u003e p:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "text"}, {"content": {"alt": "Profile", "href": "", "placeholder": "", "src": "/static/uploads/profiles/goldaura.png", "text": ""}, "label": "Gold Aura Admin image", "selector": "#profile-avatar", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}, {"content": {"alt": "GOLD Aura", "href": "", "placeholder": "", "src": "/static/img/logo-goldaura.png", "text": ""}, "label": "site footer image", "selector": "[data-builder-section-id=\"site-footer\"] div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e img:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}], "sections": []}, "id": 2, "meta_description": "", "meta_keywords": "", "notes": "Saved from builder UI", "og_image": "", "page_key": "main.index", "published_at": "", "seo_title": "", "status": "draft", "title": "Home", "version_number": 2}, "history": [{"canonical_url": "", "created_at": "2026-07-02 21:53:38", "created_by": 32, "data": {"elements": [{"content": {"alt": "", "href": "", "placeholder": "", "src": "", "text": "Brillance et audace"}, "label": "GOLD Aura \u2014 L\u0027\u00c9l\u00e9gance dor\u00e9e", "selector": "[data-builder-section-id=\"ga-hero\"] div:nth-of-type(2) \u003e p:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "text"}, {"content": {"alt": "Profile", "href": "", "placeholder": "", "src": "/static/uploads/profiles/goldaura.png", "text": ""}, "label": "Gold Aura Admin image", "selector": "#profile-avatar", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}, {"content": {"alt": "GOLD Aura", "href": "", "placeholder": "", "src": "/static/img/logo-goldaura.png", "text": ""}, "label": "site footer image", "selector": "[data-builder-section-id=\"site-footer\"] div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e img:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}], "sections": []}, "id": 2, "meta_description": "", "meta_keywords": "", "notes": "Saved from builder UI", "og_image": "", "page_key": "main.index", "published_at": "", "seo_title": "", "status": "draft", "title": "Home", "version_number": 2}, {"canonical_url": "", "created_at": "2026-07-02 21:52:20", "created_by": 32, "data": {"elements": [{"content": {"alt": "", "href": "", "placeholder": "", "src": "", "text": "Brillance et audace"}, "label": "GOLD Aura \u2014 L\u0027\u00c9l\u00e9gance dor\u00e9e", "selector": "[data-builder-section-id=\"ga-hero\"] div:nth-of-type(2) \u003e p:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "text"}, {"content": {"alt": "Profile", "href": "", "placeholder": "", "src": "/static/uploads/profiles/goldaura.png", "text": ""}, "label": "Gold Aura Admin image", "selector": "#profile-avatar", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}, {"content": {"alt": "GOLD Aura", "href": "", "placeholder": "", "src": "/static/img/logo-goldaura.png", "text": ""}, "label": "site footer image", "selector": "[data-builder-section-id=\"site-footer\"] div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e div:nth-of-type(1) \u003e img:nth-of-type(1)", "styles": {"desktop": {}, "mobile": {}, "tablet": {}}, "type": "image"}], "sections": []}, "id": 1, "meta_description": "", "meta_keywords": "", "notes": "Saved from builder UI", "og_image": "", "page_key": "main.index", "published_at": "", "seo_title": "", "status": "draft", "title": "Home", "version_number": 1}], "page": {"created_at": "2026-07-01 11:24:20", "display_title": "Homepage", "endpoint": "main.index", "group_name": "Storefront", "icon": "bi-house-door", "id": 1, "is_dynamic": 0, "is_protected": 0, "page_key": "main.index", "preview_url": "/?builder_preview=1\u0026builder_state=draft", "rule": "/", "slug": "home", "title": "Home", "updated_at": "2026-07-02 22:56:49"}, "published_version": null, "seo": {"canonical_url": "", "meta_description": "", "meta_keywords": "", "og_image": "", "seo_title": ""}}</script>
+  <script id="builder-initial-pages" type="application/json">[{"endpoint": "main.index", "group_name": "Storefront", "has_draft": true, "icon": "bi-house-door", "is_dynamic": false, "is_protected": false, "latest_draft_version": 2, "latest_published_version": null, "page_key": "main.index", "preview_url": "/?builder_preview=1\u0026builder_state=draft", "rule": "/", "slug": "home", "status": "draft", "title": "Homepage"}, {"endpoint": "shop.boutique", "group_name": "Storefront", "has_draft": false, "icon": "bi-bag", "is_dynamic": false, "is_protected": false, "latest_draft_version": null, "latest_published_version": null, "page_key": "shop.boutique", "preview_url": "/boutique?builder_preview=1\u0026builder_state=draft", "rule": "/boutique", "slug": "boutique", "status": "live", "title": "Boutique"}, {"endpoint": "main.about", "group_name": "Brand", "has_draft": false, "icon": "bi-gem", "is_dynamic": false, "is_protected": false, "latest_draft_version": null, "latest_published_version": null, "page_key": "main.about", "preview_url": "/a-propos?builder_preview=1\u0026builder_state=draft", "rule": "/a-propos", "slug": "about", "status": "live", "title": "About"}, {"endpoint": "main.contact", "group_name": "Brand", "has_draft": false, "icon": "bi-chat-dots", "is_dynamic": false, "is_protected": false, "latest_draft_version": null, "latest_published_version": null, "page_key": "main.contact", "preview_url": "/contact?builder_preview=1\u0026builder_state=draft", "rule": "/contact", "slug": "contact", "status": "live", "title": "Contact"}]</script>
+  <script id="builder-initial-components" type="application/json">[{"category": "Commerce", "default_props": {"autoplay": false, "max_items": 8, "subtitle": "Collections \u00e9ditoriales", "title": "S\u00e9lection signature", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Reusable product showcase with heading, subtitle, and curated products.", "editable_props": [{"key": "title", "label": "Title", "responsive": false, "type": "text"}, {"key": "subtitle", "label": "Subtitle", "responsive": false, "type": "text"}, {"key": "max_items", "label": "Max Items", "responsive": false, "type": "range"}, {"key": "autoplay", "label": "Autoplay", "responsive": false, "type": "boolean"}], "icon": "bi-collection", "key": "collection_carousel", "name": "Collection Carousel", "supports_children": true}, {"category": "Commerce", "default_props": {"columns": {"desktop": 4, "mobile": 1, "tablet": 2}, "show_filters": true, "source": "catalog", "title": "Collection", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Collection or boutique grid powered by products, categories, and filters.", "editable_props": [{"key": "title", "label": "Title", "responsive": false, "type": "text"}, {"key": "source", "label": "Data Source", "responsive": false, "type": "select"}, {"key": "columns", "label": "Columns", "responsive": true, "type": "range"}, {"key": "show_filters", "label": "Show Filters", "responsive": false, "type": "boolean"}], "icon": "bi-grid-3x3-gap", "key": "product_grid", "name": "Product Grid", "supports_children": true}, {"category": "Marketing", "default_props": {"cta": {"label": "D\u00e9couvrir", "url": "/boutique"}, "eyebrow": "Collection 2026", "headline": "L\u0027\u00e9l\u00e9gance dor\u00e9e, pens\u00e9e pour durer.", "media": "", "overlay": 30, "subheadline": "Une fondation builder pr\u00eate pour le futur \u00e9diteur visuel.", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Primary hero with eyebrow, headline, media, CTA, and overlay controls.", "editable_props": [{"key": "eyebrow", "label": "Eyebrow", "responsive": false, "type": "text"}, {"key": "headline", "label": "Headline", "responsive": true, "type": "text"}, {"key": "subheadline", "label": "Subheadline", "responsive": true, "type": "textarea"}, {"key": "media", "label": "Background Media", "responsive": false, "type": "media"}, {"key": "cta", "label": "CTA", "responsive": false, "type": "link"}, {"key": "overlay", "label": "Overlay", "responsive": true, "type": "range"}], "icon": "bi-stars", "key": "hero", "name": "Hero", "supports_children": false}, {"category": "Marketing", "default_props": {"body": "Section newsletter pr\u00eate pour le futur \u00e9diteur inline.", "button_label": "S\u0027inscrire", "title": "Recevez nos pi\u00e8ces en avant-premi\u00e8re", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Email capture section with copy, CTA, and visual style tokens.", "editable_props": [{"key": "title", "label": "Title", "responsive": false, "type": "text"}, {"key": "body", "label": "Body", "responsive": false, "type": "textarea"}, {"key": "button_label", "label": "Button Label", "responsive": false, "type": "text"}], "icon": "bi-envelope-open-heart", "key": "newsletter", "name": "Newsletter", "supports_children": false}, {"category": "Media", "default_props": {"items": [], "layout": "masonry", "radius": 24, "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Image or mixed-media gallery with captions and lightbox-ready assets.", "editable_props": [{"key": "items", "label": "Media Items", "responsive": false, "type": "list"}, {"key": "layout", "label": "Layout", "responsive": true, "type": "select"}, {"key": "radius", "label": "Border Radius", "responsive": true, "type": "range"}], "icon": "bi-images", "key": "gallery", "name": "Gallery", "supports_children": false}, {"category": "Navigation \u0026 Promo", "default_props": {"autoplay": true, "background": "#111111", "items": ["Livraison offerte", "Cuir d\u0027exception", "Fa\u00e7onn\u00e9 \u00e0 la main"], "text_color": "#f7f3ea", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Scrolling or static service messages above the header.", "editable_props": [{"key": "items", "label": "Messages", "responsive": false, "type": "list"}, {"key": "autoplay", "label": "Auto Scroll", "responsive": false, "type": "boolean"}, {"key": "background", "label": "Background", "responsive": true, "type": "color"}, {"key": "text_color", "label": "Text Color", "responsive": true, "type": "color"}], "icon": "bi-megaphone", "key": "announcement_bar", "name": "Announcement Bar", "supports_children": false}, {"category": "Navigation \u0026 Promo", "default_props": {"background": "#0f0f0f", "columns": ["Navigation", "Conciergerie", "Suivez-nous"], "socials": ["Instagram", "Facebook", "TikTok"], "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Footer links, contact info, social links, and legal content.", "editable_props": [{"key": "columns", "label": "Columns", "responsive": false, "type": "list"}, {"key": "socials", "label": "Social Links", "responsive": false, "type": "list"}, {"key": "background", "label": "Background", "responsive": true, "type": "color"}], "icon": "bi-layout-text-window-reverse", "key": "footer", "name": "Footer", "supports_children": true}, {"category": "Navigation \u0026 Promo", "default_props": {"glass_effect": true, "links": ["Accueil", "Boutique", "\u00c0 propos", "Contact"], "logo_text": "GOLD Aura", "spacing": {"bottom": 24, "left": 24, "right": 24, "top": 24}, "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Primary navigation shell for logo, links, utilities, and account actions.", "editable_props": [{"key": "logo_text", "label": "Logo Text", "responsive": false, "type": "text"}, {"key": "links", "label": "Navigation Links", "responsive": false, "type": "list"}, {"key": "glass_effect", "label": "Glass Effect", "responsive": true, "type": "boolean"}, {"key": "spacing", "label": "Spacing", "responsive": true, "type": "spacing"}], "icon": "bi-layout-text-sidebar", "key": "navbar", "name": "Navbar", "supports_children": true}, {"category": "Social Proof", "default_props": {"alignment": "center", "items": [], "title": "Ce que nos clientes disent", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Structured testimonials with rating, author, and visual style controls.", "editable_props": [{"key": "title", "label": "Title", "responsive": false, "type": "text"}, {"key": "items", "label": "Testimonials", "responsive": false, "type": "list"}, {"key": "alignment", "label": "Alignment", "responsive": true, "type": "select"}], "icon": "bi-chat-quote", "key": "testimonial_stack", "name": "Testimonials", "supports_children": false}, {"category": "Support", "default_props": {"body": "Une section pr\u00eate pour connecter le futur formulaire et les canaux de contact.", "channels": ["Email", "T\u00e9l\u00e9phone", "WhatsApp"], "title": "Contact", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Contact block with copy, channels, form settings, and map/media slot.", "editable_props": [{"key": "title", "label": "Title", "responsive": false, "type": "text"}, {"key": "body", "label": "Body", "responsive": false, "type": "textarea"}, {"key": "channels", "label": "Channels", "responsive": false, "type": "list"}], "icon": "bi-envelope-paper", "key": "contact_section", "name": "Contact Section", "supports_children": false}, {"category": "Support", "default_props": {"icon_style": "plus", "items": [], "title": "Questions fr\u00e9quentes", "visibility": {"desktop": true, "mobile": true, "tablet": true}}, "description": "Expandable frequently asked questions with reusable content blocks.", "editable_props": [{"key": "title", "label": "Title", "responsive": false, "type": "text"}, {"key": "items", "label": "Questions", "responsive": false, "type": "list"}, {"key": "icon_style", "label": "Icon Style", "responsive": false, "type": "select"}], "icon": "bi-question-circle", "key": "faq", "name": "FAQ", "supports_children": false}]</script>
+  <script id="builder-initial-assets" type="application/json">[{"kind": "image", "name": "esith-couleur-600x315-cropped-2-aeb255af7b024d7d84be19df239760fe.png", "path": "uploads/media/esith-couleur-600x315-cropped-2-aeb255af7b024d7d84be19df239760fe.png", "url": "/static/uploads/media/esith-couleur-600x315-cropped-2-aeb255af7b024d7d84be19df239760fe.png"}, {"kind": "image", "name": "BUREAU-eacc0bb0d4ee4244bc710256c9d05ae4.png", "path": "uploads/media/BUREAU-eacc0bb0d4ee4244bc710256c9d05ae4.png", "url": "/static/uploads/media/BUREAU-eacc0bb0d4ee4244bc710256c9d05ae4.png"}, {"kind": "image", "name": "BUREAU-a402b527be714674b90c407906e9c025.png", "path": "uploads/media/BUREAU-a402b527be714674b90c407906e9c025.png", "url": "/static/uploads/media/BUREAU-a402b527be714674b90c407906e9c025.png"}, {"kind": "image", "name": "BUREAU-6561acb72fc04ad8bef733fb65acd12b.png", "path": "uploads/media/BUREAU-6561acb72fc04ad8bef733fb65acd12b.png", "url": "/static/uploads/media/BUREAU-6561acb72fc04ad8bef733fb65acd12b.png"}, {"kind": "image", "name": "BUREAU-324ad17122ba434fb03adb4ecd1bca7d.png", "path": "uploads/media/BUREAU-324ad17122ba434fb03adb4ecd1bca7d.png", "url": "/static/uploads/media/BUREAU-324ad17122ba434fb03adb4ecd1bca7d.png"}, {"kind": "image", "name": "BUREAU-0fdbce1d3a0e4cbaad5e2afbfc4a9fac.png", "path": "uploads/media/BUREAU-0fdbce1d3a0e4cbaad5e2afbfc4a9fac.png", "url": "/static/uploads/media/BUREAU-0fdbce1d3a0e4cbaad5e2afbfc4a9fac.png"}, {"kind": "image", "name": "WhatsApp_Image_2026-06-27_at_16.52.21.jpeg", "path": "uploads/products/WhatsApp_Image_2026-06-27_at_16.52.21.jpeg", "url": "/static/uploads/products/WhatsApp_Image_2026-06-27_at_16.52.21.jpeg"}, {"kind": "image", "name": "WhatsApp_Image_2026-06-27_at_16.37.07.jpeg", "path": "uploads/products/WhatsApp_Image_2026-06-27_at_16.37.07.jpeg", "url": "/static/uploads/products/WhatsApp_Image_2026-06-27_at_16.37.07.jpeg"}, {"kind": "image", "name": "WhatsApp_Image_2026-06-26_at_19.39.26.jpeg", "path": "uploads/products/WhatsApp_Image_2026-06-26_at_19.39.26.jpeg", "url": "/static/uploads/products/WhatsApp_Image_2026-06-26_at_19.39.26.jpeg"}, {"kind": "image", "name": "logo-goldaura.png", "path": "img/logo-goldaura.png", "url": "/static/img/logo-goldaura.png"}, {"kind": "image", "name": "hero.jpg", "path": "img/hero.jpg", "url": "/static/img/hero.jpg"}, {"kind": "image", "name": "bag-6.jpg", "path": "img/bag-6.jpg", "url": "/static/img/bag-6.jpg"}, {"kind": "image", "name": "bag-5.jpg", "path": "img/bag-5.jpg", "url": "/static/img/bag-5.jpg"}, {"kind": "image", "name": "bag-4.jpg", "path": "img/bag-4.jpg", "url": "/static/img/bag-4.jpg"}, {"kind": "image", "name": "bag-3.jpg", "path": "img/bag-3.jpg", "url": "/static/img/bag-3.jpg"}, {"kind": "image", "name": "bag-2.jpg", "path": "img/bag-2.jpg", "url": "/static/img/bag-2.jpg"}, {"kind": "image", "name": "bag-1.jpg", "path": "img/bag-1.jpg", "url": "/static/img/bag-1.jpg"}, {"kind": "image", "name": "avatar-default.svg", "path": "img/avatar-default.svg", "url": "/static/img/avatar-default.svg"}, {"kind": "image", "name": "accessory-square.jpg", "path": "img/accessory-square.jpg", "url": "/static/img/accessory-square.jpg"}, {"kind": "image", "name": "accessory-heart.jpg", "path": "img/accessory-heart.jpg", "url": "/static/img/accessory-heart.jpg"}]</script>
+</section>
+
+<div class="builder-drag-ghost" data-builder-drag-ghost hidden></div>
+
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="http://127.0.0.1:5000/static/js/draft.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin_responsive.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-ui.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-tab-state.js"></script>
+
+<script src="http://127.0.0.1:5000/static/js/admin_website_builder.js"></script>
+
+</body>
+</html>

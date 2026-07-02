@@ -1,0 +1,2762 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau de bord - GOLD Aura Admin</title>
+<meta name="description" content="Administration GOLD Aura">
+<link rel="icon" href="http://127.0.0.1:5000/static/img/logo-goldaura.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/style.css">
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/admin.css">
+
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/luxury-overrides.css">
+</head>
+<body class="admin-body">
+  <div class="admin-sidebar-overlay" aria-hidden="true"></div>
+  <div class="admin-app">
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-sidebar__brand">
+        <div class="admin-sidebar__logo">GA</div>
+        <div>
+          <h2>GOLD Aura</h2>
+          <p>Administration</p>
+        </div>
+      </a>
+      
+      <nav class="admin-nav">
+        <div class="admin-nav-group" aria-label="Main">
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-nav-link active" aria-current="page">
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/products" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+            <span class="nav-label">Produits</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/categories" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="tags"></i></span>
+            <span class="nav-label">Catégories</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Content">
+          <a href="http://127.0.0.1:5000/admin/website-builder" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="panels-top-left"></i></span>
+            <span class="nav-label">Website Builder</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/homepage" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="home"></i></span>
+            <span class="nav-label">Accueil</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/about" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="info"></i></span>
+            <span class="nav-label">À propos</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/home/hero" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="image"></i></span>
+            <span class="nav-label">Hero</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Shop">
+          <a href="/history" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+            <span class="nav-label">Commandes</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/shipping" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="truck"></i></span>
+            <span class="nav-label">Livraison</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="System">
+          <a href="http://127.0.0.1:5000/admin/statistics" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <span class="nav-label">Statistiques</span>
+          </a>
+          
+          <a href="http://127.0.0.1:5000/admin/audit-logs" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shield-check"></i></span>
+            <span class="nav-label">Audit Logs</span>
+          </a>
+          
+          
+          <a href="http://127.0.0.1:5000/admin/users" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="users"></i></span>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/settings" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label">Paramètres</span>
+          </a>
+          
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        
+        <a href="/logout" class="admin-nav-link">
+          <span class="nav-icon"><i data-lucide="log-out"></i></span>
+          <span class="nav-label">Déconnexion</span>
+        </a>
+        
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="admin-mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-topbar__brand">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>Tableau de bord</h1>
+            </div>
+          </a>
+        </div>
+        <div class="admin-topbar__actions">
+          <form class="admin-command-search" action="http://127.0.0.1:5000/admin/products" method="get" role="search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Recherche admin">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" class="admin-icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="admin-notification-dot" aria-hidden="true"></span>
+          </button>
+          <a href="/" class="admin-view-site-btn" target="_blank" rel="noopener">
+            <i data-lucide="eye"></i>
+            <span>Voir le site</span>
+          </a>
+          <div class="admin-user-menu">
+            <button type="button" class="admin-user-menu__button" aria-haspopup="true" aria-expanded="false">
+              <span class="admin-topbar__avatar">G</span>
+              <span class="admin-user-menu__identity">
+                <strong>goldaura</strong>
+                <span>CEO</span>
+              </span>
+              <i data-lucide="chevron-down" class="admin-user-menu__chevron"></i>
+            </button>
+            <div class="admin-user-menu__dropdown" role="menu">
+              <a href="/profile" role="menuitem"><i data-lucide="user"></i><span>Mon profil</span></a>
+              <a href="http://127.0.0.1:5000/admin/settings" role="menuitem"><i data-lucide="settings"></i><span>Paramètres</span></a>
+              <a href="/" target="_blank" rel="noopener" role="menuitem"><i data-lucide="home"></i><span>Voir le site</span></a>
+              <a href="/logout" role="menuitem" class="admin-user-menu__logout"><i data-lucide="log-out"></i><span>Déconnexion</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        
+          
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+  
+
+<style>
+  .admin-body {
+    background:
+      radial-gradient(circle at top left, rgba(212, 175, 55, 0.10), transparent 24%),
+      linear-gradient(180deg, #090909 0%, #111111 100%);
+    color: #ffffff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .admin-main,
+  .admin-content {
+    background: transparent;
+  }
+
+  .admin-content {
+    padding: clamp(1rem, 2vw, 2rem);
+    gap: 1.2rem;
+  }
+
+  .admin-topbar {
+    padding: 1rem 1.5rem;
+    background: rgba(17, 17, 17, 0.88);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(16px);
+  }
+
+  .admin-topbar__brand .eyebrow {
+    color: rgba(255, 255, 255, 0.54);
+  }
+
+  .admin-topbar__brand h1 {
+    color: #ffffff;
+    letter-spacing: 0.01em;
+  }
+
+  .admin-sidebar {
+    padding: 1.35rem 1rem;
+    gap: 1rem;
+    background:
+      radial-gradient(circle at top, rgba(212, 175, 55, 0.10), transparent 24%),
+      linear-gradient(180deg, #0b0b0b 0%, #151515 100%);
+    border-right: 1px solid rgba(212, 175, 55, 0.10);
+  }
+
+  .admin-sidebar__brand {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .admin-nav {
+    gap: 0.5rem;
+  }
+
+  .admin-nav-group {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .admin-nav-link {
+    min-height: 3.2rem;
+    gap: 0.8rem;
+    border: 1px solid transparent;
+    transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, color 200ms ease;
+  }
+
+  .admin-nav-link .nav-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.72);
+    transition: inherit;
+  }
+
+  .admin-nav-link:hover,
+  .admin-nav-link.active,
+  .admin-sidebar__footer .admin-nav-link:hover {
+    transform: translateX(2px);
+    border-color: rgba(212, 175, 55, 0.16);
+    background: rgba(212, 175, 55, 0.10);
+  }
+
+  .admin-nav-link:hover .nav-icon,
+  .admin-nav-link.active .nav-icon,
+  .admin-sidebar__footer .admin-nav-link:hover .nav-icon {
+    background: rgba(212, 175, 55, 0.18);
+    color: #f6d978;
+  }
+
+  .flash-list .flash {
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    background: rgba(24, 24, 24, 0.94);
+    color: #ffffff;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+  }
+
+  .dashboard-luxury-page {
+    --dashboard-bg: #111111;
+    --dashboard-surface: #181818;
+    --dashboard-surface-alt: #1E1E1E;
+    --dashboard-surface-soft: #232323;
+    --dashboard-hover: #252525;
+    --dashboard-border: rgba(212, 175, 55, 0.15);
+    --dashboard-border-strong: rgba(212, 175, 55, 0.28);
+    --dashboard-gold: #D4AF37;
+    --dashboard-gold-soft: #E8C75A;
+    --dashboard-text: #FFFFFF;
+    --dashboard-text-secondary: rgba(255, 255, 255, 0.70);
+    --dashboard-text-muted: rgba(255, 255, 255, 0.50);
+    --dashboard-success: #2ECC71;
+    --dashboard-danger: #E74C3C;
+    --dashboard-radius: 22px;
+    --dashboard-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+    display: grid;
+    gap: 1.25rem;
+    min-height: 100%;
+  }
+
+  .dashboard-luxury-page * {
+    box-sizing: border-box;
+  }
+
+  .dashboard-luxury-hero,
+  .dashboard-panel,
+  .dashboard-kpi {
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+      var(--dashboard-surface);
+    box-shadow: var(--dashboard-shadow);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      background 200ms ease;
+  }
+
+  .dashboard-luxury-hero:hover,
+  .dashboard-panel:hover,
+  .dashboard-kpi:hover {
+    transform: translateY(-3px);
+    border-color: var(--dashboard-border-strong);
+    box-shadow: 0 30px 62px rgba(0, 0, 0, 0.40);
+  }
+
+  .dashboard-luxury-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem 1.5rem;
+    padding: clamp(1.4rem, 2vw, 2rem);
+    background:
+      radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 30%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+      var(--dashboard-surface);
+    overflow: hidden;
+  }
+
+  .dashboard-luxury-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.10);
+    border: 1px solid rgba(212, 175, 55, 0.20);
+    color: var(--dashboard-gold);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dashboard-luxury-hero__title {
+    margin: 0.8rem 0 0;
+    color: var(--dashboard-text);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .dashboard-luxury-hero__title strong {
+    color: var(--dashboard-gold);
+    font-weight: 700;
+  }
+
+  .dashboard-luxury-hero__subtitle {
+    margin: 0.75rem 0 0;
+    color: var(--dashboard-text-secondary);
+    max-width: 44rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .dashboard-luxury-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.15rem;
+  }
+
+  .dashboard-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--dashboard-text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .dashboard-chip strong {
+    color: var(--dashboard-text);
+    font-weight: 700;
+  }
+
+  .dashboard-luxury-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    min-width: min(22rem, 100%);
+  }
+
+  .dashboard-search {
+    position: relative;
+  }
+
+  .dashboard-search input {
+    width: 100%;
+    min-height: 3.3rem;
+    padding: 0 1rem 0 2.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    background: rgba(17, 17, 17, 0.88);
+    color: var(--dashboard-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .dashboard-search input::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .dashboard-search input:focus {
+    outline: none;
+    border-color: rgba(212, 175, 55, 0.42);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.10);
+  }
+
+  .dashboard-search i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dashboard-gold);
+  }
+
+  .dashboard-toolbar__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: flex-end;
+  }
+
+  .dashboard-range {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .dashboard-range__chip,
+  .dashboard-toolbar__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.8rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--dashboard-text-secondary);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: inherit;
+  }
+
+  .dashboard-range__chip:hover,
+  .dashboard-range__chip.is-active,
+  .dashboard-toolbar__button:hover {
+    color: #111111;
+    background: linear-gradient(180deg, var(--dashboard-gold-soft), var(--dashboard-gold));
+    border-color: rgba(232, 199, 90, 0.32);
+    box-shadow: 0 16px 28px rgba(212, 175, 55, 0.18);
+  }
+
+  .dashboard-toolbar__button {
+    cursor: pointer;
+  }
+
+  .dashboard-toolbar__button--ghost:hover {
+    color: var(--dashboard-gold-soft);
+    background: rgba(212, 175, 55, 0.12);
+    border-color: rgba(212, 175, 55, 0.28);
+    box-shadow: none;
+  }
+
+  .dashboard-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .dashboard-kpi {
+    display: grid;
+    gap: 1rem;
+    min-height: 14rem;
+    padding: 1.15rem;
+    background:
+      radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+      var(--dashboard-surface-alt);
+  }
+
+  .dashboard-kpi__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.7rem;
+  }
+
+  .dashboard-kpi__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.28), transparent 52%),
+      linear-gradient(135deg, var(--dashboard-gold-soft), var(--dashboard-gold));
+    color: #111111;
+    font-size: 1.08rem;
+    box-shadow: 0 14px 28px rgba(212, 175, 55, 0.18);
+  }
+
+  .dashboard-kpi__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.95rem;
+    padding: 0 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--dashboard-text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .dashboard-kpi__delta.is-positive {
+    color: var(--dashboard-success);
+    border-color: rgba(46, 204, 113, 0.22);
+    background: rgba(46, 204, 113, 0.10);
+  }
+
+  .dashboard-kpi__delta.is-negative {
+    color: var(--dashboard-danger);
+    border-color: rgba(231, 76, 60, 0.22);
+    background: rgba(231, 76, 60, 0.10);
+  }
+
+  .dashboard-kpi__label {
+    margin: 0;
+    color: var(--dashboard-text-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .dashboard-kpi__value {
+    margin: 0.25rem 0 0;
+    color: var(--dashboard-text);
+    font-size: clamp(1.45rem, 2vw, 1.95rem);
+    line-height: 1.08;
+    font-weight: 800;
+  }
+
+  .dashboard-kpi__note {
+    margin: 0.35rem 0 0;
+    color: var(--dashboard-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .dashboard-sparkline {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: end;
+    gap: 0.32rem;
+    min-height: 3.2rem;
+  }
+
+  .dashboard-sparkline span {
+    display: block;
+    min-width: 0.35rem;
+    height: var(--spark-height, 1rem);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(232, 199, 90, 1), rgba(212, 175, 55, 0.34));
+  }
+
+  .dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .dashboard-main {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .dashboard-sidebar {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .dashboard-panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+      var(--dashboard-surface);
+  }
+
+  .dashboard-panel--feature {
+    padding: 1.35rem;
+    background:
+      radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 32%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+      var(--dashboard-surface);
+  }
+
+  .dashboard-panel__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dashboard-panel__eyebrow {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+    color: var(--dashboard-gold);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dashboard-panel__head h2,
+  .dashboard-panel__head h3 {
+    margin: 0;
+    color: var(--dashboard-text);
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+
+  .dashboard-panel__head p {
+    margin: 0.35rem 0 0;
+    color: var(--dashboard-text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .dashboard-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    background: rgba(212, 175, 55, 0.10);
+    color: var(--dashboard-gold-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .dashboard-panel__summary {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dashboard-panel__metric {
+    margin: 0;
+    color: var(--dashboard-text);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1;
+    font-weight: 800;
+  }
+
+  .dashboard-panel__support {
+    margin: 0.35rem 0 0;
+    color: var(--dashboard-text-muted);
+    font-size: 0.82rem;
+  }
+
+  .dashboard-growth {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    padding: 0 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--dashboard-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .dashboard-growth.is-positive {
+    color: var(--dashboard-success);
+    border-color: rgba(46, 204, 113, 0.22);
+    background: rgba(46, 204, 113, 0.10);
+  }
+
+  .dashboard-growth.is-negative {
+    color: var(--dashboard-danger);
+    border-color: rgba(231, 76, 60, 0.22);
+    background: rgba(231, 76, 60, 0.10);
+  }
+
+  .dashboard-chart {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .dashboard-chart__frame {
+    position: relative;
+    min-height: 19rem;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.10);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+      rgba(15, 15, 15, 0.96);
+    overflow: hidden;
+  }
+
+  .dashboard-chart__grid {
+    position: absolute;
+    inset: 1.2rem 1rem 2.6rem;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    pointer-events: none;
+  }
+
+  .dashboard-chart__grid span {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .dashboard-chart svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dashboard-chart__axis,
+  .dashboard-bars {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .dashboard-chart__axis {
+    padding: 0 0.9rem 0.85rem;
+  }
+
+  .dashboard-chart__axis span {
+    color: rgba(255, 255, 255, 0.34);
+    font-size: 0.66rem;
+    text-align: center;
+  }
+
+  .dashboard-chart__axis span.is-key {
+    color: var(--dashboard-text-secondary);
+  }
+
+  .dashboard-bars {
+    align-items: end;
+    min-height: 18rem;
+    padding: 1rem 1rem 0.9rem;
+  }
+
+  .dashboard-bars__column {
+    display: grid;
+    align-items: end;
+    gap: 0.5rem;
+    min-height: 100%;
+  }
+
+  .dashboard-bars__value {
+    display: block;
+    width: 100%;
+    min-height: 0.55rem;
+    height: var(--bar-height, 15%);
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(180deg, rgba(232, 199, 90, 1), rgba(212, 175, 55, 0.34));
+    box-shadow: 0 10px 18px rgba(212, 175, 55, 0.16);
+  }
+
+  .dashboard-bars__column small {
+    color: rgba(255, 255, 255, 0.34);
+    font-size: 0.66rem;
+    text-align: center;
+  }
+
+  .dashboard-bars__column small.is-key {
+    color: var(--dashboard-text-secondary);
+  }
+
+  .dashboard-empty {
+    display: grid;
+    place-items: center;
+    gap: 0.55rem;
+    min-height: 18rem;
+    padding: 1rem;
+    border-radius: 18px;
+    border: 1px dashed rgba(212, 175, 55, 0.18);
+    background: rgba(255, 255, 255, 0.02);
+    text-align: center;
+    color: var(--dashboard-text-secondary);
+  }
+
+  .dashboard-empty i {
+    color: var(--dashboard-gold);
+    font-size: 1.2rem;
+  }
+
+  .dashboard-side-list {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .dashboard-side-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.10);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .dashboard-side-item strong {
+    display: block;
+    color: var(--dashboard-text);
+    font-size: 0.92rem;
+  }
+
+  .dashboard-side-item span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--dashboard-text-muted);
+    font-size: 0.76rem;
+  }
+
+  .dashboard-side-item__value {
+    color: var(--dashboard-gold-soft);
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .dashboard-progress-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .dashboard-progress {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .dashboard-progress__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  .dashboard-progress__top strong {
+    color: var(--dashboard-text);
+    font-size: 0.9rem;
+  }
+
+  .dashboard-progress__top span {
+    color: var(--dashboard-text-secondary);
+    font-size: 0.76rem;
+  }
+
+  .dashboard-progress__track {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .dashboard-progress__track span {
+    display: block;
+    height: 100%;
+    width: var(--progress-width, 50%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--dashboard-gold), var(--dashboard-gold-soft));
+  }
+
+  .dashboard-grid-two,
+  .dashboard-grid-three {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .dashboard-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid-three {
+    grid-template-columns: 1.2fr 1fr 0.9fr;
+  }
+
+  .dashboard-table-wrap {
+    overflow-x: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.10);
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .dashboard-table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+  }
+
+  .dashboard-table thead th {
+    padding: 1rem 1.05rem;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .dashboard-table tbody tr {
+    transition: background 200ms ease;
+  }
+
+  .dashboard-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.08);
+  }
+
+  .dashboard-table tbody tr + tr td {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .dashboard-table td {
+    padding: 1rem 1.05rem;
+    color: var(--dashboard-text);
+    font-size: 0.9rem;
+    vertical-align: middle;
+  }
+
+  .dashboard-table td small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--dashboard-text-muted);
+    font-size: 0.76rem;
+  }
+
+  .dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    padding: 0 0.72rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .dashboard-status--pending {
+    color: #f7d477;
+    background: rgba(247, 212, 119, 0.10);
+    border: 1px solid rgba(247, 212, 119, 0.22);
+  }
+
+  .dashboard-status--delivered,
+  .dashboard-status--completed {
+    color: #8bf0b3;
+    background: rgba(46, 204, 113, 0.10);
+    border: 1px solid rgba(139, 240, 179, 0.22);
+  }
+
+  .dashboard-status--processing {
+    color: #9ec5ff;
+    background: rgba(110, 168, 254, 0.10);
+    border: 1px solid rgba(158, 197, 255, 0.22);
+  }
+
+  .dashboard-status--cancelled {
+    color: #ff9a90;
+    background: rgba(231, 76, 60, 0.10);
+    border: 1px solid rgba(255, 154, 144, 0.22);
+  }
+
+  .dashboard-ranking {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .dashboard-ranking__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.95rem;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.10);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .dashboard-ranking__badge {
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.22), transparent 52%),
+      linear-gradient(135deg, rgba(232, 199, 90, 0.30), rgba(212, 175, 55, 0.14));
+    color: var(--dashboard-gold);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .dashboard-ranking__copy strong {
+    display: block;
+    color: var(--dashboard-text);
+    font-size: 0.94rem;
+  }
+
+  .dashboard-ranking__copy p {
+    margin: 0.24rem 0 0;
+    color: var(--dashboard-text-secondary);
+    font-size: 0.8rem;
+  }
+
+  .dashboard-ranking__meta {
+    text-align: right;
+  }
+
+  .dashboard-ranking__meta strong {
+    display: block;
+    color: var(--dashboard-text);
+    font-size: 0.9rem;
+  }
+
+  .dashboard-ranking__meta span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--dashboard-text-muted);
+    font-size: 0.74rem;
+  }
+
+  .dashboard-ranking__track {
+    margin-top: 0.65rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .dashboard-ranking__track span {
+    display: block;
+    height: 100%;
+    width: var(--rank-width, 50%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--dashboard-gold), var(--dashboard-gold-soft));
+  }
+
+  .dashboard-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .dashboard-action {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.20);
+    background: rgba(255, 255, 255, 0.02);
+    text-decoration: none;
+    color: var(--dashboard-text);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      background 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .dashboard-action:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232, 199, 90, 0.32);
+    background: rgba(212, 175, 55, 0.08);
+    box-shadow: 0 20px 34px rgba(0, 0, 0, 0.22);
+    color: var(--dashboard-text);
+  }
+
+  .dashboard-action__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 14px;
+    background: rgba(212, 175, 55, 0.14);
+    color: var(--dashboard-gold);
+    font-size: 1rem;
+  }
+
+  .dashboard-action strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+
+  .dashboard-action span {
+    color: var(--dashboard-text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .dashboard-timeline {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .dashboard-timeline__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .dashboard-timeline__icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--dashboard-gold);
+    font-size: 1rem;
+  }
+
+  .dashboard-timeline__icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 0.2rem);
+    width: 1px;
+    height: calc(100% + 0.8rem);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.16), rgba(255, 255, 255, 0));
+    transform: translateX(-50%);
+  }
+
+  .dashboard-timeline__item:last-child .dashboard-timeline__icon::after {
+    display: none;
+  }
+
+  .dashboard-timeline__body {
+    padding-top: 0.15rem;
+  }
+
+  .dashboard-timeline__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .dashboard-timeline__title strong {
+    color: var(--dashboard-text);
+    font-size: 0.95rem;
+  }
+
+  .dashboard-timeline__body p {
+    margin: 0.35rem 0 0;
+    color: var(--dashboard-text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .dashboard-timeline__body span {
+    display: inline-block;
+    margin-top: 0.45rem;
+    color: var(--dashboard-text-muted);
+    font-size: 0.74rem;
+  }
+
+  .dashboard-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.7rem;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.10);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    color: var(--dashboard-gold-soft);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .dashboard-footnote {
+    margin: 0;
+    color: var(--dashboard-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1450px) {
+    .dashboard-kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .dashboard-layout,
+    .dashboard-grid-three {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .dashboard-luxury-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-luxury-toolbar {
+      min-width: 100%;
+    }
+
+    .dashboard-grid-two {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .dashboard-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-actions {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-panel__summary {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .dashboard-ranking__item {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .dashboard-ranking__meta {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .dashboard-kpi-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-toolbar__row {
+      justify-content: flex-start;
+    }
+
+    .dashboard-range {
+      width: 100%;
+    }
+
+    .dashboard-range__chip,
+    .dashboard-toolbar__button {
+      flex: 1 1 auto;
+    }
+  }
+</style>
+
+<section class="dashboard-luxury-page">
+  <header class="dashboard-luxury-hero">
+    <div>
+      <span class="dashboard-luxury-hero__eyebrow"><i class="bi bi-stars"></i> GOLD Aura Admin</span>
+      <h1 class="dashboard-luxury-hero__title">Bonjour, <strong>goldaura</strong></h1>
+      <p class="dashboard-luxury-hero__subtitle">Tableau de bord premium pour piloter les ventes, les commandes, le catalogue et l'activité récente dans un univers noir et or cohérent.</p>
+      <div class="dashboard-luxury-hero__meta">
+        <span class="dashboard-chip"><i class="bi bi-calendar3"></i> <strong>02 Jul 2026</strong></span>
+        <span class="dashboard-chip"><i class="bi bi-cash-stack"></i> <strong>10 100,00 MAD</strong> de revenu total</span>
+        <span class="dashboard-chip"><i class="bi bi-box-seam"></i> <strong>3</strong> commandes</span>
+      </div>
+    </div>
+
+    <div class="dashboard-luxury-toolbar">
+      <label class="dashboard-search" aria-label="Recherche rapide">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="Rechercher un produit, une commande, un client...">
+      </label>
+
+      <div class="dashboard-toolbar__row">
+        <nav class="dashboard-range" aria-label="Périodes du dashboard">
+          <a href="http://127.0.0.1:5000/admin/dashboard?range=today" class="dashboard-range__chip ">Aujourd'hui</a>
+          <a href="http://127.0.0.1:5000/admin/dashboard?range=7d" class="dashboard-range__chip ">7 jours</a>
+          <a href="http://127.0.0.1:5000/admin/dashboard?range=30d" class="dashboard-range__chip is-active">30 jours</a>
+          <a href="http://127.0.0.1:5000/admin/dashboard?range=12m" class="dashboard-range__chip ">12 mois</a>
+        </nav>
+      </div>
+
+      <div class="dashboard-toolbar__row">
+        <button class="dashboard-toolbar__button dashboard-toolbar__button--ghost" type="button" data-refresh-dashboard>
+          <i class="bi bi-arrow-clockwise"></i>
+          Actualiser
+        </button>
+        <a class="dashboard-toolbar__button" href="http://127.0.0.1:5000/admin/statistics">
+          <i class="bi bi-graph-up-arrow"></i>
+          Statistiques
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard-kpi-grid" aria-label="Indicateurs principaux">
+    <article class="dashboard-kpi">
+      <div class="dashboard-kpi__top">
+        <span class="dashboard-kpi__icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="dashboard-kpi__delta is-positive">
+          <i class="bi bi-arrow-up-right"></i>
+          +100%
+        </span>
+      </div>
+      <div>
+        <p class="dashboard-kpi__label">Chiffre d'affaires</p>
+        <p class="dashboard-kpi__value">10 100,00 MAD</p>
+        <p class="dashboard-kpi__note">Comparaison entre les deux moitiés de la période sélectionnée.</p>
+      </div>
+      <div class="dashboard-sparkline" aria-hidden="true">
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 3.0rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+      </div>
+    </article>
+
+    <article class="dashboard-kpi">
+      <div class="dashboard-kpi__top">
+        <span class="dashboard-kpi__icon"><i class="bi bi-bag-check"></i></span>
+        <span class="dashboard-kpi__delta is-positive">
+          <i class="bi bi-arrow-up-right"></i>
+          +100%
+        </span>
+      </div>
+      <div>
+        <p class="dashboard-kpi__label">Commandes</p>
+        <p class="dashboard-kpi__value">3</p>
+        <p class="dashboard-kpi__note">Volume global et impulsion commerciale sur la période.</p>
+      </div>
+      <div class="dashboard-sparkline" aria-hidden="true">
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 3.0rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+      </div>
+    </article>
+
+    <article class="dashboard-kpi">
+      <div class="dashboard-kpi__top">
+        <span class="dashboard-kpi__icon"><i class="bi bi-people"></i></span>
+        <span class="dashboard-kpi__delta is-positive">
+          <i class="bi bi-person-plus"></i>
+          100.0%
+        </span>
+      </div>
+      <div>
+        <p class="dashboard-kpi__label">Clients</p>
+        <p class="dashboard-kpi__value">4</p>
+        <p class="dashboard-kpi__note">4 inscription(s) récentes visibles dans le flux client.</p>
+      </div>
+      <div class="dashboard-sparkline" aria-hidden="true">
+        
+        <span style="--spark-height: 1.5166666666666666rem;"></span>
+        
+        <span style="--spark-height: 1.85rem;"></span>
+        
+        <span style="--spark-height: 2.183333333333333rem;"></span>
+        
+        <span style="--spark-height: 2.5166666666666666rem;"></span>
+        
+        <span style="--spark-height: 1.5166666666666666rem;"></span>
+        
+        <span style="--spark-height: 1.85rem;"></span>
+        
+        <span style="--spark-height: 2.183333333333333rem;"></span>
+        
+        <span style="--spark-height: 2.5166666666666666rem;"></span>
+        
+      </div>
+    </article>
+
+    <article class="dashboard-kpi">
+      <div class="dashboard-kpi__top">
+        <span class="dashboard-kpi__icon"><i class="bi bi-grid"></i></span>
+        <span class="dashboard-kpi__delta is-positive">
+          <i class="bi bi-boxes"></i>
+          0.0%
+        </span>
+      </div>
+      <div>
+        <p class="dashboard-kpi__label">Produits</p>
+        <p class="dashboard-kpi__value">12</p>
+        <p class="dashboard-kpi__note">0 produit(s) sous le seuil de 5 unités.</p>
+      </div>
+      <div class="dashboard-sparkline" aria-hidden="true">
+        
+        <span style="--spark-height: 1.4rem;"></span>
+        
+        <span style="--spark-height: 1.7000000000000002rem;"></span>
+        
+        <span style="--spark-height: 2.0rem;"></span>
+        
+        <span style="--spark-height: 2.3rem;"></span>
+        
+        <span style="--spark-height: 2.6rem;"></span>
+        
+        <span style="--spark-height: 1.4rem;"></span>
+        
+        <span style="--spark-height: 1.7000000000000002rem;"></span>
+        
+        <span style="--spark-height: 2.0rem;"></span>
+        
+      </div>
+    </article>
+
+    <article class="dashboard-kpi">
+      <div class="dashboard-kpi__top">
+        <span class="dashboard-kpi__icon"><i class="bi bi-gem"></i></span>
+        <span class="dashboard-kpi__delta is-positive">
+          <i class="bi bi-receipt"></i>
+          +75.0%
+        </span>
+      </div>
+      <div>
+        <p class="dashboard-kpi__label">Panier moyen</p>
+        <p class="dashboard-kpi__value">3 366,67 MAD</p>
+        <p class="dashboard-kpi__note">Lecture du revenu moyen par commande validée.</p>
+      </div>
+      <div class="dashboard-sparkline" aria-hidden="true">
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 2.65rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+        <span style="--spark-height: 0.85rem;"></span>
+        
+      </div>
+    </article>
+
+    <article class="dashboard-kpi">
+      <div class="dashboard-kpi__top">
+        <span class="dashboard-kpi__icon"><i class="bi bi-lightning-charge"></i></span>
+        <span class="dashboard-kpi__delta is-positive">
+          <i class="bi bi-graph-up"></i>
+          25.0%
+        </span>
+      </div>
+      <div>
+        <p class="dashboard-kpi__label">Conversion</p>
+        <p class="dashboard-kpi__value">75.0%</p>
+        <p class="dashboard-kpi__note">3 catégories et 6 villes configurées.</p>
+      </div>
+      <div class="dashboard-sparkline" aria-hidden="true">
+        
+        <span style="--spark-height: 2.025rem;"></span>
+        
+        <span style="--spark-height: 2.2125rem;"></span>
+        
+        <span style="--spark-height: 2.4rem;"></span>
+        
+        <span style="--spark-height: 2.025rem;"></span>
+        
+        <span style="--spark-height: 2.2125rem;"></span>
+        
+        <span style="--spark-height: 2.4rem;"></span>
+        
+        <span style="--spark-height: 2.025rem;"></span>
+        
+        <span style="--spark-height: 2.2125rem;"></span>
+        
+      </div>
+    </article>
+  </section>
+
+  <div class="dashboard-layout">
+    <div class="dashboard-main">
+      <section class="dashboard-panel dashboard-panel--feature">
+        <div class="dashboard-panel__head">
+          <div>
+            <span class="dashboard-panel__eyebrow">Analytics</span>
+            <h2>Revenu sur la période</h2>
+            <p>Courbe sombre et or avec repères lisibles, sans bloc blanc ni zone vide.</p>
+          </div>
+          <span class="dashboard-badge"><i class="bi bi-activity"></i> Pic 10 100,00 MAD</span>
+        </div>
+
+        <div class="dashboard-panel__summary">
+          <div>
+            <p class="dashboard-panel__metric">10 100,00 MAD</p>
+            <p class="dashboard-panel__support">Somme de la série actuellement rendue sur le dashboard.</p>
+          </div>
+          <span class="dashboard-growth is-positive">
+            <i class="bi bi-arrow-up-right"></i>
+            +100% sur le rythme récent
+          </span>
+        </div>
+
+        
+        <div class="dashboard-chart">
+          <div class="dashboard-chart__frame">
+            <div class="dashboard-chart__grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <svg viewBox="0 0 720 240" role="img" aria-label="Évolution du chiffre d'affaires">
+              <defs>
+                <linearGradient id="dashboardRevenueStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E8C75A"></stop>
+                  <stop offset="100%" stop-color="#D4AF37"></stop>
+                </linearGradient>
+                <linearGradient id="dashboardRevenueFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(212,175,55,0.36)"></stop>
+                  <stop offset="100%" stop-color="rgba(212,175,55,0)"></stop>
+                </linearGradient>
+                <filter id="dashboardRevenueGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="5" result="coloredBlur"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+              </defs>
+              <path d="M 18.0 220.0 L 41.58620689655172 220.0 L 65.17241379310344 220.0 L 88.75862068965517 220.0 L 112.34482758620689 220.0 L 135.9310344827586 220.0 L 159.51724137931035 220.0 L 183.10344827586206 220.0 L 206.68965517241378 220.0 L 230.2758620689655 220.0 L 253.8620689655172 220.0 L 277.44827586206895 220.0 L 301.0344827586207 220.0 L 324.6206896551724 220.0 L 348.2068965517241 220.0 L 371.7931034482758 220.0 L 395.37931034482756 220.0 L 418.9655172413793 220.0 L 442.551724137931 220.0 L 466.13793103448273 220.0 L 489.7241379310344 220.0 L 513.3103448275862 220.0 L 536.8965517241379 220.0 L 560.4827586206897 220.0 L 584.0689655172414 56.0 L 607.655172413793 220.0 L 631.2413793103448 220.0 L 654.8275862068965 220.0 L 678.4137931034483 220.0 L 702.0 220.0 L 702.0 220 L 18 220 Z" fill="url(#dashboardRevenueFill)"></path>
+              <polyline
+                points="18.0,220.0 41.58620689655172,220.0 65.17241379310344,220.0 88.75862068965517,220.0 112.34482758620689,220.0 135.9310344827586,220.0 159.51724137931035,220.0 183.10344827586206,220.0 206.68965517241378,220.0 230.2758620689655,220.0 253.8620689655172,220.0 277.44827586206895,220.0 301.0344827586207,220.0 324.6206896551724,220.0 348.2068965517241,220.0 371.7931034482758,220.0 395.37931034482756,220.0 418.9655172413793,220.0 442.551724137931,220.0 466.13793103448273,220.0 489.7241379310344,220.0 513.3103448275862,220.0 536.8965517241379,220.0 560.4827586206897,220.0 584.0689655172414,56.0 607.655172413793,220.0 631.2413793103448,220.0 654.8275862068965,220.0 678.4137931034483,220.0 702.0,220.0"
+                fill="none"
+                stroke="url(#dashboardRevenueStroke)"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                filter="url(#dashboardRevenueGlow)"
+              ></polyline>
+              
+                
+                
+                
+                <circle cx="18.0" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="41.58620689655172" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="65.17241379310344" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="88.75862068965517" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="112.34482758620689" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="135.9310344827586" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="159.51724137931035" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="183.10344827586206" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="206.68965517241378" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="230.2758620689655" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="253.8620689655172" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="277.44827586206895" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="301.0344827586207" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="324.6206896551724" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="348.2068965517241" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="371.7931034482758" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="395.37931034482756" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="418.9655172413793" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="442.551724137931" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="466.13793103448273" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="489.7241379310344" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="513.3103448275862" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="536.8965517241379" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="560.4827586206897" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="584.0689655172414" cy="56.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="607.655172413793" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="631.2413793103448" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="654.8275862068965" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="678.4137931034483" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+                
+                
+                
+                <circle cx="702.0" cy="220.0" r="4.5" fill="#111111" stroke="#E8C75A" stroke-width="2"></circle>
+              
+            </svg>
+          </div>
+          <div class="dashboard-chart__axis" style="grid-template-columns: repeat(30, minmax(0, 1fr));" aria-hidden="true">
+            
+            <span class="is-key">03</span>
+            
+            <span class="">04</span>
+            
+            <span class="">05</span>
+            
+            <span class="">06</span>
+            
+            <span class="">07</span>
+            
+            <span class="is-key">08</span>
+            
+            <span class="">09</span>
+            
+            <span class="">10</span>
+            
+            <span class="">11</span>
+            
+            <span class="">12</span>
+            
+            <span class="is-key">13</span>
+            
+            <span class="">14</span>
+            
+            <span class="">15</span>
+            
+            <span class="">16</span>
+            
+            <span class="">17</span>
+            
+            <span class="is-key">18</span>
+            
+            <span class="">19</span>
+            
+            <span class="">20</span>
+            
+            <span class="">21</span>
+            
+            <span class="">22</span>
+            
+            <span class="is-key">23</span>
+            
+            <span class="">24</span>
+            
+            <span class="">25</span>
+            
+            <span class="">26</span>
+            
+            <span class="">27</span>
+            
+            <span class="is-key">28</span>
+            
+            <span class="">29</span>
+            
+            <span class="">30</span>
+            
+            <span class="">01</span>
+            
+            <span class="is-key">02</span>
+            
+          </div>
+        </div>
+        
+      </section>
+
+      <div class="dashboard-grid-two">
+        <section class="dashboard-panel">
+          <div class="dashboard-panel__head">
+            <div>
+              <span class="dashboard-panel__eyebrow">Volume</span>
+              <h3>Commandes</h3>
+              <p>Histogramme sombre avec accent or et lecture rapide.</p>
+            </div>
+            <span class="dashboard-badge"><i class="bi bi-bag"></i> 0 aujourd'hui</span>
+          </div>
+
+          
+          <div class="dashboard-chart">
+            <div class="dashboard-chart__frame">
+              <div class="dashboard-chart__grid" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="dashboard-bars" style="grid-template-columns: repeat(30, minmax(0, 1fr));" role="img" aria-label="Volume des commandes">
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">03</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">04</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">05</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">06</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">07</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">08</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">09</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">10</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">11</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">12</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">13</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">14</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">15</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">16</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">17</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">18</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">19</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">20</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">21</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">22</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">23</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">24</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">25</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">26</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 86.0%;"></span>
+                  <small class="">27</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">28</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">29</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">30</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="">01</small>
+                </div>
+                
+                <div class="dashboard-bars__column">
+                  <span class="dashboard-bars__value" style="--bar-height: 12.0%;"></span>
+                  <small class="is-key">02</small>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+          
+        </section>
+
+        <section class="dashboard-panel">
+          <div class="dashboard-panel__head">
+            <div>
+              <span class="dashboard-panel__eyebrow">Pilotage</span>
+              <h3>Vue rapide</h3>
+              <p>Indicateurs opérationnels et points d'attention immédiats.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-side-list">
+            <div class="dashboard-side-item">
+              <div>
+                <strong>Dernière vente</strong>
+                <span>Valeur la plus récente de la série revenu</span>
+              </div>
+              <div class="dashboard-side-item__value">0,00 MAD</div>
+            </div>
+            <div class="dashboard-side-item">
+              <div>
+                <strong>Commandes en attente</strong>
+                <span>Charge opérationnelle à traiter</span>
+              </div>
+              <div class="dashboard-side-item__value">2</div>
+            </div>
+            <div class="dashboard-side-item">
+              <div>
+                <strong>Commandes livrées</strong>
+                <span>Transactions finalisées</span>
+              </div>
+              <div class="dashboard-side-item__value">0</div>
+            </div>
+            <div class="dashboard-side-item">
+              <div>
+                <strong>Administrateurs</strong>
+                <span>Utilisateurs internes actifs</span>
+              </div>
+              <div class="dashboard-side-item__value">2</div>
+            </div>
+            <div class="dashboard-side-item">
+              <div>
+                <strong>Ville dominante</strong>
+                <span>Casablanca</span>
+              </div>
+              <div class="dashboard-side-item__value">2</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel__head">
+          <div>
+            <span class="dashboard-panel__eyebrow">Commandes</span>
+            <h2>Dernières commandes</h2>
+            <p>Table sombre, lisible et alignée avec le système visuel premium.</p>
+          </div>
+          <a href="/history" class="dashboard-badge"><i class="bi bi-arrow-right"></i> Ouvrir l'historique</a>
+        </div>
+
+        <div class="dashboard-table-wrap">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Commande</th>
+                <th>Client</th>
+                <th>Montant</th>
+                <th>Statut</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                
+                <tr>
+                  <td>
+                    <strong>#26</strong>
+                    <small>Casablanca</small>
+                  </td>
+                  <td>wddadw</td>
+                  <td>5 000,00 MAD</td>
+                  <td>
+                    
+                    <span class="dashboard-status dashboard-status--pending">pending</span>
+                  </td>
+                  <td>2026-06-27</td>
+                </tr>
+                
+                <tr>
+                  <td>
+                    <strong>#25</strong>
+                    <small>Casablanca</small>
+                  </td>
+                  <td>adawdwada</td>
+                  <td>5 000,00 MAD</td>
+                  <td>
+                    
+                    <span class="dashboard-status dashboard-status--shipped">shipped</span>
+                  </td>
+                  <td>2026-06-27</td>
+                </tr>
+                
+                <tr>
+                  <td>
+                    <strong>#24</strong>
+                    <small>c</small>
+                  </td>
+                  <td>u</td>
+                  <td>100,00 MAD</td>
+                  <td>
+                    
+                    <span class="dashboard-status dashboard-status--pending">pending</span>
+                  </td>
+                  <td>2026-06-27</td>
+                </tr>
+                
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside class="dashboard-sidebar">
+      <section class="dashboard-panel">
+        <div class="dashboard-panel__head">
+          <div>
+            <span class="dashboard-panel__eyebrow">Catalogue</span>
+            <h3>Produits les plus performants</h3>
+            <p>Classement visuel avec progression et revenu.</p>
+          </div>
+        </div>
+
+        
+        <div class="dashboard-ranking">
+          
+          <article class="dashboard-ranking__item">
+            <div class="dashboard-ranking__badge">#1</div>
+            <div class="dashboard-ranking__copy">
+              <strong>Legacy</strong>
+              <p>2 unité(s) vendue(s)</p>
+              <div class="dashboard-ranking__track" style="--rank-width: 40%;">
+                <span></span>
+              </div>
+            </div>
+            <div class="dashboard-ranking__meta">
+              <strong>10 000,00 MAD</strong>
+              <span>Revenue</span>
+            </div>
+          </article>
+          
+          <article class="dashboard-ranking__item">
+            <div class="dashboard-ranking__badge">#2</div>
+            <div class="dashboard-ranking__copy">
+              <strong>Aurora Tote</strong>
+              <p>0 unité(s) vendue(s)</p>
+              <div class="dashboard-ranking__track" style="--rank-width: 52%;">
+                <span></span>
+              </div>
+            </div>
+            <div class="dashboard-ranking__meta">
+              <strong>0,00 MAD</strong>
+              <span>Revenue</span>
+            </div>
+          </article>
+          
+          <article class="dashboard-ranking__item">
+            <div class="dashboard-ranking__badge">#3</div>
+            <div class="dashboard-ranking__copy">
+              <strong>Éclat Shoulder</strong>
+              <p>0 unité(s) vendue(s)</p>
+              <div class="dashboard-ranking__track" style="--rank-width: 64%;">
+                <span></span>
+              </div>
+            </div>
+            <div class="dashboard-ranking__meta">
+              <strong>0,00 MAD</strong>
+              <span>Revenue</span>
+            </div>
+          </article>
+          
+          <article class="dashboard-ranking__item">
+            <div class="dashboard-ranking__badge">#4</div>
+            <div class="dashboard-ranking__copy">
+              <strong>Nuit Clutch</strong>
+              <p>0 unité(s) vendue(s)</p>
+              <div class="dashboard-ranking__track" style="--rank-width: 76%;">
+                <span></span>
+              </div>
+            </div>
+            <div class="dashboard-ranking__meta">
+              <strong>0,00 MAD</strong>
+              <span>Revenue</span>
+            </div>
+          </article>
+          
+          <article class="dashboard-ranking__item">
+            <div class="dashboard-ranking__badge">#5</div>
+            <div class="dashboard-ranking__copy">
+              <strong>Solaire Hobo</strong>
+              <p>0 unité(s) vendue(s)</p>
+              <div class="dashboard-ranking__track" style="--rank-width: 88%;">
+                <span></span>
+              </div>
+            </div>
+            <div class="dashboard-ranking__meta">
+              <strong>0,00 MAD</strong>
+              <span>Revenue</span>
+            </div>
+          </article>
+          
+        </div>
+        
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel__head">
+          <div>
+            <span class="dashboard-panel__eyebrow">Couverture</span>
+            <h3>Villes et clients</h3>
+            <p>Lecture rapide du maillage commercial et de l'acquisition récente.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-progress-list">
+          
+            
+            <div class="dashboard-progress">
+              <div class="dashboard-progress__top">
+                <strong>Casablanca</strong>
+                <span>2 commande(s)</span>
+              </div>
+              <div class="dashboard-progress__track" style="--progress-width: 40%;">
+                <span></span>
+              </div>
+            </div>
+            
+            <div class="dashboard-progress">
+              <div class="dashboard-progress__top">
+                <strong>c</strong>
+                <span>1 commande(s)</span>
+              </div>
+              <div class="dashboard-progress__track" style="--progress-width: 52%;">
+                <span></span>
+              </div>
+            </div>
+            
+          
+        </div>
+
+        <div class="dashboard-side-list">
+          <div class="dashboard-side-item">
+            <div>
+              <strong>Clients récents</strong>
+              <span>4 profil(s) visibles côté base</span>
+            </div>
+            <div class="dashboard-side-item__value">4</div>
+          </div>
+          <div class="dashboard-side-item">
+            <div>
+              <strong>Villes de livraison</strong>
+              <span>Configuration logistique active</span>
+            </div>
+            <div class="dashboard-side-item__value">6</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel__head">
+          <div>
+            <span class="dashboard-panel__eyebrow">Stocks</span>
+            <h3>Réapprovisionnement</h3>
+            <p>Suivi visuel des produits les plus proches du seuil critique.</p>
+          </div>
+        </div>
+
+        
+        <div class="dashboard-empty">
+          <i class="bi bi-shield-check"></i>
+          <strong>Aucun produit à réapprovisionner.</strong>
+          <span>Tous les articles sont actuellement au-dessus du seuil d'alerte.</span>
+        </div>
+        
+      </section>
+    </aside>
+  </div>
+
+  <section class="dashboard-grid-three">
+    <article class="dashboard-panel">
+      <div class="dashboard-panel__head">
+        <div>
+          <span class="dashboard-panel__eyebrow">Activité</span>
+          <h2>Activité récente</h2>
+          <p>Timeline premium avec badges de statut et meilleurs espacements.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-timeline">
+        
+          
+          
+          
+          
+          <div class="dashboard-timeline__item">
+            <div class="dashboard-timeline__icon"><i class="bi bi-box-seam"></i></div>
+            <div class="dashboard-timeline__body">
+              <p class="dashboard-timeline__title">
+                <strong>Produit ajouté</strong>
+                <span class="dashboard-tag">Catalogue</span>
+              </p>
+              <p>aaaaaaaaaaaaa</p>
+              <span>
+                
+                  Catalogue mis à jour
+                
+              </span>
+            </div>
+          </div>
+          
+          
+          
+          
+          <div class="dashboard-timeline__item">
+            <div class="dashboard-timeline__icon"><i class="bi bi-box-seam"></i></div>
+            <div class="dashboard-timeline__body">
+              <p class="dashboard-timeline__title">
+                <strong>Produit ajouté</strong>
+                <span class="dashboard-tag">Catalogue</span>
+              </p>
+              <p>Aurora Tote</p>
+              <span>
+                
+                  Catalogue mis à jour
+                
+              </span>
+            </div>
+          </div>
+          
+          
+          
+          
+          <div class="dashboard-timeline__item">
+            <div class="dashboard-timeline__icon"><i class="bi bi-box-seam"></i></div>
+            <div class="dashboard-timeline__body">
+              <p class="dashboard-timeline__title">
+                <strong>Produit ajouté</strong>
+                <span class="dashboard-tag">Catalogue</span>
+              </p>
+              <p>Legacy</p>
+              <span>
+                
+                  Catalogue mis à jour
+                
+              </span>
+            </div>
+          </div>
+          
+          
+          
+          
+          <div class="dashboard-timeline__item">
+            <div class="dashboard-timeline__icon"><i class="bi bi-person-plus"></i></div>
+            <div class="dashboard-timeline__body">
+              <p class="dashboard-timeline__title">
+                <strong>Nouveau client</strong>
+                <span class="dashboard-tag">Client</span>
+              </p>
+              <p>layouttest</p>
+              <span>
+                
+                  2026-07-01 21:32
+                
+              </span>
+            </div>
+          </div>
+          
+          
+          
+          
+          <div class="dashboard-timeline__item">
+            <div class="dashboard-timeline__icon"><i class="bi bi-person-plus"></i></div>
+            <div class="dashboard-timeline__body">
+              <p class="dashboard-timeline__title">
+                <strong>Nouveau client</strong>
+                <span class="dashboard-tag">Client</span>
+              </p>
+              <p>saasddasdas</p>
+              <span>
+                
+                  2026-06-28 14:30
+                
+              </span>
+            </div>
+          </div>
+          
+          
+          
+          
+          <div class="dashboard-timeline__item">
+            <div class="dashboard-timeline__icon"><i class="bi bi-bag-check"></i></div>
+            <div class="dashboard-timeline__body">
+              <p class="dashboard-timeline__title">
+                <strong>Nouvelle commande</strong>
+                <span class="dashboard-tag">Commande</span>
+              </p>
+              <p>Commande #26</p>
+              <span>
+                
+                  2026-06-27 22:13
+                
+              </span>
+            </div>
+          </div>
+          
+        
+      </div>
+    </article>
+
+    <article class="dashboard-panel">
+      <div class="dashboard-panel__head">
+        <div>
+          <span class="dashboard-panel__eyebrow">Accès rapides</span>
+          <h3>Actions premium</h3>
+          <p>Blocs gold outlined avec survol, relief et icônes.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-actions">
+        <a href="http://127.0.0.1:5000/admin/product/add" class="dashboard-action">
+          <span class="dashboard-action__icon"><i class="bi bi-plus-circle"></i></span>
+          <strong>Ajouter un produit</strong>
+          <span>Créer une nouvelle fiche catalogue.</span>
+        </a>
+        <a href="http://127.0.0.1:5000/admin/categories" class="dashboard-action">
+          <span class="dashboard-action__icon"><i class="bi bi-tags"></i></span>
+          <strong>Catégories</strong>
+          <span>Structurer le catalogue et les familles produits.</span>
+        </a>
+        <a href="/history" class="dashboard-action">
+          <span class="dashboard-action__icon"><i class="bi bi-receipt"></i></span>
+          <strong>Commandes</strong>
+          <span>Suivre, valider et archiver les transactions.</span>
+        </a>
+        <a href="http://127.0.0.1:5000/admin/shipping" class="dashboard-action">
+          <span class="dashboard-action__icon"><i class="bi bi-truck"></i></span>
+          <strong>Livraison</strong>
+          <span>Mettre à jour les zones et tarifs de transport.</span>
+        </a>
+        
+        <a href="http://127.0.0.1:5000/admin/users" class="dashboard-action">
+          <span class="dashboard-action__icon"><i class="bi bi-people"></i></span>
+          <strong>Utilisateurs</strong>
+          <span>Gérer les accès et les rôles internes.</span>
+        </a>
+        <a href="http://127.0.0.1:5000/admin/settings" class="dashboard-action">
+          <span class="dashboard-action__icon"><i class="bi bi-gear"></i></span>
+          <strong>Paramètres</strong>
+          <span>Ajuster les réglages stratégiques de la boutique.</span>
+        </a>
+        
+      </div>
+    </article>
+
+    <article class="dashboard-panel">
+      <div class="dashboard-panel__head">
+        <div>
+          <span class="dashboard-panel__eyebrow">Rythme</span>
+          <h3>Signaux opérationnels</h3>
+          <p>Résumé court pour les indicateurs secondaires les plus utiles.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-side-list">
+        <div class="dashboard-side-item">
+          <div>
+            <strong>Catégories</strong>
+            <span>Organisation du catalogue</span>
+          </div>
+          <div class="dashboard-side-item__value">3</div>
+        </div>
+        <div class="dashboard-side-item">
+          <div>
+            <strong>Panier moyen</strong>
+            <span>Performance transactionnelle</span>
+          </div>
+          <div class="dashboard-side-item__value">3 366,67 MAD</div>
+        </div>
+        <div class="dashboard-side-item">
+          <div>
+            <strong>Dernier pulse commandes</strong>
+            <span>Valeur la plus récente de la série</span>
+          </div>
+          <div class="dashboard-side-item__value">0</div>
+        </div>
+        <div class="dashboard-side-item">
+          <div>
+            <strong>Tension stock</strong>
+            <span>Part de produits en alerte</span>
+          </div>
+          <div class="dashboard-side-item__value">0.0%</div>
+        </div>
+      </div>
+
+      <p class="dashboard-footnote">Les styles, cartes, charts et réparations d'encodage restent purement frontend sur ce dashboard.</p>
+    </article>
+  </section>
+</section>
+
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="http://127.0.0.1:5000/static/js/draft.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin_responsive.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-ui.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-tab-state.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var refreshButton = document.querySelector('[data-refresh-dashboard]');
+
+    if (refreshButton) {
+      refreshButton.addEventListener('click', function () {
+        window.location.reload();
+      });
+    }
+
+  });
+</script>
+
+</body>
+</html>

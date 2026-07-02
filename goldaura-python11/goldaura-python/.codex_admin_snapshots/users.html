@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestion des utilisateurs — GOLD Aura</title>
+<meta name="description" content="Administration GOLD Aura">
+<link rel="icon" href="http://127.0.0.1:5000/static/img/logo-goldaura.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/style.css">
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/admin.css">
+
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/luxury-overrides.css">
+</head>
+<body class="admin-body">
+  <div class="admin-sidebar-overlay" aria-hidden="true"></div>
+  <div class="admin-app">
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-sidebar__brand">
+        <div class="admin-sidebar__logo">GA</div>
+        <div>
+          <h2>GOLD Aura</h2>
+          <p>Administration</p>
+        </div>
+      </a>
+      
+      <nav class="admin-nav">
+        <div class="admin-nav-group" aria-label="Main">
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/products" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+            <span class="nav-label">Produits</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/categories" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="tags"></i></span>
+            <span class="nav-label">Catégories</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Content">
+          <a href="http://127.0.0.1:5000/admin/website-builder" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="panels-top-left"></i></span>
+            <span class="nav-label">Website Builder</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/homepage" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="home"></i></span>
+            <span class="nav-label">Accueil</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/about" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="info"></i></span>
+            <span class="nav-label">À propos</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/home/hero" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="image"></i></span>
+            <span class="nav-label">Hero</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Shop">
+          <a href="/history" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+            <span class="nav-label">Commandes</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/shipping" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="truck"></i></span>
+            <span class="nav-label">Livraison</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="System">
+          <a href="http://127.0.0.1:5000/admin/statistics" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <span class="nav-label">Statistiques</span>
+          </a>
+          
+          <a href="http://127.0.0.1:5000/admin/audit-logs" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shield-check"></i></span>
+            <span class="nav-label">Audit Logs</span>
+          </a>
+          
+          
+          <a href="http://127.0.0.1:5000/admin/users" class="admin-nav-link active" aria-current="page">
+            <span class="nav-icon"><i data-lucide="users"></i></span>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/settings" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label">Paramètres</span>
+          </a>
+          
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        
+        <a href="/logout" class="admin-nav-link">
+          <span class="nav-icon"><i data-lucide="log-out"></i></span>
+          <span class="nav-label">Déconnexion</span>
+        </a>
+        
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="admin-mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-topbar__brand">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>Gestion des utilisateurs</h1>
+            </div>
+          </a>
+        </div>
+        <div class="admin-topbar__actions">
+          <form class="admin-command-search" action="http://127.0.0.1:5000/admin/products" method="get" role="search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Recherche admin">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" class="admin-icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="admin-notification-dot" aria-hidden="true"></span>
+          </button>
+          <a href="/" class="admin-view-site-btn" target="_blank" rel="noopener">
+            <i data-lucide="eye"></i>
+            <span>Voir le site</span>
+          </a>
+          <div class="admin-user-menu">
+            <button type="button" class="admin-user-menu__button" aria-haspopup="true" aria-expanded="false">
+              <span class="admin-topbar__avatar">G</span>
+              <span class="admin-user-menu__identity">
+                <strong>goldaura</strong>
+                <span>CEO</span>
+              </span>
+              <i data-lucide="chevron-down" class="admin-user-menu__chevron"></i>
+            </button>
+            <div class="admin-user-menu__dropdown" role="menu">
+              <a href="/profile" role="menuitem"><i data-lucide="user"></i><span>Mon profil</span></a>
+              <a href="http://127.0.0.1:5000/admin/settings" role="menuitem"><i data-lucide="settings"></i><span>Paramètres</span></a>
+              <a href="/" target="_blank" rel="noopener" role="menuitem"><i data-lucide="home"></i><span>Voir le site</span></a>
+              <a href="/logout" role="menuitem" class="admin-user-menu__logout"><i data-lucide="log-out"></i><span>Déconnexion</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        
+          
+        
+
+        
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Administration</span>
+        <h1>Gestion des utilisateurs</h1>
+        <p class="note">Gérez les administrateurs et les clients depuis une interface dédiée et cohérente.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="http://127.0.0.1:5000/admin" class="btn btn-outline">Retour aux produits</a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><h3>Administrateurs</h3><p>2</p></div>
+      <div class="stat-card"><h3>Clients</h3><p>4</p></div>
+      <div class="stat-card"><h3>Comptes actifs</h3><p>6</p></div>
+    </div>
+
+    <div class="admin-filter-bar">
+      <form method="get" action="http://127.0.0.1:5000/admin/users" class="admin-filter-bar">
+        <input type="search" name="q" class="form-control" placeholder="Rechercher un utilisateur..." value="">
+        <select name="filter" class="form-select">
+          <option value="all" selected>Tous les utilisateurs</option>
+          <option value="administrators" >Administrateurs</option>
+          <option value="customers" >Clients</option>
+          <option value="active" >Actifs</option>
+          <option value="disabled" >Désactivés</option>
+        </select>
+        <button class="btn btn-outline" type="submit">Filtrer</button>
+      </form>
+    </div>
+
+    <div class="user-management">
+      <section class="user-section">
+        <h2>Administrateurs</h2>
+        <form id="adminAddForm" method="post" action="http://127.0.0.1:5000/admin/users/administrator/add" class="user-form-grid user-add-form">
+          <input type="hidden" name="q" value="">
+          <input type="hidden" name="filter" value="all">
+          <div class="field-group">
+            <label for="admin_email">Email</label>
+            <input id="admin_email" name="email" type="email" required>
+          </div>
+          <div class="field-group">
+            <label for="admin_username">Nom d'utilisateur</label>
+            <input id="admin_username" name="username" required>
+          </div>
+          <div class="field-group">
+            <label for="admin_full_name">Nom complet</label>
+            <input id="admin_full_name" name="full_name">
+          </div>
+          <div class="field-group">
+            <label for="admin_phone">Téléphone</label>
+            <input id="admin_phone" name="phone">
+          </div>
+          <div class="field-group">
+            <label for="admin_password">Mot de passe</label>
+            <input id="admin_password" name="password" type="password" minlength="6" required>
+          </div>
+          <div class="field-group">
+            <label for="admin_role">Rôle</label>
+            <select id="admin_role" name="role">
+              <option value="customer">Client</option>
+              <option value="administrator" selected>Administrateur</option>
+              
+              <option value="CEO">CEO</option>
+              
+            </select>
+          </div>
+          <div class="user-form-actions">
+            <button class="btn btn-primary" type="submit">Ajouter un administrateur</button>
+          </div>
+        </form>
+
+        
+
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Status</th>
+              <th>Créé le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>55</td>
+              <td>pisko</td>
+              <td>youneselkharroubi23@gmail.com</td>
+              <td><span class="user-badge ceo">
+                CEO
+              </span></td>
+              <td><span class="user-badge active">Actif</span></td>
+              <td>2026-06-27 22:08:06</td>
+              <td>
+                <div class="user-action-group">
+                  <button type="button" class="btn btn-outline small user-edit-trigger" data-section="admin" data-user-id="55" data-email="youneselkharroubi23@gmail.com" data-username="pisko" data-full-name="younes el kharroubi" data-phone="+212 6 08 35 61 88" data-role="ceo">Éditer</button>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/55/toggle-status" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Désactiver</button>
+                  </form>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/55/toggle-admin" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Retirer admin</button>
+                  </form>
+                  
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/55/delete" style="display:inline;">
+                    <button class="btn btn-danger small" type="submit" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</button>
+                  </form>
+                  
+                </div>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>32</td>
+              <td>goldaura</td>
+              <td>admin@goldaura.ma</td>
+              <td><span class="user-badge super">
+                Super CEO
+              </span></td>
+              <td><span class="user-badge active">Actif</span></td>
+              <td>2026-06-27 18:23:00</td>
+              <td>
+                <div class="user-action-group">
+                  <button type="button" class="btn btn-outline small user-edit-trigger" data-section="admin" data-user-id="32" data-email="admin@goldaura.ma" data-username="goldaura" data-full-name="Gold Aura Admin" data-phone="" data-role="super_ceo">Éditer</button>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/32/toggle-status" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Désactiver</button>
+                  </form>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/32/toggle-admin" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Retirer admin</button>
+                  </form>
+                  
+                </div>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </section>
+
+      <section class="user-section">
+        <h2>Clients</h2>
+        <form id="clientAddForm" method="post" action="http://127.0.0.1:5000/admin/users/client/add" class="user-form-grid user-add-form">
+          <input type="hidden" name="q" value="">
+          <input type="hidden" name="filter" value="all">
+          <div class="field-group">
+            <label for="client_email">Email</label>
+            <input id="client_email" name="email" type="email" required>
+          </div>
+          <div class="field-group">
+            <label for="client_username">Nom d'utilisateur</label>
+            <input id="client_username" name="username" required>
+          </div>
+          <div class="field-group">
+            <label for="client_full_name">Nom complet</label>
+            <input id="client_full_name" name="full_name">
+          </div>
+          <div class="field-group">
+            <label for="client_phone">Téléphone</label>
+            <input id="client_phone" name="phone">
+          </div>
+          <div class="field-group">
+            <label for="client_password">Mot de passe</label>
+            <input id="client_password" name="password" type="password" minlength="6" required>
+          </div>
+          <div class="user-form-actions">
+            <button class="btn btn-primary" type="submit">Ajouter un client</button>
+          </div>
+        </form>
+
+        
+
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom complet</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th>Commandes</th>
+              <th>Status</th>
+              <th>Créé le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>64</td>
+              <td>Layout Test</td>
+              <td>layouttest</td>
+              <td>layout-test@example.com</td>
+              <td>-</td>
+              <td>Client</td>
+              <td><span class="user-badge active">Actif</span></td>
+              <td>2026-07-01 21:32:21</td>
+              <td>
+                <div class="user-action-group">
+                  <button type="button" class="btn btn-outline small user-view-trigger" data-user-id="64">Voir</button>
+                  <button type="button" class="btn btn-outline small user-edit-trigger" data-section="client" data-user-id="64" data-email="layout-test@example.com" data-username="layouttest" data-full-name="Layout Test" data-phone="">Éditer</button>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/64/toggle-status" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Désactiver</button>
+                  </form>
+                  
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/64/delete" style="display:inline;">
+                    <button class="btn btn-danger small" type="submit" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</button>
+                  </form>
+                  
+                </div>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>63</td>
+              <td>asddadadassda</td>
+              <td>saasddasdas</td>
+              <td>ynes6552@gmail.com</td>
+              <td>+212 6 08 35 61 88</td>
+              <td>Client</td>
+              <td><span class="user-badge active">Actif</span></td>
+              <td>2026-06-28 14:30:50</td>
+              <td>
+                <div class="user-action-group">
+                  <button type="button" class="btn btn-outline small user-view-trigger" data-user-id="63">Voir</button>
+                  <button type="button" class="btn btn-outline small user-edit-trigger" data-section="client" data-user-id="63" data-email="ynes6552@gmail.com" data-username="saasddasdas" data-full-name="asddadadassda" data-phone="+212 6 08 35 61 88">Éditer</button>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/63/toggle-status" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Désactiver</button>
+                  </form>
+                  
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/63/delete" style="display:inline;">
+                    <button class="btn btn-danger small" type="submit" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</button>
+                  </form>
+                  
+                </div>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>56</td>
+              <td>Test</td>
+              <td>unique_user_abcdef</td>
+              <td>unique_test_email_abcdef@example.com</td>
+              <td>-</td>
+              <td>Client</td>
+              <td><span class="user-badge active">Actif</span></td>
+              <td>2026-06-27 22:11:06</td>
+              <td>
+                <div class="user-action-group">
+                  <button type="button" class="btn btn-outline small user-view-trigger" data-user-id="56">Voir</button>
+                  <button type="button" class="btn btn-outline small user-edit-trigger" data-section="client" data-user-id="56" data-email="unique_test_email_abcdef@example.com" data-username="unique_user_abcdef" data-full-name="Test" data-phone="">Éditer</button>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/56/toggle-status" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Désactiver</button>
+                  </form>
+                  
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/56/delete" style="display:inline;">
+                    <button class="btn btn-danger small" type="submit" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</button>
+                  </form>
+                  
+                </div>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>31</td>
+              <td>-</td>
+              <td>u</td>
+              <td>u</td>
+              <td>-</td>
+              <td>Client</td>
+              <td><span class="user-badge active">Actif</span></td>
+              <td>2026-06-27 17:15:42</td>
+              <td>
+                <div class="user-action-group">
+                  <button type="button" class="btn btn-outline small user-view-trigger" data-user-id="31">Voir</button>
+                  <button type="button" class="btn btn-outline small user-edit-trigger" data-section="client" data-user-id="31" data-email="u" data-username="u" data-full-name="" data-phone="">Éditer</button>
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/31/toggle-status" style="display:inline;">
+                    <button class="btn btn-outline small" type="submit">Désactiver</button>
+                  </form>
+                  
+                  <form method="post" action="http://127.0.0.1:5000/admin/users/31/delete" style="display:inline;">
+                    <button class="btn btn-danger small" type="submit" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</button>
+                  </form>
+                  
+                </div>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</section>
+<div id="userDetailModal" class="user-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="userDetailModalTitle">
+  <div class="user-modal-card">
+    <button type="button" class="user-modal-close" data-close-modal="true" aria-label="Fermer">×</button>
+    <div id="userDetailModalBody" class="user-modal-body"></div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const adminAddForm = document.getElementById('adminAddForm');
+    const adminEditPanel = document.getElementById('adminEditPanel');
+    const clientAddForm = document.getElementById('clientAddForm');
+    const clientEditPanel = document.getElementById('clientEditPanel');
+    const modal = document.getElementById('userDetailModal');
+    const modalBody = document.getElementById('userDetailModalBody');
+    const modalCloseButtons = document.querySelectorAll('[data-close-modal]');
+    const editTriggers = document.querySelectorAll('.user-edit-trigger');
+    const cancelButtons = document.querySelectorAll('.cancel-edit-btn');
+    const viewTriggers = document.querySelectorAll('.user-view-trigger');
+
+    function bindCancelButtons(root) {
+      if (!root) return;
+      root.querySelectorAll('.cancel-edit-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          hideAllEditPanels();
+        });
+      });
+    }
+
+    function removeDynamicPanels() {
+      const dynamicPanels = document.querySelectorAll('.user-edit-panel[data-dynamic="true"]');
+      dynamicPanels.forEach(function (panel) {
+        panel.remove();
+      });
+    }
+
+    function hideAllEditPanels() {
+      if (adminAddForm) adminAddForm.classList.remove('is-hidden');
+      if (adminEditPanel) adminEditPanel.classList.add('is-hidden');
+      if (clientAddForm) clientAddForm.classList.remove('is-hidden');
+      if (clientEditPanel) clientEditPanel.classList.add('is-hidden');
+      removeDynamicPanels();
+    }
+
+    function createFieldGroup(config) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'field-group';
+
+      const label = document.createElement('label');
+      label.htmlFor = config.id;
+      label.textContent = config.label;
+      wrapper.appendChild(label);
+
+      const input = document.createElement('input');
+      input.id = config.id;
+      input.name = config.name;
+      input.type = config.type || 'text';
+      input.value = config.value || '';
+      if (config.required) {
+        input.required = true;
+      }
+      if (config.minlength) {
+        input.minLength = config.minlength;
+      }
+      wrapper.appendChild(input);
+      return wrapper;
+    }
+
+    function createSelectFieldGroup(config) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'field-group';
+
+      const label = document.createElement('label');
+      label.htmlFor = config.id;
+      label.textContent = config.label;
+      wrapper.appendChild(label);
+
+      const select = document.createElement('select');
+      select.id = config.id;
+      select.name = config.name;
+      config.options.forEach(function (optionConfig) {
+        const option = document.createElement('option');
+        option.value = optionConfig.value;
+        option.textContent = optionConfig.label;
+        if (optionConfig.selected) {
+          option.selected = true;
+        }
+        select.appendChild(option);
+      });
+      wrapper.appendChild(select);
+      return wrapper;
+    }
+
+    function createEditPanel(config) {
+      const panel = document.createElement('div');
+      panel.id = config.panelId;
+      panel.className = 'user-detail-card user-edit-panel';
+      panel.setAttribute('data-dynamic', 'true');
+
+      const header = document.createElement('div');
+      header.className = 'user-detail-header';
+
+      const title = document.createElement('h3');
+      title.textContent = config.title;
+      header.appendChild(title);
+
+      const cancelButton = document.createElement('button');
+      cancelButton.type = 'button';
+      cancelButton.className = 'btn btn-outline small cancel-edit-btn';
+      cancelButton.setAttribute('data-section', config.section);
+      cancelButton.textContent = 'Annuler';
+      header.appendChild(cancelButton);
+      panel.appendChild(header);
+
+      const form = document.createElement('form');
+      form.method = 'post';
+      form.action = config.actionUrl;
+      form.className = 'user-form-grid';
+
+      const qInput = document.createElement('input');
+      qInput.type = 'hidden';
+      qInput.name = 'q';
+      qInput.value = config.userData.q || '';
+      form.appendChild(qInput);
+
+      const filterInput = document.createElement('input');
+      filterInput.type = 'hidden';
+      filterInput.name = 'filter';
+      filterInput.value = config.userData.filter || 'all';
+      form.appendChild(filterInput);
+
+      config.fields.forEach(function (field) {
+        if (field.type === 'select') {
+          form.appendChild(createSelectFieldGroup({
+            id: field.id,
+            label: field.label,
+            name: field.name,
+            options: field.options,
+          }));
+        } else {
+          form.appendChild(createFieldGroup({
+            id: field.id,
+            label: field.label,
+            name: field.name,
+            type: field.type || 'text',
+            value: field.value,
+            required: field.required,
+            minlength: field.minlength,
+          }));
+        }
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'user-form-actions';
+      const submitButton = document.createElement('button');
+      submitButton.className = 'btn btn-primary';
+      submitButton.type = 'submit';
+      submitButton.textContent = 'Enregistrer les modifications';
+      actions.appendChild(submitButton);
+
+      const secondaryButton = document.createElement('button');
+      secondaryButton.type = 'button';
+      secondaryButton.className = 'btn btn-outline cancel-edit-btn';
+      secondaryButton.setAttribute('data-section', config.section);
+      secondaryButton.textContent = 'Annuler';
+      actions.appendChild(secondaryButton);
+      form.appendChild(actions);
+      panel.appendChild(form);
+
+      bindCancelButtons(panel);
+      return panel;
+    }
+
+    function showAdminEditPanel(userData) {
+      hideAllEditPanels();
+      if (adminAddForm) adminAddForm.classList.add('is-hidden');
+      let panel = document.getElementById('adminEditPanel');
+      if (!panel) {
+        const section = document.querySelector('.user-section:nth-of-type(1)');
+        if (section) {
+          panel = createEditPanel({
+            panelId: 'adminEditPanel',
+            title: 'Modifier un administrateur',
+            section: 'admin',
+            actionUrl: '/admin/users/administrator/' + (userData.userId || '') + '/edit',
+            userData: userData,
+            fields: [
+              { id: 'admin_edit_email', name: 'admin_edit_email', label: 'Email', type: 'email', value: userData.email || '', required: true },
+              { id: 'admin_edit_username', name: 'admin_edit_username', label: 'Nom d\'utilisateur', value: userData.username || '', required: true },
+              { id: 'admin_edit_full_name', name: 'admin_edit_full_name', label: 'Nom complet', value: userData.fullName || '' },
+              { id: 'admin_edit_phone', name: 'admin_edit_phone', label: 'Téléphone', value: userData.phone || '' },
+              { type: 'select', id: 'admin_edit_role', name: 'admin_edit_role', label: 'Rôle', options: [
+                { value: 'administrator', label: 'Administrateur', selected: String(userData.role || 'administrator').toLowerCase() === 'administrator' },
+                { value: 'CEO', label: 'CEO', selected: ['ceo', 'super_ceo'].includes(String(userData.role || '').toLowerCase()) }
+              ] },
+              { id: 'admin_edit_password', name: 'admin_edit_password', label: 'Nouveau mot de passe', type: 'password', minlength: 6 }
+            ]
+          });
+          section.appendChild(panel);
+          panel = document.getElementById('adminEditPanel');
+        }
+      }
+      if (panel) {
+        panel.classList.remove('is-hidden');
+        panel.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+    }
+
+    function showClientEditPanel(userData) {
+      hideAllEditPanels();
+      if (clientAddForm) clientAddForm.classList.add('is-hidden');
+      let panel = document.getElementById('clientEditPanel');
+      if (!panel) {
+        const section = document.querySelector('.user-section:nth-of-type(2)');
+        if (section) {
+          panel = createEditPanel({
+            panelId: 'clientEditPanel',
+            title: 'Modifier un client',
+            section: 'client',
+            actionUrl: '/admin/users/client/' + (userData.userId || '') + '/edit',
+            userData: userData,
+            fields: [
+              { id: 'client_edit_email', name: 'client_edit_email', label: 'Email', type: 'email', value: userData.email || '', required: true },
+              { id: 'client_edit_username', name: 'client_edit_username', label: 'Nom d\'utilisateur', value: userData.username || '', required: true },
+              { id: 'client_edit_full_name', name: 'client_edit_full_name', label: 'Nom complet', value: userData.fullName || '' },
+              { id: 'client_edit_phone', name: 'client_edit_phone', label: 'Téléphone', value: userData.phone || '' },
+              { id: 'client_edit_password', name: 'client_edit_password', label: 'Nouveau mot de passe', type: 'password', minlength: 6 }
+            ]
+          });
+          section.appendChild(panel);
+          panel = document.getElementById('clientEditPanel');
+        }
+      }
+      if (panel) {
+        panel.classList.remove('is-hidden');
+        panel.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+    }
+
+    editTriggers.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const section = button.getAttribute('data-section');
+        if (section === 'admin') {
+          const adminEmail = document.getElementById('admin_edit_email');
+          const adminUsername = document.getElementById('admin_edit_username');
+          const adminFullName = document.getElementById('admin_edit_full_name');
+          const adminPhone = document.getElementById('admin_edit_phone');
+          const adminRole = document.getElementById('admin_edit_role');
+          if (adminEmail) adminEmail.value = button.getAttribute('data-email') || '';
+          if (adminUsername) adminUsername.value = button.getAttribute('data-username') || '';
+          if (adminFullName) adminFullName.value = button.getAttribute('data-full-name') || '';
+          if (adminPhone) adminPhone.value = button.getAttribute('data-phone') || '';
+          if (adminRole) adminRole.value = button.getAttribute('data-role') || 'administrator';
+          showAdminEditPanel({
+            userId: button.getAttribute('data-user-id') || '',
+            email: button.getAttribute('data-email') || '',
+            username: button.getAttribute('data-username') || '',
+            fullName: button.getAttribute('data-full-name') || '',
+            phone: button.getAttribute('data-phone') || '',
+            role: button.getAttribute('data-role') || 'administrator',
+            q: document.querySelector('input[name="q"]') ? document.querySelector('input[name="q"]').value : '',
+            filter: document.querySelector('select[name="filter"]') ? document.querySelector('select[name="filter"]').value : 'all'
+          });
+        } else {
+          const clientEmail = document.getElementById('client_edit_email');
+          const clientUsername = document.getElementById('client_edit_username');
+          const clientFullName = document.getElementById('client_edit_full_name');
+          const clientPhone = document.getElementById('client_edit_phone');
+          if (clientEmail) clientEmail.value = button.getAttribute('data-email') || '';
+          if (clientUsername) clientUsername.value = button.getAttribute('data-username') || '';
+          if (clientFullName) clientFullName.value = button.getAttribute('data-full-name') || '';
+          if (clientPhone) clientPhone.value = button.getAttribute('data-phone') || '';
+          showClientEditPanel({
+            userId: button.getAttribute('data-user-id') || '',
+            email: button.getAttribute('data-email') || '',
+            username: button.getAttribute('data-username') || '',
+            fullName: button.getAttribute('data-full-name') || '',
+            phone: button.getAttribute('data-phone') || '',
+            q: document.querySelector('input[name="q"]') ? document.querySelector('input[name="q"]').value : '',
+            filter: document.querySelector('select[name="filter"]') ? document.querySelector('select[name="filter"]').value : 'all'
+          });
+        }
+      });
+    });
+
+    cancelButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        hideAllEditPanels();
+      });
+    });
+
+    function closeModal() {
+      if (modal) {
+        modal.classList.add('is-hidden');
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    modalCloseButtons.forEach(function (button) {
+      button.addEventListener('click', closeModal);
+    });
+
+    if (modal) {
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal && !modal.classList.contains('is-hidden')) {
+        closeModal();
+      }
+    });
+
+    viewTriggers.forEach(function (button) {
+      button.addEventListener('click', async function () {
+        const userId = button.getAttribute('data-user-id');
+        if (modalBody) {
+          modalBody.innerHTML = '<div class="user-modal-loading">Chargement…</div>';
+        }
+        if (modal) {
+          modal.classList.remove('is-hidden');
+          document.body.classList.add('modal-open');
+        }
+
+        try {
+          const response = await fetch('/admin/users/' + userId + '/details');
+          const data = await response.json();
+          if (!response.ok || !data.ok) {
+            if (modalBody) {
+              modalBody.innerHTML = '<div class="user-modal-empty">Impossible de charger les informations du client.</div>';
+            }
+            return;
+          }
+
+          const initials = (data.full_name || data.username || 'U').split(' ').map(function (part) { return part[0] || ''; }).join('').slice(0, 2).toUpperCase();
+          let avatarMarkup = '';
+          if (data.avatar_url) {
+            avatarMarkup = '<img src="' + data.avatar_url + '" alt="Photo de profil" class="user-modal-avatar-image">';
+          } else {
+            avatarMarkup = '<div class="user-modal-avatar-initials">' + initials + '</div>';
+          }
+          if (modalBody) {
+            modalBody.innerHTML = [
+              '<div class="user-modal-header">',
+              '  <div class="user-modal-avatar">' + avatarMarkup + '</div>',
+              '  <div>',
+              '    <h3 id="userDetailModalTitle">' + (data.full_name || data.username || 'Client') + '</h3>',
+              '    <p class="user-modal-subtitle">' + (data.username || '') + '</p>',
+              '  </div>',
+              '</div>',
+              '<div class="user-modal-grid">',
+              '  <div class="user-modal-field"><span>Email</span><strong>' + (data.email || '-') + '</strong></div>',
+              '  <div class="user-modal-field"><span>Téléphone</span><strong>' + (data.phone || '-') + '</strong></div>',
+              '  <div class="user-modal-field"><span>Statut</span><strong>' + (data.status || '-') + '</strong></div>',
+              '  <div class="user-modal-field"><span>Créé le</span><strong>' + (data.created_at || '-') + '</strong></div>',
+              '  <div class="user-modal-field"><span>Commandes</span><strong>' + data.total_orders + '</strong></div>',
+              '  <div class="user-modal-field"><span>Total dépensé</span><strong>' + data.total_spent + ' DH</strong></div>',
+              '  <div class="user-modal-field"><span>Dernière commande</span><strong>' + (data.last_order_date || '-') + '</strong></div>',
+              '  <div class="user-modal-field"><span>Favoris</span><strong>' + data.favorite_count + '</strong></div>',
+              '</div>',
+              '<div class="user-modal-actions">',
+              '  <button type="button" class="btn btn-outline" data-close-modal="true">Fermer</button>',
+              '  <button type="button" class="btn btn-primary user-modal-edit-btn" data-user-id="' + data.id + '">Modifier ce client</button>',
+              '</div>'
+            ].join('');
+          }
+
+          const editButton = modalBody.querySelector('.user-modal-edit-btn');
+          if (editButton) {
+            editButton.addEventListener('click', function () {
+              const clientEmail = document.getElementById('client_edit_email');
+              const clientUsername = document.getElementById('client_edit_username');
+              const clientFullName = document.getElementById('client_edit_full_name');
+              const clientPhone = document.getElementById('client_edit_phone');
+              if (clientEmail) clientEmail.value = data.email || '';
+              if (clientUsername) clientUsername.value = data.username || '';
+              if (clientFullName) clientFullName.value = data.full_name || '';
+              if (clientPhone) clientPhone.value = data.phone || '';
+              showClientEditPanel({
+                userId: data.id,
+                email: data.email || '',
+                username: data.username || '',
+                fullName: data.full_name || '',
+                phone: data.phone || '',
+                q: document.querySelector('input[name="q"]') ? document.querySelector('input[name="q"]').value : '',
+                filter: document.querySelector('select[name="filter"]') ? document.querySelector('select[name="filter"]').value : 'all'
+              });
+              closeModal();
+            });
+          }
+        } catch (error) {
+          if (modalBody) {
+            modalBody.innerHTML = '<div class="user-modal-empty">Impossible de charger les informations du client.</div>';
+          }
+        }
+      });
+    });
+  });
+</script>
+
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="http://127.0.0.1:5000/static/js/draft.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin_responsive.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-ui.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-tab-state.js"></script>
+
+</body>
+</html>

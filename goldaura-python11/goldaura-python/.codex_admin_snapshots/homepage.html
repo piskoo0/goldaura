@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accueil | GOLD Aura Admin</title>
+<meta name="description" content="Administration GOLD Aura">
+<link rel="icon" href="http://127.0.0.1:5000/static/img/logo-goldaura.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/style.css">
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/admin.css">
+
+<style>
+  .admin-section-preview {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 1rem 0 0.25rem;
+    margin-top: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201,168,76,0.7) rgba(255,255,255,0.08);
+  }
+  .admin-section-preview::-webkit-scrollbar {
+    height: 10px;
+  }
+  .admin-section-preview::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+  }
+  .admin-section-preview::-webkit-scrollbar-thumb {
+    background: rgba(201,168,76,0.8);
+    border-radius: 999px;
+  }
+  .admin-product-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: min(240px, 100%);
+    max-height: 70px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 16px;
+    background: rgba(12,12,12,0.96);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+    color: #f4f1e6;
+    flex: 0 0 auto;
+  }
+  .admin-product-card__media {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #121212;
+    flex-shrink: 0;
+  }
+  .admin-product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .admin-product-card__body {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .admin-product-card__name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .admin-product-card__price {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c9a84c;
+  }
+  .admin-product-card__category {
+    font-size: 11px;
+    color: #9a8f72;
+  }
+  .section-card {
+    overflow: hidden;
+  }
+  @media (max-width: 768px) {
+    .admin-section-preview {
+      padding-top: 0.75rem;
+      flex-wrap: wrap;
+      overflow-x: hidden;
+      gap: 0.75rem;
+    }
+    .admin-product-card {
+      width: 100%;
+      min-width: min(240px, 100%);
+      max-width: 100%;
+      flex: 1 1 min(100%, 240px);
+    }
+  }
+</style>
+
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/css/luxury-overrides.css">
+</head>
+<body class="admin-body">
+  <div class="admin-sidebar-overlay" aria-hidden="true"></div>
+  <div class="admin-app">
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-sidebar__brand">
+        <div class="admin-sidebar__logo">GA</div>
+        <div>
+          <h2>GOLD Aura</h2>
+          <p>Administration</p>
+        </div>
+      </a>
+      
+      <nav class="admin-nav">
+        <div class="admin-nav-group" aria-label="Main">
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/products" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+            <span class="nav-label">Produits</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/categories" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="tags"></i></span>
+            <span class="nav-label">Catégories</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Content">
+          <a href="http://127.0.0.1:5000/admin/website-builder" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="panels-top-left"></i></span>
+            <span class="nav-label">Website Builder</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/homepage" class="admin-nav-link active" aria-current="page">
+            <span class="nav-icon"><i data-lucide="home"></i></span>
+            <span class="nav-label">Accueil</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/about" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="info"></i></span>
+            <span class="nav-label">À propos</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/home/hero" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="image"></i></span>
+            <span class="nav-label">Hero</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Shop">
+          <a href="/history" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+            <span class="nav-label">Commandes</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/shipping" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="truck"></i></span>
+            <span class="nav-label">Livraison</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="System">
+          <a href="http://127.0.0.1:5000/admin/statistics" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <span class="nav-label">Statistiques</span>
+          </a>
+          
+          <a href="http://127.0.0.1:5000/admin/audit-logs" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="shield-check"></i></span>
+            <span class="nav-label">Audit Logs</span>
+          </a>
+          
+          
+          <a href="http://127.0.0.1:5000/admin/users" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="users"></i></span>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+          <a href="http://127.0.0.1:5000/admin/settings" class="admin-nav-link ">
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label">Paramètres</span>
+          </a>
+          
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        
+        <a href="/logout" class="admin-nav-link">
+          <span class="nav-icon"><i data-lucide="log-out"></i></span>
+          <span class="nav-label">Déconnexion</span>
+        </a>
+        
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="admin-mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <a href="http://127.0.0.1:5000/admin/dashboard" class="admin-logo-link admin-topbar__brand">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>Accueil</h1>
+            </div>
+          </a>
+        </div>
+        <div class="admin-topbar__actions">
+          <form class="admin-command-search" action="http://127.0.0.1:5000/admin/products" method="get" role="search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Recherche admin">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" class="admin-icon-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="admin-notification-dot" aria-hidden="true"></span>
+          </button>
+          <a href="/" class="admin-view-site-btn" target="_blank" rel="noopener">
+            <i data-lucide="eye"></i>
+            <span>Voir le site</span>
+          </a>
+          <div class="admin-user-menu">
+            <button type="button" class="admin-user-menu__button" aria-haspopup="true" aria-expanded="false">
+              <span class="admin-topbar__avatar">G</span>
+              <span class="admin-user-menu__identity">
+                <strong>goldaura</strong>
+                <span>CEO</span>
+              </span>
+              <i data-lucide="chevron-down" class="admin-user-menu__chevron"></i>
+            </button>
+            <div class="admin-user-menu__dropdown" role="menu">
+              <a href="/profile" role="menuitem"><i data-lucide="user"></i><span>Mon profil</span></a>
+              <a href="http://127.0.0.1:5000/admin/settings" role="menuitem"><i data-lucide="settings"></i><span>Paramètres</span></a>
+              <a href="/" target="_blank" rel="noopener" role="menuitem"><i data-lucide="home"></i><span>Voir le site</span></a>
+              <a href="/logout" role="menuitem" class="admin-user-menu__logout"><i data-lucide="log-out"></i><span>Déconnexion</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        
+          
+        
+
+        
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Gestion de l'accueil</span>
+        <h1>Sections de la page d'accueil</h1>
+        <p class="note">Créez, éditez et organisez vos sections d'accueil avec leurs produits.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="btn btn-outline-secondary me-2" href="http://127.0.0.1:5000/admin/homepage/section/new">Ajouter une section</a>
+      </div>
+    </div>
+
+    <section class="admin-panel-stack">
+      
+      <div class="card section-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <span class="eyebrow">Ordre 0</span>
+            <h2 class="h4 mb-1">sdadasdsa</h2>
+            <p class="text-muted mb-2">Aucun sous-titre</p>
+            <p class="small text-muted mb-0">1 produit</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="http://127.0.0.1:5000/admin/homepage/section/5/edit">Modifier</a>
+            <form method="post" action="http://127.0.0.1:5000/admin/homepage/section/5/delete" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette section ?')">Supprimer</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="admin-section-preview">
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/accessory-heart.jpg" alt="Porte-clés Cœur Doré" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Porte-clés Cœur Doré</strong>
+              <span class="admin-product-card__price">70,00 €</span>
+              
+              <span class="admin-product-card__category">accessoires</span>
+              
+            </div>
+          </article>
+          
+        </div>
+        
+      </div>
+      
+      <div class="card section-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <span class="eyebrow">Ordre 1</span>
+            <h2 class="h4 mb-1">Sacs iconiques</h2>
+            <p class="text-muted mb-2">Pièces signature</p>
+            <p class="small text-muted mb-0">3 produits</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="http://127.0.0.1:5000/admin/homepage/section/1/edit">Modifier</a>
+            <form method="post" action="http://127.0.0.1:5000/admin/homepage/section/1/delete" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette section ?')">Supprimer</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="admin-section-preview">
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-3.jpg" alt="Nuit Clutch" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Nuit Clutch</strong>
+              <span class="admin-product-card__price">80,00 €</span>
+              
+              <span class="admin-product-card__category">sacs</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-4.jpg" alt="Solaire Hobo" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Solaire Hobo</strong>
+              <span class="admin-product-card__price">70,00 €</span>
+              
+              <span class="admin-product-card__category">sacs</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/uploads/products/WhatsApp_Image_2026-06-26_at_19.39.26.jpeg" alt="ssssss" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">ssssss</strong>
+              <span class="admin-product-card__price">22,00 €</span>
+              
+              <span class="admin-product-card__category">sacs</span>
+              
+            </div>
+          </article>
+          
+        </div>
+        
+      </div>
+      
+      <div class="card section-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <span class="eyebrow">Ordre 1</span>
+            <h2 class="h4 mb-1">Test Section</h2>
+            <p class="text-muted mb-2">test</p>
+            <p class="small text-muted mb-0">6 produits</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="http://127.0.0.1:5000/admin/homepage/section/4/edit">Modifier</a>
+            <form method="post" action="http://127.0.0.1:5000/admin/homepage/section/4/delete" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette section ?')">Supprimer</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="admin-section-preview">
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/uploads/products/WhatsApp_Image_2026-06-27_at_16.52.21.jpeg" alt="aaaaaaaaaaaaa" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">aaaaaaaaaaaaa</strong>
+              <span class="admin-product-card__price">222,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-1.jpg" alt="Aurora Tote" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Aurora Tote</strong>
+              <span class="admin-product-card__price">60,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-5.jpg" alt="Céleste Mini" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Céleste Mini</strong>
+              <span class="admin-product-card__price">70,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/accessory-square.jpg" alt="Porte-clés Carré Élégance" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Porte-clés Carré Élégance</strong>
+              <span class="admin-product-card__price">50,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-6.jpg" alt="Royal Bucket" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Royal Bucket</strong>
+              <span class="admin-product-card__price">80,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-2.jpg" alt="Éclat Shoulder" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Éclat Shoulder</strong>
+              <span class="admin-product-card__price">70,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+        </div>
+        
+      </div>
+      
+      <div class="card section-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <span class="eyebrow">Ordre 2</span>
+            <h2 class="h4 mb-1">ssss</h2>
+            <p class="text-muted mb-2">sssss</p>
+            <p class="small text-muted mb-0">1 produit</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="http://127.0.0.1:5000/admin/homepage/section/3/edit">Modifier</a>
+            <form method="post" action="http://127.0.0.1:5000/admin/homepage/section/3/delete" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette section ?')">Supprimer</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="admin-section-preview">
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/bag-1.jpg" alt="Aurora Tote" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Aurora Tote</strong>
+              <span class="admin-product-card__price">60,00 €</span>
+              
+              <span class="admin-product-card__category">pisko</span>
+              
+            </div>
+          </article>
+          
+        </div>
+        
+      </div>
+      
+      <div class="card section-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <span class="eyebrow">Ordre 3</span>
+            <h2 class="h4 mb-1">Accessoires Femme</h2>
+            <p class="text-muted mb-2">Essentiels du quotidien</p>
+            <p class="small text-muted mb-0">1 produit</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="http://127.0.0.1:5000/admin/homepage/section/2/edit">Modifier</a>
+            <form method="post" action="http://127.0.0.1:5000/admin/homepage/section/2/delete" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette section ?')">Supprimer</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="admin-section-preview">
+          
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              
+                
+              
+
+              
+                <img src="http://127.0.0.1:5000/static/img/accessory-heart.jpg" alt="Porte-clés Cœur Doré" loading="lazy" onerror="this.onerror=null;this.src='/static/img/logo-goldaura.png'">
+              
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">Porte-clés Cœur Doré</strong>
+              <span class="admin-product-card__price">70,00 €</span>
+              
+              <span class="admin-product-card__category">accessoires</span>
+              
+            </div>
+          </article>
+          
+        </div>
+        
+      </div>
+      
+    </section>
+  </div>
+</section>
+
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="http://127.0.0.1:5000/static/js/draft.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin_responsive.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-ui.js"></script>
+<script src="http://127.0.0.1:5000/static/js/admin-tab-state.js"></script>
+
+
+</body>
+</html>
