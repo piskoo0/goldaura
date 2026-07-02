@@ -2864,7 +2864,7 @@ body.modal-open {
   .admin-main {
     height: 100vh;
     min-height: 100vh;
-    margin-left: var(--admin-sidebar-width);
+    margin-left: 0;
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -6356,15 +6356,17 @@ body.admin-body::before {
 }
 
 .admin-app {
-  display: grid !important;
-  grid-template-columns: var(--admin-sidebar-width, 260px) minmax(0, 1fr);
+  display: block !important;
   min-height: 100dvh;
   background: transparent !important;
 }
 
 .admin-sidebar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  z-index: 100;
+  width: var(--admin-sidebar-width);
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -7199,7 +7201,7 @@ select:focus,
 
 @media (max-width: 1080px) {
   .admin-app {
-    grid-template-columns: 1fr;
+    display: block !important;
   }
 
   .admin-sidebar {
@@ -7217,6 +7219,7 @@ select:focus,
   }
 
   .admin-main {
+    margin-left: 0 !important;
     height: auto;
     min-height: 100dvh;
     overflow: visible;
