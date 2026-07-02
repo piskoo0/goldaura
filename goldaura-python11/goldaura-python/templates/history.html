@@ -1,0 +1,339 @@
+{% extends "admin_base.html" %}
+{% block title %}Commandes | GOLD Aura Admin{% endblock %}
+{% block page_title %}Commandes{% endblock %}
+{% block sidebar_active %}orders{% endblock %}
+{% block extra_head %}
+<style>
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .status-badge-pending { background: #fff3cd; color: #856404; }
+  .status-badge-paid { background: #d4edda; color: #155724; }
+  .status-badge-processing { background: #cce5ff; color: #004085; }
+  .status-badge-shipped { background: #ffe8cc; color: #7a4f01; }
+  .status-badge-delivered { background: #d4edda; color: #155724; }
+  .status-badge-cancelled { background: #f8d7da; color: #721c24; }
+  .status-badge-refunded { background: #e2e3e5; color: #383d41; }
+  .order-table .product-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+  }
+  .order-action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+  }
+
+  .action-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .action-pill {
+    background: #1a1a1a;
+    color: #f4f4f4;
+  }
+
+  .action-pill:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .action-pill--accent {
+    border-color: rgba(212, 175, 55, 0.3);
+    background: var(--gold-soft);
+    color: var(--black);
+  }
+
+  .action-pill--icon {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+
+  .action-dropdown {
+    position: relative;
+  }
+
+  .action-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .action-dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .action-dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.45rem);
+    min-width: 180px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    padding: 0.35rem 0;
+    z-index: 10;
+  }
+
+  .action-dropdown-menu {
+    background: #151515;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .action-dropdown[open] .action-dropdown-menu {
+    display: block;
+  }
+
+  .action-dropdown-link {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .action-dropdown-link:hover {
+    background: rgba(212, 175, 55, 0.08);
+  }
+
+  .action-dropdown-link--danger {
+    color: #900;
+  }
+
+  .action-dropdown form {
+    margin: 0;
+  }
+
+  .order-filter-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
+  }
+  .order-filter-group .form-control,
+  .order-filter-group .form-select {
+    border-radius: 16px;
+    padding: 0.85rem 1rem;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Commandes</span>
+        <h1>Liste des commandes</h1>
+        <p class="note">Filtrez, visualisez et gérez les commandes depuis un tableau moderne.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline">Tableau de bord</a>
+      </div>
+    </div>
+
+    <form method="get" action="{{ url_for('history') }}" class="order-filter-group">
+      <div>
+        <label class="form-label">Recherche</label>
+        <input type="search" name="q" class="form-control" placeholder="Trouver une commande, client ou produit..." value="{{ q }}">
+      </div>
+      <div>
+        <label class="form-label">Statut</label>
+        <select name="status" class="form-select">
+          <option value="all" {% if status == 'all' %}selected{% endif %}>Tous</option>
+          <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+          <option value="processing" {% if status == 'processing' %}selected{% endif %}>Processing</option>
+          <option value="shipped" {% if status == 'shipped' %}selected{% endif %}>Shipped</option>
+          <option value="delivered" {% if status == 'delivered' %}selected{% endif %}>Delivered</option>
+          <option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+          <option value="refunded" {% if status == 'refunded' %}selected{% endif %}>Refunded</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Méthode de paiement</label>
+        <select name="payment_method" class="form-select">
+          <option value="all" {% if payment_method == 'all' %}selected{% endif %}>Toutes</option>
+          {% for method in payment_methods %}
+          <option value="{{ method }}" {% if payment_method == method %}selected{% endif %}>{{ method }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Statut de paiement</label>
+        <select name="payment_status" class="form-select">
+          <option value="all" {% if payment_status == 'all' %}selected{% endif %}>Tous</option>
+          {% for status_value in payment_statuses %}
+          <option value="{{ status_value }}" {% if payment_status == status_value %}selected{% endif %}>{{ status_value|title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Date de</label>
+        <input type="date" name="date_from" class="form-control" value="{{ date_from }}">
+      </div>
+      <div>
+        <label class="form-label">Date à</label>
+        <input type="date" name="date_to" class="form-control" value="{{ date_to }}">
+      </div>
+      <div class="order-filter-actions" style="display:flex;gap:0.75rem;align-items:center;">
+        <a href="{{ url_for('history') }}" class="btn btn-outline">Réinitialiser</a>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-hover order-table align-middle">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Produit</th>
+            <th>Client</th>
+            <th>Téléphone</th>
+            <th>Méthode</th>
+            <th>Paiement</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+          {% set status_class = o['status']|lower %}
+          <tr>
+            <td>#{{ o['id'] }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img src="{{ product_image_url(o['product_image']) }}" alt="{{ o['product_name'] or 'Produit' }}" class="product-thumb" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+                <div>
+                  <strong>{{ o['product_name'] or 'Produit inconnu' }}</strong><br>
+                  <small>{{ o['email'] or 'No email' }}</small>
+                </div>
+              </div>
+            </td>
+            <td>{{ o['user_username'] if o['user_username'] else 'Client invité' }}</td>
+            <td>{{ o['phone']|format_phone or '—' }}</td>
+            <td>{{ o['payment_method'] or 'Carte' }}</td>
+            <td>
+              {% set payment_status_class = (o['payment_status'] or 'pending')|lower %}
+              {% if payment_status_class == 'paid' %}
+                <span class="status-badge status-badge-paid">Paid</span>
+              {% elif payment_status_class == 'cod_awaiting' %}
+                <span class="status-badge status-badge-pending">Cash on Delivery (Awaiting Payment)</span>
+              {% elif payment_status_class == 'pending' %}
+                <span class="status-badge status-badge-pending">Pending</span>
+              {% elif payment_status_class == 'failed' %}
+                <span class="status-badge status-badge-cancelled">Failed</span>
+              {% elif payment_status_class == 'refunded' %}
+                <span class="status-badge status-badge-refunded">Refunded</span>
+              {% else %}
+                <span class="status-badge status-badge-pending">{{ o['payment_status'] or 'Pending' }}</span>
+              {% endif %}
+            </td>
+            <td>{{ o['total_eur']|MAD }}</td>
+            <td>{{ o['created_at'] }}</td>
+            <td>
+              {% if status_class == 'pending' %}
+                <span class="status-badge status-badge-pending">Pending</span>
+              {% elif status_class == 'processing' %}
+                <span class="status-badge status-badge-processing">Processing</span>
+              {% elif status_class == 'shipped' %}
+                <span class="status-badge status-badge-shipped">Shipped</span>
+              {% elif status_class == 'delivered' %}
+                <span class="status-badge status-badge-delivered">Delivered</span>
+              {% elif status_class == 'cancelled' %}
+                <span class="status-badge status-badge-cancelled">Cancelled</span>
+              {% elif status_class == 'refunded' %}
+                <span class="status-badge status-badge-refunded">Refunded</span>
+              {% else %}
+                <span class="status-badge status-badge-pending">{{ o['status'] }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="order-action-toolbar">
+                <a href="{{ url_for('admin_order_view', oid=o['id']) }}" class="action-pill">Voir</a>
+                <a href="{{ url_for('admin_order_status', oid=o['id']) }}" class="action-pill action-pill--accent">Statut</a>
+                <a href="#" class="action-pill action-pill--icon" onclick="downloadAndOpenInvoice({{ o['id'] }}); return false;" title="Imprimer la facture">📄</a>
+                <details class="action-dropdown">
+                  <summary class="action-pill action-pill--icon" title="Plus d’actions">⋯</summary>
+                  <div class="action-dropdown-menu">
+                    <a href="{{ url_for('admin_order_view', oid=o['id']) }}" class="action-dropdown-link">Voir les détails</a>
+                    <a href="{{ url_for('admin_order_status', oid=o['id']) }}" class="action-dropdown-link">Modifier le statut</a>
+                    <a href="#" class="action-dropdown-link" onclick="downloadAndOpenInvoice({{ o['id'] }}); return false;">Télécharger la facture</a>
+                    <form method="post" action="{{ url_for('admin_order_delete', oid=o['id']) }}">
+                      <button class="action-dropdown-link action-dropdown-link--danger" type="submit" onclick="return confirm('Supprimer cette commande ?');">Supprimer</button>
+                    </form>
+                  </div>
+                </details>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+          {% if orders|length == 0 %}
+          <tr>
+            <td colspan="10" class="text-center py-5">Aucune commande trouvée.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+  <script>
+    async function downloadAndOpenInvoice(oid) {
+      const pdfUrl = `/admin/orders/${oid}/invoice.pdf`;
+      const invoicePage = `/admin/orders/${oid}/invoice`;
+      try {
+        const resp = await fetch(pdfUrl, { credentials: 'same-origin' });
+        if (!resp.ok) throw new Error('PDF generation failed');
+        const blob = await resp.blob();
+        const a = document.createElement('a');
+        const url = window.URL.createObjectURL(blob);
+        a.href = url;
+        a.download = `invoice-${oid}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        // Open invoice page in new tab after download
+        window.open(invoicePage, '_blank');
+      } catch (err) {
+        // Fallback: open invoice page where user can Download PDF manually
+        window.open(invoicePage, '_blank');
+        alert('Téléchargement automatique bloqué ou échoué. Utilisez le bouton "Télécharger PDF" sur la page de facture.');
+      }
+    }
+  </script>
+    </div>
+  </div>
+</section>
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_order_filters.js') }}"></script>
+{% endblock %}
+{% endblock %}

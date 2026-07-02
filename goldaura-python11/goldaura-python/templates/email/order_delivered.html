@@ -1,0 +1,75 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Your Order #{{ order['id'] }} Has Been Delivered — GOLD Aura{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Order Delivered!</div>
+
+<p class="email-intro">
+    Hello,
+</p>
+
+<p class="email-intro">
+    Your order <strong>#{{ order['id'] }}</strong> has been successfully delivered. We hope you're delighted with your new luxury GOLD Aura pieces!
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Delivery Confirmation</div>
+    <div class="info-row">
+        <span class="info-label">Order Number</span>
+        <span class="info-value">#{{ order['id'] }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Delivered Date</span>
+        <span class="info-value">{{ delivery_date }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Delivery Address</span>
+        <span class="info-value">{{ delivery_address|default('Address on file') }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Tracking Number</span>
+        <span class="info-value">{{ tracking_number }}</span>
+    </div>
+</div>
+
+<p class="email-intro">
+    <strong style="color: #d4af37;">Share Your Experience</strong>
+</p>
+
+<p class="email-intro">
+    We'd love to hear about your GOLD Aura experience! Your feedback helps us maintain our commitment to luxury and excellence. Please take a moment to leave a review.
+</p>
+
+<div class="button-wrapper">
+    <a href="{{ review_url }}" class="cta-button">Leave a Review</a>
+</div>
+
+<p class="email-intro">
+    <strong>Care Instructions:</strong>
+</p>
+
+<p class="email-intro">
+    To preserve the beauty and longevity of your GOLD Aura leather goods, we recommend:
+</p>
+
+<ul style="margin: 12px 0; padding-left: 20px; font-size: 13px; line-height: 1.8; color: #555;">
+    <li>Store in a cool, dry place away from direct sunlight</li>
+    <li>Use a soft cloth to wipe clean regularly</li>
+    <li>Condition leather every 6-12 months with premium leather balm</li>
+    <li>Avoid excessive moisture and heat exposure</li>
+</ul>
+
+<div class="info-card">
+    <div class="info-card-title">What's Next?</div>
+    <p style="font-size: 13px; color: #555; margin: 0;">
+        Continue exploring our collection for your next luxury piece. <a href="{{ shop_url }}" style="color: #d4af37; text-decoration: none; font-weight: 600;">View Latest Collection</a>
+    </p>
+</div>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    Questions about your order? Contact us at <a href="mailto:support@goldaura.ma">support@goldaura.ma</a>
+</p>
+{% endblock %}

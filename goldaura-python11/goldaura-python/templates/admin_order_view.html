@@ -1,0 +1,147 @@
+{% extends "admin_base.html" %}
+{% block title %}Commande #{{ order['id'] }} | GOLD Aura Admin{% endblock %}
+{% block page_title %}Commande #{{ order['id'] }}{% endblock %}
+{% block sidebar_active %}orders{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Commandes</span>
+        <h1>Commande #{{ order['id'] }}</h1>
+        <p class="note">Informations client, contenu, livraison et statut de la commande.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="{{ url_for('admin_order_status', oid=order['id']) }}" class="btn btn-outline">Mettre à jour le statut</a>
+        <a href="{{ url_for('history') }}" class="btn btn-outline">Retour aux commandes</a>
+      </div>
+    </div>
+
+    <div class="stats-grid stats-grid--2">
+      <section class="stat-card">
+        <h3>Client</h3>
+        <p>{{ order['full_name'] or order['user_full_name'] or 'Client invité' }}</p>
+        <span>{{ order['email'] or order['user_email'] or '—' }}</span>
+      </section>
+      <section class="stat-card">
+        <h3>Montant total</h3>
+        <p>{{ order['total_eur']|MAD }}</p>
+        <span>Livraison {{ order['shipping_fee_eur']|MAD }}</span>
+      </section>
+    </div>
+
+    <div class="product-list">
+      <section class="panel-card">
+        <div class="panel-card__header">
+          <div>
+            <h2>Produits</h2>
+            <p>Détails des articles commandés</p>
+          </div>
+        </div>
+        {% if items %}
+        <div class="table-shell">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix unitaire</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+              <tr>
+                <td>{{ item['product_name'] or 'Produit' }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>{{ item['unit_price_eur']|MAD }}</td>
+                <td>{{ (item['unit_price_eur'] * item['quantity'])|MAD }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="empty-state">Aucun article trouvé pour cette commande.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <div class="stats-grid stats-grid--2">
+      <section class="panel-card">
+        <div class="panel-card__header">
+          <div>
+            <h2>Livraison</h2>
+            <p>Coordonnées et adresse de livraison</p>
+          </div>
+        </div>
+        <div class="stack-list">
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Adresse</strong>
+              <p>{{ order['address'] or '—' }}</p>
+            </div>
+          </div>
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Ville</strong>
+              <p>{{ order['city'] or '—' }}</p>
+            </div>
+          </div>
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Code postal</strong>
+              <p>{{ order['zip'] or '—' }}</p>
+            </div>
+          </div>
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Pays</strong>
+              <p>{{ order['country'] or '—' }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-card__header">
+          <div>
+            <h2>Paiement & statut</h2>
+            <p>Informations de paiement et état actuel</p>
+          </div>
+        </div>
+        <div class="stack-list">
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Méthode de paiement</strong>
+              <p>{{ order['payment_method'] or 'Carte' }}</p>
+            </div>
+          </div>
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Statut de commande</strong>
+              <p>{{ order['status'] or 'pending' }}</p>
+            </div>
+          </div>
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Statut de paiement</strong>
+              <p>{% if (order['payment_status'] or 'pending') == 'cod_awaiting' %}Cash on Delivery (Awaiting Payment){% else %}{{ order['payment_status'] or 'pending' }}{% endif %}</p>
+            </div>
+          </div>
+          <div class="stack-item stack-item--row">
+            <div>
+              <strong>Créer le</strong>
+              <p>{{ order['created_at'] or '—' }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="admin-actions" style="margin-top: 1rem;">
+          <a href="{{ url_for('admin_order_status', oid=order['id']) }}" class="btn btn-outline">Changer le statut</a>
+          <a href="{{ url_for('admin_order_invoice', oid=order['id']) }}" class="btn btn-outline">Voir la facture</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "account_base.html" %}
+{% block title %}Mes commandes — GOLD Aura{% endblock %}
+{% block account_content %}
+<section class="container section orders-page">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1>Mes commandes</h1>
+      <p class="text-muted">Consultez vos achats et suivez leurs mises à jour en temps réel.</p>
+    </div>
+    <a href="{{ url_for('account') }}" class="btn btn-outline">Retour au compte</a>
+  </div>
+  {% if not orders %}
+    <div class="card p-4">
+      <p class="mb-0">Aucune commande pour le moment.</p>
+    </div>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Statut</th>
+            <th>Suivi</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+          <tr>
+            <td>#{{ o['id'] }}</td>
+            <td>{{ o['created_at'] }}</td>
+            <td>{{ o['total_eur']|MAD }}</td>
+            <td><span class="badge bg-dark">{{ o['status'] }}</span></td>
+            <td>{{ o['tracking_number'] or '—' }}</td>
+            <td>
+              <a href="{{ url_for('account_order_detail', oid=o['id']) }}" class="btn btn-sm btn-outline">Détails</a>
+              <a href="{{ url_for('account_order_tracking', oid=o['id']) }}" class="btn btn-sm btn-outline">Suivi</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

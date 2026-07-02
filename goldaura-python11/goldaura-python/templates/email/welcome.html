@@ -1,0 +1,62 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Welcome to GOLD Aura — Your Account is Created{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Welcome to GOLD Aura</div>
+
+<p class="email-intro">
+    Hello {{ username }},
+</p>
+
+<p class="email-intro">
+    Your account has been successfully created. Welcome to the world of luxury leather goods.
+</p>
+
+<p class="email-intro">
+    We're thrilled to have you join our exclusive community. Explore our curated collection of premium leather accessories handcrafted with the finest materials.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Account Details</div>
+    <div class="info-row">
+        <span class="info-label">Username</span>
+        <span class="info-value">{{ username }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Email</span>
+        <span class="info-value">{{ email }}</span>
+    </div>
+    {% if full_name %}
+    <div class="info-row">
+        <span class="info-label">Name</span>
+        <span class="info-value">{{ full_name }}</span>
+    </div>
+    {% endif %}
+    <div class="info-row">
+        <span class="info-label">Registered</span>
+        <span class="info-value">{{ created_date }}</span>
+    </div>
+</div>
+
+<p class="email-intro">
+    <strong>What's next?</strong>
+</p>
+
+<p class="email-intro">
+    • Complete your profile for personalized recommendations<br>
+    • Explore our collection of luxury leather goods<br>
+    • Add items to your wishlist<br>
+    • Enjoy free shipping on orders over 500 MAD
+</p>
+
+<div class="button-wrapper">
+    <a href="{{ shop_url }}" class="cta-button">Visit GOLD Aura</a>
+</div>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    Questions? Our conciergerie team is here to help. Contact us at <a href="mailto:support@goldaura.ma">support@goldaura.ma</a>
+</p>
+{% endblock %}

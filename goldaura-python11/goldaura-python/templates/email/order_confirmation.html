@@ -1,0 +1,99 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Order Confirmation #{{ order['id'] }} — GOLD Aura{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Order Confirmation</div>
+
+<p class="email-intro">
+    Hello {{ customer_name }},
+</p>
+
+<p class="email-intro">
+    Thank you for your order. We're thrilled to be part of your luxury collection.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Order Summary</div>
+    <div class="info-row">
+        <span class="info-label">Order Number</span>
+        <span class="info-value">#{{ order['id'] }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Order Date</span>
+        <span class="info-value">{{ order['created_at'] }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Payment Method</span>
+        <span class="info-value">{{ order['payment_method'] }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Payment Status</span>
+        <span class="info-value">{{ order['payment_status'] }}</span>
+    </div>
+</div>
+
+<p style="margin-top: 24px; font-weight: 600; color: #d4af37; text-transform: uppercase; font-size: 13px; letter-spacing: 0.1em;">Order Items:</p>
+
+<div style="background: #f9f7f4; border: 1px solid #ede9e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+    {% if items %}
+        {% for item in items %}
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #ede9e1; font-size: 13px;">
+            <div>
+                <div style="font-weight: 600; color: #1a1a1a;">{{ item['name'] }}</div>
+                <div style="color: #999; font-size: 12px;">Quantity: {{ item['quantity'] }}</div>
+            </div>
+            <div style="text-align: right; font-weight: 600; color: #1a1a1a;">{{ item['price']|default('—') }}</div>
+        </div>
+        {% endfor %}
+    {% endif %}
+    
+    <div style="border-top: 1px solid #d4af37; padding-top: 12px; margin-top: 12px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
+            <span>Subtotal</span>
+            <span>{{ subtotal|default('—') }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
+            <span>Shipping</span>
+            <span>{{ shipping|default('—') }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: #d4af37;">
+            <span>Total</span>
+            <span>{{ total|default('—') }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="info-card">
+    <div class="info-card-title">Delivery Address</div>
+    <div style="font-size: 13px; line-height: 1.8; color: #555;">
+        {% if delivery_address %}
+            {{ delivery_address }}
+        {% else %}
+            Address will be confirmed upon shipment.
+        {% endif %}
+    </div>
+</div>
+
+<p class="email-intro">
+    Your order status: <strong style="color: #1a1a1a;">{{ order['status']|upper }}</strong>
+</p>
+
+<p class="email-intro">
+    You will receive a shipping notification as soon as your order is on its way.
+</p>
+
+<div class="button-wrapper">
+    {% if user_logged_in %}
+        <a href="{{ track_url }}" class="cta-button">Track My Order</a>
+    {% else %}
+        <a href="{{ tracking_page_url }}" class="cta-button">Track My Order</a>
+    {% endif %}
+</div>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    Questions? Our concierge team is available at <a href="mailto:support@goldaura.ma">support@goldaura.ma</a>
+</p>
+{% endblock %}

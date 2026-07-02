@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Contact — GOLD Aura{% endblock %}
+{% block content %}
+<section class="contact-page">
+  <div class="contact-intro">
+    <span class="eyebrow gold-label">Contact</span>
+    <h1>Contactez la conciergerie</h1>
+    <p class="contact-lead">Nos conseillers de luxe sont disponibles pour répondre à toutes vos questions et sublimer votre expérience d’achat.</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-form-panel">
+      <div class="contact-form-card">
+        <div class="contact-form-header">
+          <span class="eyebrow gold-label">CONTACT</span>
+          <h2>Contactez la conciergerie</h2>
+          <p>Nos conseillers de luxe sont disponibles pour répondre à toutes vos questions.</p>
+        </div>
+        <form method="post" class="contact-form">
+          <label class="form-field">
+            <span>Nom</span>
+            <input name="name" required>
+          </label>
+          <label class="form-field">
+            <span>Email</span>
+            <input name="email" type="email" required>
+          </label>
+          <label class="form-field">
+            <span>Sujet</span>
+            <input name="subject" required>
+          </label>
+          <label class="form-field">
+            <span>Message</span>
+            <textarea name="message" rows="7" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-gold contact-submit">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="contact-right-panel">
+      <div class="contact-image-card">
+        <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="Conciergerie GOLD Aura" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'" />
+      </div>
+
+      <div class="contact-info-card">
+        <div class="contact-info-header">
+          <span class="eyebrow gold-label">Gold Aura Concierge</span>
+          <h3>Service client d’exception</h3>
+          <p>Un accompagnement personnalisé pour chaque requête, du premier contact à la livraison.</p>
+        </div>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>Email</strong>
+              <p>support@goldaura.ma</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Téléphone</strong>
+              <p>+212 6 08 35 61 88</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-icon">⏱</span>
+            <div>
+              <strong>Réponse</strong>
+              <p>Dans les 24 heures</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-info-meta">
+          <div>
+            <strong>Horaires</strong>
+            <p>Du lundi au vendredi<br>09:00 - 18:00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-faq-card">
+        <h4>FAQ rapide</h4>
+        <ul>
+          <li>Livraison</li>
+          <li>Retours</li>
+          <li>Commandes sur mesure</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

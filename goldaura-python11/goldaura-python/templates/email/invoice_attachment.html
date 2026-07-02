@@ -1,0 +1,42 @@
+<html>
+  <body style="margin:0;padding:0;background:#fff;font-family:Inter,Arial,Helvetica,sans-serif;color:#111;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#fff;padding:24px 0;">
+      <tr>
+        <td align="center">
+          <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee;">
+            <tr style="background:#fff;">
+              <td style="padding:24px;text-align:center;">
+                <img src="{{ url_for('static', filename='img/logo-goldaura.png') }}" alt="GOLD Aura" style="height:56px;" />
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px;">
+                <h2 style="margin:0 0 8px 0;font-family:Playfair Display,serif;color:#111;">Votre facture GOLD Aura est jointe</h2>
+                <p style="margin:0 0 16px 0;color:#444;">Merci pour votre achat. Nous avons inclus votre facture officielle au format PDF pour un accès sécurisé et immédiat.</p>
+                <table width="100%" style="border-collapse:collapse;margin-bottom:16px;">
+                  <tr>
+                    <td style="padding:8px 0;color:#666;width:170px;">Numéro de commande</td>
+                    <td style="padding:8px 0;font-weight:600;color:#111;">#{{ order['id'] }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;color:#666;">Montant total</td>
+                    <td style="padding:8px 0;font-weight:600;color:#111;">{{ order['total_eur']|MAD }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;color:#666;">Date</td>
+                    <td style="padding:8px 0;color:#111;">{{ order['created_at'] }}</td>
+                  </tr>
+                </table>
+                <p style="margin:0 0 16px 0;color:#444;">Vous pouvez aussi accéder à votre facture depuis votre espace client en cliquant sur le lien ci-dessous :</p>
+                <p style="text-align:center;margin:18px 0;"><a href="{{ invoice_link }}" style="background:#D4AF37;color:#000;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600;">Afficher la facture</a></p>
+                <p style="margin:0;color:#666;font-size:14px;">Le lien expire automatiquement après 24 heures pour garantir la sécurité de vos documents.</p>
+                <hr style="border:none;border-top:1px solid #eee;margin:18px 0;" />
+                <p style="color:#999;font-size:12px;margin:12px 0 0 0;">© {{ 2026 }} GOLD Aura. Tous droits réservés.</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

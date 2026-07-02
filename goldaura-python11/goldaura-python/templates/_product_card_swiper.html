@@ -1,0 +1,33 @@
+{% set favorite_ids = favorite_product_ids if favorite_product_ids is defined else [] %}
+{% set is_card_favorite = p['id'] in favorite_ids %}
+<article class="product-card" data-favorite-card>
+  <div class="img-product-card card-img">
+    <a href="{{ url_for('product_detail', slug=p['slug']) }}">
+      <img src="{{ product_image_url(p['image']) }}" alt="{{ p['name'] }}" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+    </a>
+    <button
+      type="button"
+      class="fav-btn{% if is_card_favorite %} active{% endif %}"
+      aria-label="{% if is_card_favorite %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}"
+      aria-pressed="{{ 'true' if is_card_favorite else 'false' }}"
+      data-favorite-button
+      data-product-id="{{ p['id'] }}"
+      data-favorite-url="{{ url_for('fav_toggle', pid=p['id']) }}"
+      data-login-url="{{ url_for('login', next=request.path) }}"
+      data-authenticated="{{ 'true' if user else 'false' }}"
+      data-favorite-active="{{ 'true' if is_card_favorite else 'false' }}"
+    >
+      <i class="bi {% if is_card_favorite %}bi-heart-fill{% else %}bi-heart{% endif %} favorite-icon" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="product-card-body">
+    <h3 class="product-title"><a href="{{ url_for('product_detail', slug=p['slug']) }}">{{ p['name'] }}</a></h3>
+    {% if p['old_price_eur'] and p['old_price_eur'] > p['price_eur'] %}
+      <p class="price-old"><del>{{ p['old_price_eur']|MAD }}</del></p>
+    {% endif %}
+    <p class="product-price">{{ p['price_eur']|MAD }}</p>
+    <form method="post" action="{{ url_for('cart_add', pid=p['id']) }}">
+      <button class="btn btn-gold">Ajouter</button>
+    </form>
+  </div>
+</article>

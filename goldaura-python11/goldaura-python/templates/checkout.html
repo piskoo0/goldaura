@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Commande — GOLD Aura{% endblock %}
+{% block content %}
+<section class="container section checkout">
+  <div class="page-hero">
+    <span class="eyebrow">Validation</span>
+    <h1>Finaliser la commande</h1>
+    <p>Votre commande est préparée avec le soin d'une maison de luxe.</p>
+  </div>
+  <form method="post" class="checkout-form page-card" id="checkout_form" novalidate>
+    <div class="grid-2">
+      <label class="field-label">Nom complet
+        <input name="full_name" required placeholder="Votre nom complet" value="{{ form_data.full_name if form_data.full_name is defined else (user.get('full_name', '') if user else '') }}">
+        <span class="field-error" data-field="full_name">{{ field_errors.full_name if field_errors.full_name is defined }}</span>
+      </label>
+      <label class="field-label">Téléphone
+        <input name="phone" type="tel" required placeholder="06 00 00 00 00" value="{{ form_data.phone if form_data.phone is defined else (user.get('phone')|format_phone if user else '') }}">
+        <span class="field-error" data-field="phone">{{ field_errors.phone if field_errors.phone is defined }}</span>
+      </label>
+      <label class="field-label">Email
+        <input name="email" type="email" required placeholder="exemple@mail.com" value="{{ form_data.email if form_data.email is defined else (user.get('email', '') if user else '') }}">
+        <span class="field-error" data-field="email">{{ field_errors.email if field_errors.email is defined }}</span>
+      </label>
+      <label class="field-label full">Adresse
+        <input name="address" required placeholder="Rue, numéro, quartier" value="{{ form_data.address if form_data.address is defined else (user.get('address', '') if user else '') }}">
+        <span class="field-error" data-field="address">{{ field_errors.address if field_errors.address is defined }}</span>
+      </label>
+      <label class="field-label full">
+        Ville
+        <div class="autocomplete-wrapper">
+          <input name="city" id="city_input" autocomplete="off" required placeholder="Commencez à taper votre ville..." value="{{ form_data.city if form_data.city is defined else (user.get('city', '') if user else '') }}">
+          <ul id="city_suggestions" class="autocomplete-list" aria-label="Suggestions de villes"></ul>
+        </div>
+        <span class="field-error" data-field="city">{{ field_errors.city if field_errors.city is defined }}</span>
+      </label>
+      <label class="field-label">Code postal
+        <input name="zip" required placeholder="00000" value="{{ form_data.zip if form_data.zip is defined else (user.get('zip', '') if user else '') }}">
+        <span class="field-error" data-field="zip">{{ field_errors.zip if field_errors.zip is defined }}</span>
+      </label>
+      <label class="field-label full">Pays
+        <input name="country" required placeholder="Maroc" value="{{ form_data.country if form_data.country is defined else (user.get('country', 'Maroc') if user else 'Maroc') }}">
+        <span class="field-error" data-field="country">{{ field_errors.country if field_errors.country is defined }}</span>
+      </label>
+      <label class="field-label full">Mode de paiement
+        <select name="payment_method" class="form-select">
+          {% for method in payment_methods %}
+          <option value="{{ method }}" {% if form_data.payment_method == method %}selected{% endif %}>{{ method }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <p class="grand">Total à payer : <strong id="grand_total">{{ grand|MAD }}</strong></p>
+    <input type="hidden" name="shipping_fee_eur" id="shipping_fee_eur" value="{{ shipping|tojson }}">
+    <button class="btn btn-gold">Confirmer la commande</button>
+  </form>
+</section>
+<script>
+  window.checkoutData = {
+    total: {{ total|tojson }},
+    threshold: {{ shipping_settings['shipping_threshold_eur']|tojson }},
+    defaultShipping: {{ shipping_settings['shipping_fee_eur']|tojson }},
+    currentShipping: {{ shipping|tojson }},
+    currentGrand: {{ grand|tojson }},
+    searchUrl: {{ url_for('shipping_cities_search')|tojson }},
+    validateZipUrl: {{ url_for('shipping_validate_zip')|tojson }},
+    shippingCalculateUrl: {{ url_for('shipping_calculate')|tojson }},
+  };
+</script>
+<script src="{{ url_for('static', filename='js/checkout_autocomplete.js') }}"></script>
+{% endblock %}

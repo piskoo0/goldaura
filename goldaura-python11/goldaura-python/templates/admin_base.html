@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Administration — GOLD Aura{% endblock %}</title>
+<meta name="description" content="Administration GOLD Aura">
+<link rel="icon" href="{{ url_for('static', filename='img/logo-goldaura.png') }}">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% block extra_head %}{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/luxury-overrides.css') }}">
+</head>
+<body class="admin-body">
+  <div class="admin-sidebar-overlay" aria-hidden="true"></div>
+  <div class="admin-app">
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <a href="{{ url_for('admin_dashboard') }}" class="admin-logo-link admin-sidebar__brand">
+        <div class="admin-sidebar__logo">GA</div>
+        <div>
+          <h2>GOLD Aura</h2>
+          <p>Administration</p>
+        </div>
+      </a>
+      {% set active_section = self.sidebar_active()|trim|default('dashboard') %}
+      <nav class="admin-nav">
+        <div class="admin-nav-group" aria-label="Main">
+          <a href="{{ url_for('admin_dashboard') }}" class="admin-nav-link {{ 'active' if active_section == 'dashboard' else '' }}"{% if active_section == 'dashboard' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('admin_products') }}" class="admin-nav-link {{ 'active' if active_section == 'products' else '' }}"{% if active_section == 'products' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+            <span class="nav-label">Produits</span>
+          </a>
+          <a href="{{ url_for('admin_categories') }}" class="admin-nav-link {{ 'active' if active_section == 'categories' else '' }}"{% if active_section == 'categories' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="tags"></i></span>
+            <span class="nav-label">Catégories</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Content">
+          <a href="{{ url_for('admin_website_builder') }}" class="admin-nav-link {{ 'active' if active_section == 'website_builder' else '' }}"{% if active_section == 'website_builder' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="panels-top-left"></i></span>
+            <span class="nav-label">Website Builder</span>
+          </a>
+          <a href="{{ url_for('admin_homepage') }}" class="admin-nav-link {{ 'active' if active_section == 'homepage' else '' }}"{% if active_section == 'homepage' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="home"></i></span>
+            <span class="nav-label">Accueil</span>
+          </a>
+          <a href="{{ url_for('admin_about') }}" class="admin-nav-link {{ 'active' if active_section == 'about' else '' }}"{% if active_section == 'about' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="info"></i></span>
+            <span class="nav-label">À propos</span>
+          </a>
+          <a href="{{ url_for('admin_home_hero') }}" class="admin-nav-link {{ 'active' if active_section == 'home_hero' else '' }}"{% if active_section == 'home_hero' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="image"></i></span>
+            <span class="nav-label">Hero</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="Shop">
+          <a href="{{ url_for('history') }}" class="admin-nav-link {{ 'active' if active_section == 'orders' else '' }}"{% if active_section == 'orders' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+            <span class="nav-label">Commandes</span>
+          </a>
+          <a href="{{ url_for('admin_shipping') }}" class="admin-nav-link {{ 'active' if active_section == 'shipping' else '' }}"{% if active_section == 'shipping' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="truck"></i></span>
+            <span class="nav-label">Livraison</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group" aria-label="System">
+          <a href="{{ url_for('admin_statistics') }}" class="admin-nav-link {{ 'active' if active_section == 'statistics' else '' }}"{% if active_section == 'statistics' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <span class="nav-label">Statistiques</span>
+          </a>
+          {% if is_admin_user(user) %}
+          <a href="{{ url_for('admin_audit_logs') }}" class="admin-nav-link {{ 'active' if active_section == 'audit_logs' else '' }}"{% if active_section == 'audit_logs' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="shield-check"></i></span>
+            <span class="nav-label">Audit Logs</span>
+          </a>
+          {% endif %}
+          {% if is_ceo(user) %}
+          <a href="{{ url_for('admin_users') }}" class="admin-nav-link {{ 'active' if active_section == 'users' else '' }}"{% if active_section == 'users' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="users"></i></span>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+          <a href="{{ url_for('admin_settings') }}" class="admin-nav-link {{ 'active' if active_section == 'settings' else '' }}"{% if active_section == 'settings' %} aria-current="page"{% endif %}>
+            <span class="nav-icon"><i data-lucide="settings"></i></span>
+            <span class="nav-label">Paramètres</span>
+          </a>
+          {% endif %}
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        {% if user %}
+        <a href="{{ url_for('logout') }}" class="admin-nav-link">
+          <span class="nav-icon"><i data-lucide="log-out"></i></span>
+          <span class="nav-label">Déconnexion</span>
+        </a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="admin-mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <a href="{{ url_for('admin_dashboard') }}" class="admin-logo-link admin-topbar__brand">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+          </a>
+        </div>
+        <div class="admin-topbar__actions">
+          <a href="{{ url_for('index') }}" class="admin-view-site-btn" target="_blank" rel="noopener">
+            <i data-lucide="eye"></i>
+            <span>Voir le site</span>
+          </a>
+          <div class="admin-user-menu">
+            <button type="button" class="admin-user-menu__button" aria-haspopup="true" aria-expanded="false">
+              <span class="admin-topbar__avatar">{{ (user['username'] or user['full_name'] or 'A')[:1]|upper }}</span>
+              <span class="admin-user-menu__identity">
+                <strong>{{ user['username'] or user['full_name'] or 'Admin' }}</strong>
+                <span>{% if is_ceo(user) %}CEO{% else %}Administrateur{% endif %}</span>
+              </span>
+              <i data-lucide="chevron-down" class="admin-user-menu__chevron"></i>
+            </button>
+            <div class="admin-user-menu__dropdown" role="menu">
+              <a href="{{ url_for('profile') }}" role="menuitem"><i data-lucide="user"></i><span>Mon profil</span></a>
+              <a href="{{ url_for('admin_settings') }}" role="menuitem"><i data-lucide="settings"></i><span>Paramètres</span></a>
+              <a href="{{ url_for('index') }}" target="_blank" rel="noopener" role="menuitem"><i data-lucide="home"></i><span>Voir le site</span></a>
+              <a href="{{ url_for('logout') }}" role="menuitem" class="admin-user-menu__logout"><i data-lucide="log-out"></i><span>Déconnexion</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+          {% if msgs %}<div class="flash-list">
+            {% for c, m in msgs %}<div class="flash {{c}}">{{ m }}</div>{% endfor %}
+          </div>{% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/draft.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_responsive.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin-ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin-tab-state.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

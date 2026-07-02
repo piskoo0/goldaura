@@ -1,0 +1,51 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Successful Login — GOLD Aura{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Welcome Back</div>
+
+<p class="email-intro">
+    Hello {{ username }},
+</p>
+
+<p class="email-intro">
+    Your GOLD Aura account was successfully accessed.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Login Information</div>
+    <div class="info-row">
+        <span class="info-label">Time</span>
+        <span class="info-value">{{ login_time }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">IP Address</span>
+        <span class="info-value">{{ ip_address }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Browser</span>
+        <span class="info-value">{{ browser }}</span>
+    </div>
+    {% if location %}
+    <div class="info-row">
+        <span class="info-label">Location</span>
+        <span class="info-value">{{ location }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<p class="email-intro">
+    If you did not authorize this login or notice anything suspicious, please secure your account immediately by changing your password.
+</p>
+
+<div class="button-wrapper">
+    <a href="{{ account_url }}" class="cta-button">View Your Account</a>
+</div>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    For your security, never share your password with anyone, including GOLD Aura staff.
+</p>
+{% endblock %}

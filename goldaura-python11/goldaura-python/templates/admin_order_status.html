@@ -1,0 +1,220 @@
+{% extends "admin_base.html" %}
+{% block title %}Commande #{{ order['id'] }} — Statut | GOLD Aura Admin{% endblock %}
+{% block page_title %}Commande #{{ order['id'] }}{% endblock %}
+{% block sidebar_active %}orders{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel" style="padding:1rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <h1 style="margin:0;font-size:1.4rem">Commande #{{ order['id'] }}</h1>
+        <div style="color:#777">{{ order['created_at'] }}</div>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <div style="padding:8px 12px;border-radius:999px;background:#f8f1e6;color:#6b4a12;font-weight:600">{{ order['status'] }}</div>
+        <div style="padding:8px 12px;border-radius:999px;background:#e8f5e9;color:#1b5e20;font-weight:600">{{ order['payment_status'] or 'pending' }}</div>
+        <button class="btn btn-gold" onclick="location.href='{{ url_for('admin_order_invoice_pdf', oid=order['id']) }}'"> <i class="fa-solid fa-file-invoice"></i> Télécharger PDF</button>
+        <button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:1.5rem;align-items:flex-start;">
+      <!-- Left (70%) -->
+      <div style="flex:0 0 70%;">
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);margin-bottom:1rem;">
+          <h3 style="margin-top:0">Progress Timeline</h3>
+          <div id="timeline" style="display:flex;flex-direction:column;gap:10px;margin-top:0.5rem;">
+            {% set steps = [('pending','Pending'),('preparing','Preparing'),('out_for_delivery','Out for delivery'),('delivered','Delivered'),('cancelled','Cancelled'),('refunded','Refunded')] %}
+            {% for key,label in steps %}
+              {% set e = (history|selectattr('status','equalto',key)|list)|first %}
+              <div class="timeline-row" data-step="{{ key }}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid #f3f3f3;background:#fff;">
+                <div style="width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                  {% if key=='pending' %}<i class="fa-solid fa-clock" style="color:#d4af37;font-size:20px"></i>{% elif key=='preparing' %}<i class="fa-solid fa-box-open" style="color:#1e90ff;font-size:20px"></i>{% elif key=='out_for_delivery' %}<i class="fa-solid fa-truck" style="color:#8a2be2;font-size:20px"></i>{% elif key=='delivered' %}<i class="fa-solid fa-check-circle" style="color:#2e7d32;font-size:20px"></i>{% elif key=='cancelled' %}<i class="fa-solid fa-times-circle" style="color:#c62828;font-size:20px"></i>{% else %}<i class="fa-solid fa-rotate" style="color:#9e9e9e;font-size:20px"></i>{% endif %}
+                </div>
+                <div style="flex:1">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div style="font-weight:700">{{ label }}</div>
+                    <div style="color:#888;font-size:0.9rem">{{ e.changed_at if e else '' }}</div>
+                  </div>
+                  <div style="color:#666;font-size:0.95rem">{{ e.notes if e and e.notes else '' }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
+          <h3 style="margin-top:0">Manage order</h3>
+          <div class="status-card-grid">
+            <div style="padding:1rem;border:1px solid #f3f3f3;border-radius:16px;background:#faf9f5;display:flex;flex-direction:column;gap:0.75rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <div>
+                  <h4 style="margin:0 0 0.4rem;">Order Status</h4>
+                  <div style="color:#666;font-size:0.95rem;">Statut actuel</div>
+                </div>
+                {% set order_status_class = 'success' if order['status'] in ['shipped','delivered'] else 'danger' if order['status'] in ['cancelled','refunded'] else 'warning' %}
+                <span class="status-pill status-pill--{{ order_status_class }}">{{ order['status'] }}</span>
+              </div>
+              <p style="margin:0;color:#666;font-size:0.95rem;">Choisissez un statut et sauvegardez la mise à jour depuis une fenêtre dédiée.</p>
+              <button type="button" class="btn btn-gold" style="width:100%;border-radius:999px;padding:12px 18px;" onclick="openModal('orderStatusModal')">Changer le statut</button>
+            </div>
+
+            <div style="padding:1rem;border:1px solid #f3f3f3;border-radius:16px;background:#faf9f5;display:flex;flex-direction:column;gap:0.75rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <div>
+                  <h4 style="margin:0 0 0.4rem;">Payment Status</h4>
+                  <div style="color:#666;font-size:0.95rem;">Statut actuel</div>
+                </div>
+                {% set payment_status = (order['payment_status'] or 'pending')|lower %}
+                {% set payment_badge_class = 'success' if payment_status == 'paid' else 'danger' if payment_status in ['failed','refunded'] else 'warning' %}
+                <span class="status-pill status-pill--{{ payment_badge_class }}">{{ order['payment_status'] or 'pending' }}</span>
+              </div>
+              <p style="margin:0;color:#666;font-size:0.95rem;">Mettez à jour le statut du paiement dans une interface concentrée.</p>
+              <button type="button" class="btn btn-gold" style="width:100%;border-radius:999px;padding:12px 18px;" onclick="openModal('paymentStatusModal')">Mettre à jour le paiement</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="orderStatusModal" class="user-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="orderStatusModalTitle">
+          <div class="user-modal-card">
+            <button type="button" class="user-modal-close" data-close-modal="true" aria-label="Fermer">×</button>
+            <div class="user-modal-body">
+              <div class="user-modal-header">
+                <div>
+                  <h3 id="orderStatusModalTitle">Mise à jour du statut de commande</h3>
+                  <p style="margin:0;color:#666;font-size:0.95rem;">Sélectionnez le statut qui correspond au traitement actuel de la commande.</p>
+                </div>
+              </div>
+              <form id="orderStatusModalForm" method="post" action="{{ url_for('admin_order_status', oid=order['id']) }}">
+                <input type="hidden" name="payment_status" value="{{ order['payment_status'] or 'pending' }}">
+                <div class="user-modal-field" style="display:flex;flex-direction:column;gap:0.5rem;">
+                  <label for="modalStatusSelect" style="font-weight:600;">Nouveau statut</label>
+                  <select id="modalStatusSelect" name="status" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;">
+                    {% for option in status_options %}
+                      <option value="{{ option }}" {% if order['status']==option %}selected{% endif %}>{{ option|replace('_',' ')|title }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="user-modal-actions" style="margin-top:1.25rem;justify-content:flex-end;gap:0.75rem;">
+                  <button type="button" class="btn btn-outline" data-close-modal="true">Annuler</button>
+                  <button type="submit" class="btn btn-gold">Enregistrer</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="paymentStatusModal" class="user-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="paymentStatusModalTitle">
+          <div class="user-modal-card">
+            <button type="button" class="user-modal-close" data-close-modal="true" aria-label="Fermer">×</button>
+            <div class="user-modal-body">
+              <div class="user-modal-header">
+                <div>
+                  <h3 id="paymentStatusModalTitle">Mise à jour du paiement</h3>
+                  <p style="margin:0;color:#666;font-size:0.95rem;">Modifiez uniquement l'état du paiement tout en conservant le statut actuel de la commande.</p>
+                </div>
+              </div>
+              <form id="paymentStatusModalForm" method="post" action="{{ url_for('admin_order_status', oid=order['id']) }}">
+                <input type="hidden" name="status" value="{{ order['status'] }}">
+                <div class="user-modal-field" style="display:flex;flex-direction:column;gap:0.5rem;">
+                  <label for="modalPaymentStatusSelect" style="font-weight:600;">Statut de paiement</label>
+                  <select id="modalPaymentStatusSelect" name="payment_status" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;">
+                    {% for option in payment_status_options %}
+                      <option value="{{ option }}" {% if (order['payment_status'] or 'pending')==option %}selected{% endif %}>{{ option|replace('_',' ')|title }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="user-modal-actions" style="margin-top:1.25rem;justify-content:flex-end;gap:0.75rem;">
+                  <button type="button" class="btn btn-outline" data-close-modal="true">Annuler</button>
+                  <button type="submit" class="btn btn-gold">Enregistrer</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right (30%) -->
+      <div style="flex:0 0 30%;display:flex;flex-direction:column;gap:12px;">
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="{{ profile_image_url(user['username']) if user and user['username'] else url_for('static', filename='img/avatar-default.svg') }}" alt="Profil utilisateur" loading="lazy" onerror="this.src='{{ url_for('static', filename='img/avatar-default.svg') }}'" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+            <div>
+              <div style="font-weight:700">{{ order['full_name'] or (user['full_name'] if user else 'Client invité') }}</div>
+              <div style="color:#666">{{ order['email'] or (user['email'] if user else '—') }}</div>
+              <div style="color:#666">{{ order['phone']|format_phone or (user['phone']|format_phone if user else '—') }}</div>
+              <div style="color:#666">{{ order['address'] or '—' }}</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline" onclick="copyToClipboard('{{ order['email'] or (user['email'] if user else '') }}')"><i class="fa-solid fa-envelope"></i> Copy Email</button>
+            <button class="btn btn-outline" onclick="copyToClipboard('{{ order['phone']|format_phone or (user['phone']|format_phone if user else '') }}')"><i class="fa-solid fa-phone"></i> Copy Phone</button>
+          </div>
+        </div>
+
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
+          <h4 style="margin:0 0 8px 0">Order Summary</h4>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:0.98rem">
+            <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>{{ (order['total_eur'] - order['shipping_fee_eur'])|MAD }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Shipping</span><span>{{ order['shipping_fee_eur']|MAD }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Discount</span><span>0 MAD</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Tax</span><span>0 MAD</span></div>
+            <hr>
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem"><span>Grand Total</span><span>{{ order['total_eur']|MAD }}</span></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
+          <h4 style="margin:0 0 8px 0">Quick Actions</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-gold" onclick="location.href='{{ url_for('admin_order_invoice_pdf', oid=order['id']) }}'"><i class="fa-solid fa-file-invoice"></i> Download Invoice PDF</button>
+            <button class="btn btn-outline" onclick="window.open('{{ url_for('admin_order_invoice', oid=order['id']) }}','_blank')"><i class="fa-solid fa-print"></i> Print Invoice</button>
+            <button class="btn btn-outline" onclick="location.href='mailto:{{ order['email'] or (user['email'] if user else '') }}?subject=Invoice%20%23{{ order['id'] }}&body=Your%20invoice%20is%20available%20at%20{{ url_for('admin_order_invoice', oid=order['id'], _external=True) }}'"><i class="fa-solid fa-envelope"></i> Send Invoice</button>
+            <button class="btn btn-outline" onclick="window.open('{{ url_for('account_order_tracking', oid=order['id']) }}','_blank')"><i class="fa-solid fa-truck"></i> Track Shipment</button>
+            <button class="btn btn-outline" onclick="location.href='mailto:{{ order['email'] or (user['email'] if user else '') }}'"><i class="fa-solid fa-comment"></i> Contact Customer</button>
+          </div>
+        </div>
+
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
+          <h4 style="margin:0 0 8px 0">Internal Notes</h4>
+          <textarea id="internalNote" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee" placeholder="Add internal note..."> </textarea>
+          <div style="text-align:right;margin-top:8px"><button class="btn btn-gold" onclick="saveNote({{ order['id'] }})">Save note</button></div>
+        </div>
+
+        <div style="background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);">
+          <h4 style="margin:0 0 8px 0">History</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto;padding-right:6px">
+            {% for h in history %}
+              <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:8px;border:1px solid #f3f3f3;background:#fff;">
+                <div style="width:44px;text-align:center;font-size:18px;margin-top:4px;">
+                  {% if h['status']=='pending' %}<i class="fa-solid fa-clock" style="color:#d4af37"></i>{% elif h['status']=='preparing' %}<i class="fa-solid fa-box-open" style="color:#1e90ff"></i>{% elif h['status']=='out_for_delivery' %}<i class="fa-solid fa-truck" style="color:#8a2be2"></i>{% elif h['status']=='delivered' %}<i class="fa-solid fa-check-circle" style="color:#2e7d32"></i>{% elif h['status']=='cancelled' %}<i class="fa-solid fa-times-circle" style="color:#c62828"></i>{% else %}<i class="fa-solid fa-rotate" style="color:#9e9e9e"></i>{% endif %}
+                </div>
+                <div style="flex:1">
+                  <div style="font-weight:700;text-transform:capitalize">{{ h['status'] }}</div>
+                  <div style="color:#666;font-size:0.9rem">{{ h['changed_at'] }} — by {{ h['changed_by'] or 'system' }}</div>
+                  {% if h['notes'] %}<div style="margin-top:6px;color:#444">{{ h['notes'] }}</div>{% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function copyToClipboard(text){ if(!text) return; navigator.clipboard.writeText(text).then(()=>{ alert('Copied'); }).catch(()=>{ alert('Copy failed'); }); }
+  async function saveNote(oid){ const note = document.getElementById('internalNote').value.trim(); if(!note){ alert('Enter a note'); return; } try{ const resp = await fetch(`/admin/orders/${oid}/note`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({note})}); const j = await resp.json(); if(j.ok){ alert('Note saved'); location.reload(); } else { alert('Save failed: '+(j.error||'unknown')); } }catch(e){ alert('Save failed'); } }
+  function openModal(id){ const modal = document.getElementById(id); if(!modal) return; modal.classList.remove('is-hidden'); document.body.classList.add('modal-open'); }
+  function closeModal(modal){ if(!modal) return; modal.classList.add('is-hidden'); document.body.classList.remove('modal-open'); }
+  document.addEventListener('click', function(event){
+    const closeBtn = event.target.closest('[data-close-modal="true"]');
+    if(closeBtn){ const modal = closeBtn.closest('.user-modal-backdrop'); closeModal(modal); }
+    const backdrop = event.target.closest('.user-modal-backdrop');
+    if(backdrop && event.target === backdrop){ closeModal(backdrop); }
+  });
+  document.addEventListener('keydown', function(event){ if(event.key === 'Escape'){ document.querySelectorAll('.user-modal-backdrop:not(.is-hidden)').forEach(closeModal); } });
+</script>
+
+{% endblock %}

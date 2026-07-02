@@ -1,0 +1,5 @@
+{
+  "python.defaultInterpreterPath": "c:/Users/pisko/Downloads/goldaura-python11/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": ["./goldaura-python"],
+  "python.analysis.packageIndexDepth": 3
+}

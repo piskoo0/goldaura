@@ -1,0 +1,172 @@
+{% extends "admin_base.html" %}
+{% block title %}Accueil | GOLD Aura Admin{% endblock %}
+{% block page_title %}Accueil{% endblock %}
+{% block sidebar_active %}homepage{% endblock %}
+{% block extra_head %}
+<style>
+  .admin-section-preview {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 1rem 0 0.25rem;
+    margin-top: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201,168,76,0.7) rgba(255,255,255,0.08);
+  }
+  .admin-section-preview::-webkit-scrollbar {
+    height: 10px;
+  }
+  .admin-section-preview::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+  }
+  .admin-section-preview::-webkit-scrollbar-thumb {
+    background: rgba(201,168,76,0.8);
+    border-radius: 999px;
+  }
+  .admin-product-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: min(240px, 100%);
+    max-height: 70px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 16px;
+    background: rgba(12,12,12,0.96);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+    color: #f4f1e6;
+    flex: 0 0 auto;
+  }
+  .admin-product-card__media {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #121212;
+    flex-shrink: 0;
+  }
+  .admin-product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .admin-product-card__body {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .admin-product-card__name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .admin-product-card__price {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c9a84c;
+  }
+  .admin-product-card__category {
+    font-size: 11px;
+    color: #9a8f72;
+  }
+  .section-card {
+    overflow: hidden;
+  }
+  @media (max-width: 768px) {
+    .admin-section-preview {
+      padding-top: 0.75rem;
+      flex-wrap: wrap;
+      overflow-x: hidden;
+      gap: 0.75rem;
+    }
+    .admin-product-card {
+      width: 100%;
+      min-width: min(240px, 100%);
+      max-width: 100%;
+      flex: 1 1 min(100%, 240px);
+    }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Gestion de l'accueil</span>
+        <h1>Sections de la page d'accueil</h1>
+        <p class="note">Créez, éditez et organisez vos sections d'accueil avec leurs produits.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="btn btn-outline-secondary me-2" href="{{ url_for('admin_homepage_section_new') }}">Ajouter une section</a>
+      </div>
+    </div>
+
+    <section class="admin-panel-stack">
+      {% for section in sections %}
+      <div class="card section-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+          <div>
+            <span class="eyebrow">Ordre {{ section.sort_order }}</span>
+            <h2 class="h4 mb-1">{{ section.title }}</h2>
+            <p class="text-muted mb-2">{{ section.subtitle or 'Aucun sous-titre' }}</p>
+            <p class="small text-muted mb-0">{{ section.selected_products|length }} produit{{ 's' if section.selected_products|length > 1 else '' }}</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_homepage_section_edit', section_id=section.id) }}">Modifier</a>
+            <form method="post" action="{{ url_for('admin_homepage_section_delete', section_id=section.id) }}" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette section ?')">Supprimer</button>
+            </form>
+          </div>
+        </div>
+        {% if section.selected_products %}
+        <div class="admin-section-preview">
+          {% for product in section.selected_products %}
+          <article class="admin-product-card">
+            <div class="admin-product-card__media">
+              {% if product.image %}
+                {% set media_src = product_image_url(product.image) %}
+              {% else %}
+                {% set media_src = url_for('static', filename='img/logo-goldaura.png') %}
+              {% endif %}
+
+              {% if get_media_type(media_src) == 'youtube' %}
+                <iframe src="https://www.youtube.com/embed/{{ extract_youtube_id(media_src) }}" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
+              {% elif get_media_type(media_src) == 'video' %}
+                <video width="100%" height="100%" playsinline muted loop>
+                  <source src="{{ media_src }}">
+                </video>
+              {% else %}
+                <img src="{{ media_src }}" alt="{{ product.name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+              {% endif %}
+            </div>
+            <div class="admin-product-card__body">
+              <strong class="admin-product-card__name">{{ product.name }}</strong>
+              <span class="admin-product-card__price">{{ product.price_eur|eur }}</span>
+              {% if product.category %}
+              <span class="admin-product-card__category">{{ product.category }}</span>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="card p-4">
+        <p>Aucune section définie. Cliquez sur « Ajouter une section » pour commencer.</p>
+      </div>
+      {% endfor %}
+    </section>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+{% endblock %}

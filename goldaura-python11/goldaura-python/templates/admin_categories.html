@@ -1,0 +1,110 @@
+{% extends "admin_base.html" %}
+{% block title %}Catégories — GOLD Aura{% endblock %}
+{% block page_title %}Catégories{% endblock %}
+{% block sidebar_active %}categories{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+      <div class="admin-header">
+        <div>
+          <span class="eyebrow">Gestion</span>
+          <h1>Catégories</h1>
+          <p class="note">Créez, modifiez et supprimez les catégories de produits depuis un espace dédié.</p>
+        </div>
+        <div class="admin-actions">
+          <a href="{{ url_for('admin') }}" class="btn btn-outline">Retour au tableau de bord</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><h3>Catégories</h3><p>{{ categories|length }}</p></div>
+      </div>
+
+      <div class="product-card" style="grid-template-columns: 1fr;">
+        <div class="card-media">
+          <h3>Ajouter une catégorie</h3>
+          <form method="post" action="{{ url_for('admin_categories') }}" class="stack" style="max-width: 560px;">
+            <input type="hidden" name="action" value="create">
+            <label>Nom de la catégorie
+              <input type="text" name="name" required placeholder="Ex. Sacs de soirée">
+            </label>
+            <button class="btn btn-primary" type="submit">+ Ajouter</button>
+          </form>
+        </div>
+      </div>
+
+      {% if warning_category %}
+      <div class="product-card" style="grid-template-columns: 1fr; border: 2px solid rgba(212,175,55,.35);">
+        <div class="card-media">
+          <h3>Supprimer la catégorie</h3>
+          <p>Cette catégorie est utilisée par {{ product_count }} produit(s). Choisissez une action.</p>
+          <form method="post" action="{{ url_for('admin_categories') }}" class="stack" style="max-width: 560px;">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="category_id" value="{{ warning_category['id'] }}">
+            <label>Déplacer vers
+              <select name="move_to_category_id">
+                <option value="">-- Aucune, je garde les produits détachés --</option>
+                {% for cat in categories if cat['id'] != warning_category['id'] %}
+                <option value="{{ cat['id'] }}">{{ cat['name'] }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <div class="card-actions" style="display:flex;gap:.75rem;flex-wrap:wrap;">
+              <button class="btn btn-outline" type="submit">Annuler</button>
+              <button class="btn btn-primary" type="submit">Déplacer vers la sélection</button>
+              <button class="btn btn-danger" type="submit" name="delete_anyway" value="1">Supprimer quand même</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="product-card" style="grid-template-columns: 1fr;">
+        <div class="card-media admin-table-card">
+          <div class="admin-filter-bar" style="margin-bottom:1rem;">
+            <div class="search-wrap">
+              <i class="bi bi-search search-icon" aria-hidden="true"></i>
+              <input type="search" class="search-input" placeholder="Rechercher une catégorie..." value="{{ q }}" oninput="window.location.search='q='+encodeURIComponent(this.value)">
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Produits</th>
+                <th>Créée le</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for category in categories %}
+              <tr>
+                <td>{{ category['id'] }}</td>
+                <td>{{ category['name'] }}</td>
+                <td>{{ category['product_count'] }}</td>
+                <td class="date-cell">{{ category['created_at'] }}</td>
+                <td class="actions-cell">
+                  <form method="post" action="{{ url_for('admin_categories') }}" style="display:inline-flex;align-items:center;gap:.5rem;">
+                    <input type="hidden" name="action" value="edit">
+                    <input type="hidden" name="category_id" value="{{ category['id'] }}">
+                    <input type="text" name="name" value="{{ category['name'] }}" class="row-edit-input" aria-label="Nom de la catégorie {{ category['name'] }}">
+                    <button class="btn btn-outline-gold small" type="submit">Éditer</button>
+                  </form>
+                  <form method="post" action="{{ url_for('admin_categories') }}" style="display:inline-flex;align-items:center;gap:.5rem;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="category_id" value="{{ category['id'] }}">
+                    <button class="btn btn-outline-danger small" type="submit" onclick="return confirm('Supprimer cette catégorie ?');">Supprimer</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</section>
+{% endblock %}

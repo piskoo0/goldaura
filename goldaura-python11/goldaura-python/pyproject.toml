@@ -1,0 +1,12 @@
+[project]
+name = "goldaura-python"
+version = "0.0.0"
+dependencies = [
+  "Flask>=3.0",
+  "Werkzeug>=3.0",
+  "stripe>=8.0",
+  "playwright",
+  "pytest-playwright",
+  "reportlab",
+  "phonenumbers",
+]

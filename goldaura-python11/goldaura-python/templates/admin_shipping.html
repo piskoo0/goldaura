@@ -1,0 +1,187 @@
+{% extends "admin_base.html" %}
+{% block title %}Frais de livraison — GOLD Aura{% endblock %}
+{% block page_title %}Livraison{% endblock %}
+{% block sidebar_active %}shipping{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <h1>Frais de livraison par ville</h1>
+  <p>Ajoutez, modifiez ou supprimez les frais de livraison pour chaque ville.</p>
+
+  <div class="admin-actions">
+    <form method="post" action="{{ url_for('admin_shipping_publish') }}" style="display:inline;">
+      <button class="btn btn-dark">Publier les modifications</button>
+    </form>
+    <form method="post" action="{{ url_for('admin_shipping_draft_discard') }}" style="display:inline;">
+      <button class="btn btn-ghost">Discard Draft</button>
+    </form>
+  </div>
+
+  <section class="section settings-draft-section">
+    <h2>Frais de livraison par défaut</h2>
+    <form method="post" action="#" class="stack" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="{{ 'true' if settings_draft else 'false' }}">
+      <input type="hidden" name="draft_type" value="settings">
+      <label>Frais par défaut (MAD)
+        <input type="number" name="shipping_fee_eur" min="0" step="1" required value="{{ settings_draft['shipping_fee_eur'] if settings_draft else settings['shipping_fee_eur'] }}">
+      </label>
+      <div class="draft-status" data-draft-status>{% if settings_draft %}Brouillon enregistré{% else %}Aucun brouillon{% endif %}</div>
+    </form>
+  </section>
+
+  <table class="cart-table shipping-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ville</th>
+        <th>Frais (MAD)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for city in shipping_cities %}
+      <tr class="{% if city.draft_deleted %}row-deleted{% endif %}">
+        <td>
+          {{ city['id'] }}
+          <form id="shipping_draft_form_{{ city['id'] }}" method="post" action="#" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="{{ 'true' if city['draft_id'] else 'false' }}">
+            <input type="hidden" name="draft_type" value="city">
+            <input type="hidden" name="shipping_city_id" value="{{ city['id'] }}">
+            {% if city['draft_id'] %}<input type="hidden" name="draft_id" value="{{ city['draft_id'] }}">{% endif %}
+            <input type="hidden" name="deleted" value="{{ '1' if city['draft_deleted'] else '0' }}" data-deleted-field>
+          </form>
+        </td>
+        <td><input form="shipping_draft_form_{{ city['id'] }}" type="text" name="city" value="{{ city['city'] }}" required {% if city['draft_deleted'] %}disabled{% endif %}></td>
+        <td><input form="shipping_draft_form_{{ city['id'] }}" type="number" name="fee" value="{{ city['fee_eur'] }}" min="0" step="1" required {% if city['draft_deleted'] %}disabled{% endif %}></td>
+        <td>
+          {% if city.draft_deleted %}
+            <button class="btn btn-ghost small" type="button" data-restore-draft form="shipping_draft_form_{{ city['id'] }}">Restaurer</button>
+          {% else %}
+            <button class="btn btn-danger small" type="button" data-delete-draft form="shipping_draft_form_{{ city['id'] }}">Supprimer</button>
+          {% endif %}
+          <div class="draft-status" data-draft-status>{% if city['draft_saved'] %}Brouillon enregistré{% else %}Aucun brouillon{% endif %}</div>
+        </td>
+      </tr>
+      {% endfor %}
+      {% for draft in new_city_drafts %}
+      <tr>
+        <td>
+          <form id="shipping_new_draft_form_{{ draft['id'] }}" method="post" action="#" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="true">
+            <input type="hidden" name="draft_type" value="city">
+            <input type="hidden" name="draft_id" value="{{ draft['id'] }}">
+            <input type="hidden" name="deleted" value="0" data-deleted-field>
+          </form>
+        </td>
+        <td><input form="shipping_new_draft_form_{{ draft['id'] }}" type="text" name="city" value="{{ draft['city'] }}" required></td>
+        <td><input form="shipping_new_draft_form_{{ draft['id'] }}" type="number" name="fee" value="{{ draft['fee_eur'] }}" min="0" step="1" required></td>
+        <td>
+          <button class="btn btn-danger small" type="button" data-delete-draft form="shipping_new_draft_form_{{ draft['id'] }}">Supprimer</button>
+          <div class="draft-status" data-draft-status>Brouillon enregistré</div>
+        </td>
+      </tr>
+      {% endfor %}
+      <tr>
+        <td>
+          +
+          <form id="shipping_new_row_form" method="post" action="#" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="false">
+            <input type="hidden" name="draft_type" value="city">
+            <input type="hidden" name="deleted" value="0" data-deleted-field>
+          </form>
+        </td>
+        <td><input form="shipping_new_row_form" type="text" name="city" placeholder="Nouvelle ville" autocomplete="off"></td>
+        <td><input form="shipping_new_row_form" type="number" name="fee" placeholder="Frais" min="0" step="1"></td>
+        <td>
+            <div class="draft-status" data-draft-status>Aucun brouillon</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="section settings-draft-section">
+    <h2>Codes postaux par ville</h2>
+    <table class="cart-table postal-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Ville</th>
+          <th>Code postal</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for code in postal_codes %}
+        <tr class="{% if code.draft_deleted %}row-deleted{% endif %}">
+          <td>
+            {{ code['id'] }}
+            <form id="postal_code_draft_form_{{ code['id'] }}" method="post" action="#" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="{{ 'true' if code['draft_id'] else 'false' }}">
+              <input type="hidden" name="draft_type" value="postal_code">
+              <input type="hidden" name="shipping_postal_code_id" value="{{ code['id'] }}">
+              <input type="hidden" name="shipping_city_id" value="{{ code['shipping_city_id'] }}">
+              {% if code['draft_id'] %}<input type="hidden" name="draft_id" value="{{ code['draft_id'] }}">{% endif %}
+              <input type="hidden" name="deleted" value="{{ '1' if code['draft_deleted'] else '0' }}" data-deleted-field>
+            </form>
+          </td>
+          <td>
+            <select form="postal_code_draft_form_{{ code['id'] }}" name="shipping_city_id" {% if code['draft_deleted'] %}disabled{% endif %}>
+              {% for city in shipping_cities %}
+                <option value="{{ city['id'] }}" {% if city['id'] == code['shipping_city_id'] %}selected{% endif %}>{{ city['city'] }}</option>
+              {% endfor %}
+            </select>
+          </td>
+          <td><input form="postal_code_draft_form_{{ code['id'] }}" type="text" name="postal_code" value="{{ code['postal_code'] }}" maxlength="5" pattern="\d{5}" required {% if code['draft_deleted'] %}disabled{% endif %}></td>
+          <td>
+            {% if code.draft_deleted %}
+              <button class="btn btn-ghost small" type="button" data-restore-draft form="postal_code_draft_form_{{ code['id'] }}">Restaurer</button>
+            {% else %}
+              <button class="btn btn-danger small" type="button" data-delete-draft form="postal_code_draft_form_{{ code['id'] }}">Supprimer</button>
+            {% endif %}
+            <div class="draft-status" data-draft-status>{% if code['draft_saved'] %}Brouillon enregistré{% else %}Aucun brouillon{% endif %}</div>
+          </td>
+        </tr>
+        {% endfor %}
+        {% for draft in new_postal_code_drafts %}
+        <tr>
+          <td>
+            <form id="postal_code_new_draft_form_{{ draft['id'] }}" method="post" action="#" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="true">
+              <input type="hidden" name="draft_type" value="postal_code">
+              <input type="hidden" name="draft_id" value="{{ draft['id'] }}">
+              <input type="hidden" name="deleted" value="0" data-deleted-field>
+            </form>
+          </td>
+          <td>
+            <select form="postal_code_new_draft_form_{{ draft['id'] }}" name="shipping_city_id">
+              {% for city in shipping_cities %}
+                <option value="{{ city['id'] }}" {% if city['id'] == draft['shipping_city_id'] %}selected{% endif %}>{{ city['city'] }}</option>
+              {% endfor %}
+            </select>
+          </td>
+          <td><input form="postal_code_new_draft_form_{{ draft['id'] }}" type="text" name="postal_code" value="{{ draft['postal_code'] }}" maxlength="5" pattern="\d{5}" required></td>
+          <td>
+            <button class="btn btn-danger small" type="button" data-delete-draft form="postal_code_new_draft_form_{{ draft['id'] }}">Supprimer</button>
+            <div class="draft-status" data-draft-status>Brouillon enregistré</div>
+          </td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td>
+            +
+            <form id="postal_code_new_row_form" method="post" action="#" data-draft-save-url="{{ url_for('admin_shipping_draft_save') }}" data-draft-saved="false">
+              <input type="hidden" name="draft_type" value="postal_code">
+              <input type="hidden" name="deleted" value="0" data-deleted-field>
+            </form>
+          </td>
+          <td>
+            <select form="postal_code_new_row_form" name="shipping_city_id">
+              <option value="" disabled selected>Choisir une ville</option>
+              {% for city in shipping_cities %}
+                <option value="{{ city['id'] }}">{{ city['city'] }}</option>
+              {% endfor %}
+            </select>
+          </td>
+          <td><input form="postal_code_new_row_form" type="text" name="postal_code" placeholder="Code postal" maxlength="5" pattern="\d{5}"></td>
+          <td>
+            <div class="draft-status" data-draft-status>Aucun brouillon</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+{% endblock %}

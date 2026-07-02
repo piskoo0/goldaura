@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Boutique — GOLD Aura{% endblock %}
+{% block content %}
+<section class="container section">
+  <header class="section-head page-hero">
+    <span class="eyebrow">Collection</span>
+    <h1>Boutique</h1>
+    <p>Découvrez les pièces les plus recherchées de la Maison, sélectionnées pour leur matière, leur raffinement et leur caractère.</p>
+  </header>
+
+  <!-- Filters (no submit button) -->
+  <form id="filters-form" class="filters" onsubmit="return false;">
+    <input 
+      id="search-input" 
+      type="text" 
+      name="q" 
+      value="{{ q }}" 
+      placeholder="Rechercher un sac, un accessoire…" 
+      aria-label="Rechercher">
+    <select 
+      id="category-select" 
+      name="cat" 
+      aria-label="Catégorie">
+      <option value="">Toutes catégories</option>
+      {% for category in categories %}
+        <option value="{{ category.name }}" {% if cat|lower == category.name|lower %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
+    <select 
+      id="sort-select" 
+      name="sort" 
+      aria-label="Tri">
+      <option value="new" {% if sort=='new' %}selected{% endif %}>Nouveautés</option>
+      <option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>Prix croissant</option>
+      <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Prix décroissant</option>
+    </select>
+  </form>
+
+  <!-- Loading spinner -->
+  <div id="loading-spinner" class="loading-spinner" style="display: none;">
+    <div class="spinner-circle"></div>
+  </div>
+
+  <!-- Products grid -->
+  <div id="products-grid" class="grid" data-authenticated="{{ 'true' if user else 'false' }}">
+    {% for p in products %}{% include "_product_card.html" %}{% else %}
+      <p class="no-results">Aucun produit ne correspond à votre recherche.</p>
+    {% endfor %}
+  </div>
+
+  <p id="no-results-message" class="no-results" style="display: none;">Aucun produit ne correspond à votre recherche.</p>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/boutique-filters.js') }}"></script>
+<script src="{{ url_for('static', filename='js/product-favorite.js') }}"></script>
+{% endblock %}

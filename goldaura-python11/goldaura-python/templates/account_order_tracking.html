@@ -1,0 +1,138 @@
+{% extends "account_base.html" %}
+{% block title %}Suivi de commande #{{ order['id'] }} — GOLD Aura{% endblock %}
+{% block account_content %}
+<section class="container section orders-page">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row gap-3">
+    <div>
+      <h1>Suivi de commande #{{ order['id'] }}</h1>
+      <p class="text-muted mb-0">Retrouvez l&apos;avancement de votre commande, l&apos;historique des statuts et les informations de livraison.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{{ url_for('account_order_detail', oid=order['id']) }}" class="btn btn-outline">Retour à la commande</a>
+      <a href="{{ url_for('account_orders') }}" class="btn btn-outline">Mes commandes</a>
+      <a href="{{ url_for('account_order_invoice', oid=order['id']) }}" class="btn btn-outline">Télécharger la facture</a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-4 gap-3 flex-column flex-sm-row">
+          <div>
+            <p class="text-uppercase text-muted small mb-1">Commande</p>
+            <h2 class="h4 mb-1">#{{ order['id'] }}</h2>
+            <p class="mb-0">Passée le {{ order['created_at'] }}</p>
+          </div>
+          <div class="text-end">
+            <span class="badge bg-dark text-uppercase">{{ order['status'] or 'pending' }}</span>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <p class="mb-1 text-muted">Statut paiement</p>
+            <p class="fw-semibold">{% if order['payment_status'] == 'cod_awaiting' %}Cash on Delivery (À payer à la livraison){% else %}{{ order['payment_status'] or 'pending' }}{% endif %}</p>
+          </div>
+          <div class="col-sm-6">
+            <p class="mb-1 text-muted">Livraison estimée</p>
+            <p class="fw-semibold">{{ order['estimated_delivery'] or 'En attente' }}</p>
+          </div>
+          <div class="col-sm-6">
+            <p class="mb-1 text-muted">Numéro de suivi</p>
+            <p class="fw-semibold">{{ order['tracking_number'] or 'En attente' }}</p>
+          </div>
+          <div class="col-sm-6">
+            <p class="mb-1 text-muted">Montant total</p>
+            <p class="fw-semibold">{{ order['total_eur']|MAD }}</p>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 bg-light">
+              <p class="mb-1 text-muted">Adresse de livraison</p>
+              <p class="mb-0">{{ order['full_name'] }}</p>
+              <p class="mb-0">{{ order['address'] }}, {{ order['zip'] }} {{ order['city'] }}</p>
+              <p class="mb-0">{{ order['country'] }}</p>
+              <p class="mb-0">{{ order['phone']|format_phone or '—' }}</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 bg-light">
+              <p class="mb-1 text-muted">Contact</p>
+              <p class="mb-0">{{ order['email'] }}</p>
+              <p class="mb-0">Méthode de paiement : {{ order['payment_method'] or 'Carte' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h3 class="h5 mb-3">Progrès de l&apos;expédition</h3>
+          <ul class="timeline">
+            <li class="{% if order['status'] in ['pending','processing','shipped','delivered'] %}active{% endif %}">Commande reçue</li>
+            <li class="{% if order['status'] in ['processing','shipped','delivered'] %}active{% endif %}">Préparation</li>
+            <li class="{% if order['status'] in ['shipped','delivered'] %}active{% endif %}">Expédiée</li>
+            <li class="{% if order['status'] == 'delivered' %}active{% endif %}">Livrée</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="h5 mb-3">Détails de la commande</h3>
+          {% if items %}
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th>Article</th>
+                    <th>Quantité</th>
+                    <th class="text-end">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in items %}
+                  <tr>
+                    <td>{{ item['product_name'] }}</td>
+                    <td>{{ item['quantity'] }}</td>
+                    <td class="text-end">{{ (item['unit_price_eur'] * item['quantity'])|MAD }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="mb-0">Aucun article enregistré pour cette commande.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card p-4">
+        <h2 class="h5 mb-3">Historique des statuts</h2>
+        {% if history %}
+          <ul class="list-group list-group-flush">
+            {% for event in history %}
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between align-items-baseline mb-1">
+                <strong>{{ event['status']|replace('_', ' ')|capitalize }}</strong>
+                <span class="text-muted small">{{ event['changed_at'] }}</span>
+              </div>
+              <p class="mb-1">{% if event['payment_status'] == 'cod_awaiting' %}Cash on Delivery (À payer à la livraison){% else %}{{ event['payment_status'] or 'pending' }}{% endif %}</p>
+              {% if event['notes'] %}<p class="mb-0 text-muted small">{{ event['notes'] }}</p>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">L'historique de suivi sera ajouté lorsqu'une mise à jour de statut est enregistrée.</p>
+        {% endif %}
+
+        <div class="mt-4">
+          <h3 class="h6">Assistance</h3>
+          <p class="text-muted">Pour toute question, envoyez un email à <a href="mailto:support@goldaura.ma">support@goldaura.ma</a> ou contactez-nous via le formulaire.</p>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline w-100">Contacter le support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

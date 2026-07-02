@@ -1,0 +1,11 @@
+﻿Using pip 26.1.2 from C:\Users\pisko\Downloads\goldaura-python11\.venv\Lib\site-packages\pip (python 3.11)
+Non-user install because user site-packages disabled
+Created temporary directory: C:\Users\pisko\AppData\Local\Temp\pip-build-tracker-4dga_re6
+Initialized build tracking at C:\Users\pisko\AppData\Local\Temp\pip-build-tracker-4dga_re6
+Created build tracker: C:\Users\pisko\AppData\Local\Temp\pip-build-tracker-4dga_re6
+Entered build tracker: C:\Users\pisko\AppData\Local\Temp\pip-build-tracker-4dga_re6
+Created temporary directory: C:\Users\pisko\AppData\Local\Temp\pip-install-n9i1jo82
+Created temporary directory: C:\Users\pisko\AppData\Local\Temp\pip-ephem-wheel-cache-kzr_ufaf
+Requirement already satisfied: Flask-Login in .\.venv\Lib\site-packages (0.6.3)
+Created temporary directory: C:\Users\pisko\AppData\Local\Temp\pip-unpack-4y4ejx_7
+Removed build tracker: 'C:\\Users\\pisko\\AppData\\Local\\Temp\\pip-build-tracker-4dga_re6'

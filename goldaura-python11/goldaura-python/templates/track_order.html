@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Suivi commande — GOLD Aura{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1>Suivi de la commande</h1>
+      <p class="text-muted">Consultez l'état de votre commande en temps réel.</p>
+    </div>
+  </div>
+  <div class="card p-4">
+    <p><strong>Numéro de commande:</strong> #{{ order['id'] }}</p>
+    <p><strong>Numéro de suivi:</strong> {{ order['tracking_number'] or '—' }}</p>
+    <p><strong>Statut actuel:</strong> {{ order['status'] }}</p>
+    <p><strong>Statut paiement:</strong> {{ order['payment_status'] }}</p>
+    <p><strong>Méthode de livraison:</strong> {{ order['shipping_method'] if order['shipping_method'] else 'Standard' }}</p>
+    <p><strong>Livraison estimée:</strong> {{ order['estimated_delivery'] or '—' }}</p>
+    <hr />
+    <h5>Timeline</h5>
+    <ul class="timeline">
+      <li{% if order['status'] in ['pending','processing','shipped','delivered'] %} class="active"{% endif %}>Order placed</li>
+      <li{% if order['status'] in ['processing','shipped','delivered'] %} class="active"{% endif %}>Processing</li>
+      <li{% if order['status'] in ['shipped','delivered'] %} class="active"{% endif %}>Shipped</li>
+      <li{% if order['status'] in ['out_for_delivery','delivered'] %} class="active"{% endif %}>Out for delivery</li>
+      <li{% if order['status'] == 'delivered' %} class="active"{% endif %}>Delivered</li>
+    </ul>
+    {% if history %}
+    <ul class="list-group list-group-flush mt-3">
+      {% for event in history %}
+      <li class="list-group-item">
+        <strong>{{ event['changed_at'] }}</strong> — {{ event['status'] }} / {% if event['payment_status'] == 'cod_awaiting' %}Cash on Delivery (Awaiting Payment){% else %}{{ event['payment_status'] or 'pending' }}{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p class="mt-3">Besoin d'aide ? Contactez-nous : <a href="mailto:support@goldaura.ma">support@goldaura.ma</a></p>
+  </div>
+</section>
+{% endblock %}

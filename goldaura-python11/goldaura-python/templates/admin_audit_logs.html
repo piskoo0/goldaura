@@ -1,0 +1,151 @@
+{% extends "admin_base.html" %}
+{% block title %}Audit Dashboard | GOLD Aura Admin{% endblock %}
+{% block page_title %}Audit Monitoring{% endblock %}
+{% block sidebar_active %}audit_logs{% endblock %}
+{% block extra_head %}
+<style>
+  .audit-dashboard { display:flex;flex-direction:column;gap:1rem; }
+  .audit-counters { display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem; }
+  .audit-counter { padding:1rem;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,0.08);background:var(--bs-body-bg); }
+  .audit-counter .label { font-size:.8rem;color:#6c757d;margin-bottom:.35rem; }
+  .audit-counter .value { font-size:1.5rem;font-weight:700; }
+  .audit-toolbar { display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between; }
+  .audit-filters { display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem; width:100%; }
+  .audit-table-wrapper { position:relative;overflow:hidden;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,0.08);background:var(--bs-body-bg); }
+  .audit-table { width:100%;border-collapse:collapse; }
+  .audit-table th, .audit-table td { padding:0.95rem 1rem;vertical-align:middle;border-bottom:1px solid rgba(0,0,0,0.08); }
+  .audit-table th { position:sticky;top:0;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);z-index:2;font-weight:600;font-size:.92rem; }
+  .audit-table tbody tr:hover { background:rgba(0,123,255,0.05); }
+  .audit-badge { padding:.35rem .65rem;border-radius:999px;font-size:.75rem;font-weight:700;display:inline-flex;align-items:center; }
+  .audit-badge.info { background:#d0e7ff;color:#0d6efd; }
+  .audit-badge.success { background:#d1e7dd;color:#198754; }
+  .audit-badge.warning { background:#fff3cd;color:#d17900; }
+  .audit-badge.error { background:#f8d7da;color:#dc3545; }
+  .audit-badge.critical { background:#6f1d1b;color:#fff; }
+  .audit-new-banner { display:none;position:absolute;top:1rem;left:50%;transform:translateX(-50%);z-index:10;background:#0d6efd;color:#fff;padding:.8rem 1rem;border-radius:999px;box-shadow:0 12px 24px rgba(0,0,0,0.18); }
+  .audit-toast { position:fixed;right:1rem;bottom:1rem;z-index:1050;display:flex;flex-direction:column;gap:.75rem;max-width:320px; }
+  .audit-toast-item { display:flex;align-items:center;gap:.75rem;padding:1rem 1.1rem;border-radius:14px;color:#fff;box-shadow:0 18px 48px rgba(0,0,0,0.18);animation:toastIn .24s ease-out; }
+  .audit-toast-item.info { background:#0d6efd; }
+  .audit-toast-item.success { background:#198754; }
+  .audit-toast-item.warning { background:#fd7e14; }
+  .audit-toast-item.error, .audit-toast-item.critical { background:#dc3545; }
+  .audit-toast-item.critical { animation:flash 1s ease infinite; }
+  @keyframes toastIn { from {opacity:0;transform:translateY(10px);} to {opacity:1;transform:translateY(0);} }
+  @keyframes flash { 0%,100% {opacity:1;} 50% {opacity:.4;} }
+  .audit-modal-body pre { white-space:pre-wrap;word-break:break-word; }
+</style>
+{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel audit-dashboard">
+    <div class="audit-toolbar">
+      <div>
+        <h1>Audit Monitoring</h1>
+        <p class="text-muted">Real-time view of admin events. New logs appear automatically.</p>
+      </div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+        <span class="badge bg-secondary">Live mode</span>
+        <span id="auditTransportBadge" class="badge bg-info">Connecting...</span>
+      </div>
+    </div>
+
+    <div class="audit-counters">
+      <div class="audit-counter"><div class="label">Today</div><div class="value" id="statToday">0</div></div>
+      <div class="audit-counter"><div class="label">This Week</div><div class="value" id="statWeek">0</div></div>
+      <div class="audit-counter"><div class="label">This Month</div><div class="value" id="statMonth">0</div></div>
+      <div class="audit-counter"><div class="label">Total Events</div><div class="value" id="statTotal">0</div></div>
+      <div class="audit-counter"><div class="label">Critical Events</div><div class="value" id="statCritical">0</div></div>
+      <div class="audit-counter"><div class="label">Failed Logins</div><div class="value" id="statFailedLogins">0</div></div>
+    </div>
+
+    <div class="audit-filters">
+      <input id="filterSearch" class="form-control" placeholder="Search" type="search">
+      <input id="filterUser" class="form-control" placeholder="User" type="text">
+      <input id="filterRole" class="form-control" placeholder="Role" type="text">
+      <input id="filterAction" class="form-control" placeholder="Action" type="text">
+      <input id="filterModule" class="form-control" placeholder="Module" type="text">
+      <select id="filterSeverity" class="form-select"><option value="">Severity</option><option value="info">Info</option><option value="success">Success</option><option value="warning">Warning</option><option value="error">Error</option><option value="critical">Critical</option></select>
+      <input id="filterIP" class="form-control" placeholder="IP Address" type="text">
+      <input id="filterFrom" class="form-control" type="date">
+      <input id="filterTo" class="form-control" type="date">
+    </div>
+
+    <div class="audit-table-wrapper">
+      <div id="newLogBanner" class="audit-new-banner">
+        <span id="newLogCount">0 new logs available</span>
+        <button class="btn btn-sm btn-light" id="loadNewLogsBtn">Load new logs</button>
+      </div>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>User</th>
+            <th>Role</th>
+            <th>Action</th>
+            <th>Module</th>
+            <th>Target</th>
+            <th>IP Address</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="auditLogBody">
+          <tr><td colspan="10" class="text-center py-5">Loading audit events…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="audit-toast" id="auditToastContainer"></div>
+  </div>
+</section>
+
+<div class="modal fade" id="auditLogModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Audit Log Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body audit-modal-body" id="auditLogModalBody"><div class="text-center py-5">Select a log to view details.</div></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+const auditState = {
+  lastId: 0,
+  newLogs: [],
+  filters: { q:'', user:'', role:'', action:'', entity:'', severity:'', from:'', to:'', ip:'' },
+  transport: 'ajax',
+};
+const toastSound = new Audio('https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg');
+const $body = document.getElementById('auditLogBody');
+const $newBanner = document.getElementById('newLogBanner');
+const $newCount = document.getElementById('newLogCount');
+const $loadNew = document.getElementById('loadNewLogsBtn');
+const $transportBadge = document.getElementById('auditTransportBadge');
+const $toastContainer = document.getElementById('auditToastContainer');
+
+function badgeClass(severity){ return `audit-badge ${severity||'info'}`; }
+function rowStatus(severity){ return severity==='critical'?'Critical':severity==='error'?'Error':severity==='warning'?'Warning':severity==='success'?'Success':'Info'; }
+function isAtTop(){ return window.scrollY < 200; }
+function updateFilters(){ auditState.filters = { q: document.getElementById('filterSearch').value.trim(), user: document.getElementById('filterUser').value.trim(), role: document.getElementById('filterRole').value.trim(), action: document.getElementById('filterAction').value.trim(), entity: document.getElementById('filterModule').value.trim(), severity: document.getElementById('filterSeverity').value, from: document.getElementById('filterFrom').value, to: document.getElementById('filterTo').value, ip: document.getElementById('filterIP').value.trim() }; auditState.lastId = 0; }
+function buildQuery(){ const params = new URLSearchParams(); Object.entries(auditState.filters).forEach(([k,v])=>{ if(v) params.set(k,v); }); params.set('last_id', auditState.lastId || 0); return params.toString(); }
+function createLogRow(log){ return `\n<tr data-log-id="${log.id}">\n  <td>${log.created_at||''}</td>\n  <td>${log.username||'system'}</td>\n  <td>${log.role||''}</td>\n  <td>${log.action||''}</td>\n  <td>${log.entity_type||''}</td>\n  <td>${log.entity_id||''}</td>\n  <td>${log.ip_address||''}</td>\n  <td><span class="${badgeClass(log.severity)}">${log.severity||'info'}</span></td>\n  <td>${rowStatus(log.severity)}</td>\n  <td><button class="btn btn-sm btn-outline" onclick="showLogDetails(${log.id})">Details</button></td>\n</tr>`; }
+function renderLogs(logs, prepend=true){ if(!logs?.length) return; const html = logs.map(createLogRow).join(''); if(prepend){ $body.insertAdjacentHTML('afterbegin', html); } else { $body.insertAdjacentHTML('beforeend', html); } }
+function updateStats(stats){ document.getElementById('statToday').textContent = stats.today; document.getElementById('statWeek').textContent = stats.week; document.getElementById('statMonth').textContent = stats.month; document.getElementById('statTotal').textContent = stats.total; document.getElementById('statCritical').textContent = stats.critical; document.getElementById('statFailedLogins').textContent = stats.failed_logins; }
+function showToast(log){ const severity = log.severity || 'info'; const item = document.createElement('div'); item.className = `audit-toast-item ${severity}`; item.textContent = `${log.username||'System'} ${log.action||''}`; $toastContainer.prepend(item); setTimeout(()=>item.remove(),7000); if(severity==='critical'){ toastSound.play().catch(()=>{}); } }
+function showNewBanner(count){ $newCount.textContent = `${count} new logs available`; $newBanner.style.display = 'flex'; }
+function resetNewBanner(){ auditState.newLogs=[]; $newBanner.style.display='none'; }
+async function fetchLogs(){ try{ const res = await fetch(`/admin/audit-logs/live?${buildQuery()}`); if(!res.ok) throw new Error('Fetch failed'); const data = await res.json(); if(auditState.lastId===0){ $body.innerHTML = data.logs.map(createLogRow).join('') || '<tr><td colspan="10" class="text-center py-5">No logs found.</td></tr>'; } else if(data.logs.length){ if(isAtTop()){ renderLogs(data.logs, true); data.logs.forEach(showToast); } else { auditState.newLogs.push(...data.logs); showNewBanner(auditState.newLogs.length); } auditState.lastId = Math.max(auditState.lastId, ...data.logs.map(l=>l.id)); } updateStats(data.stats); }catch(e){ console.error(e); }}
+function showLogDetails(id){ fetch(`/admin/audit-logs/${id}`).then(r=>r.json()).then(log=>{ const body=document.getElementById('auditLogModalBody'); body.innerHTML=`<pre>${JSON.stringify(log,null,2)}</pre>`; new bootstrap.Modal(document.getElementById('auditLogModal')).show(); }).catch(()=>alert('Unable to load details')); }
+function initTransport(){ auditState.transport='ajax'; $transportBadge.textContent='Polling'; $transportBadge.className='badge bg-info'; fetchLogs(); setInterval(fetchLogs,2000); }
+function bindFilters(){ ['filterSearch','filterUser','filterRole','filterAction','filterModule','filterSeverity','filterIP','filterFrom','filterTo'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.addEventListener('input', ()=>{ updateFilters(); resetNewBanner(); fetchLogs(); }); }}); }
+$loadNew.addEventListener('click', ()=>{ if(auditState.newLogs.length){ renderLogs(auditState.newLogs, true); auditState.lastId = Math.max(auditState.lastId, ...auditState.newLogs.map(l=>l.id)); auditState.newLogs=[]; resetNewBanner(); }});
+window.addEventListener('scroll', ()=>{ if(isAtTop() && auditState.newLogs.length){ resetNewBanner(); auditState.newLogs=[]; }});
+updateFilters(); bindFilters(); initTransport();
+</script>
+{% endblock %}

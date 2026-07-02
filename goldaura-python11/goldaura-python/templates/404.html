@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container section narrow center">
+  <h1>{{ "403 — Accès refusé" if forbidden else "404 — Page introuvable" }}</h1>
+  <p><a href="{{ url_for('index') }}" class="btn btn-gold">Retour à l'accueil</a></p>
+</section>
+{% endblock %}

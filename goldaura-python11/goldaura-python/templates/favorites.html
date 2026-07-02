@@ -1,0 +1,15 @@
+{% extends "account_base.html" %}
+{% block title %}Favoris — GOLD Aura{% endblock %}
+{% block account_content %}
+<section class="container section">
+  <h1>Mes favoris</h1>
+  <p data-favorites-empty{% if products %} hidden{% endif %}>Aucun favori pour le moment.</p>
+  <div class="grid" data-favorites-grid>
+    {% for p in products %}{% include "_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/product-favorite.js') }}"></script>
+{% endblock %}

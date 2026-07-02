@@ -1,0 +1,57 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Order #{{ order['id'] }} - Status Update: {{ new_status|upper }}{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Order Status Update</div>
+
+<p class="email-intro">
+    Hello,
+</p>
+
+<p class="email-intro">
+    Your order <strong>#{{ order['id'] }}</strong> has been updated to <strong style="color: #d4af37;">{{ new_status|upper }}</strong>.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Order Details</div>
+    <div class="info-row">
+        <span class="info-label">Order Number</span>
+        <span class="info-value">#{{ order['id'] }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status</span>
+        <span class="info-value">{{ new_status|upper }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Tracking Number</span>
+        <span class="info-value">{{ tracking_number|default('—') }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Updated</span>
+        <span class="info-value">{{ update_time|default(now().strftime('%Y-%m-%d %H:%M')) }}</span>
+    </div>
+</div>
+
+<p class="email-intro">
+    {% if 'shipped' in new_status.lower() %}
+        Your order is on its way! Use your tracking number to monitor your shipment.
+    {% elif 'delivered' in new_status.lower() %}
+        Your order has been delivered. We hope you enjoy your luxury GOLD Aura pieces!
+    {% elif 'processing' in new_status.lower() %}
+        We're carefully preparing your order for shipment.
+    {% else %}
+        Thank you for your patience. We're committed to getting your order to you promptly.
+    {% endif %}
+</p>
+
+<div class="button-wrapper">
+    <a href="{{ track_url }}" class="cta-button">Track My Order</a>
+</div>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    Need assistance? Contact us at <a href="mailto:support@goldaura.ma">support@goldaura.ma</a>
+</p>
+{% endblock %}

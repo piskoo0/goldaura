@@ -1,0 +1,86 @@
+{% extends "admin_base.html" %}
+{% block title %}Produits — GOLD Aura{% endblock %}
+{% block page_title %}Produits{% endblock %}
+{% block sidebar_active %}products{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Gestion</span>
+        <h1>Produits</h1>
+        <p class="note">Consultez et gérez les produits de la boutique depuis un espace dédié.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline">Tableau de bord</a>
+        <a href="{{ url_for('admin_product_add') }}" class="btn btn-primary">Ajouter un produit</a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><h3>Produits</h3><p>{{ products|length }}</p></div>
+    </div>
+
+    <form class="admin-filter-bar" method="get" action="{{ url_for('admin') }}">
+      <input type="search" name="q" placeholder="Rechercher un produit..." value="{{ request.args.get('q','') }}">
+      <select name="category">
+        <option value="">Toutes catégories</option>
+        {% for category in categories %}
+          <option value="{{ category['name'] }}" {% if request.args.get('category') == category['name'] %}selected{% endif %}>{{ category['name'] }}</option>
+        {% endfor %}
+      </select>
+      <select name="sort">
+        <option value="newest" {% if request.args.get('sort','newest') == 'newest' %}selected{% endif %}>Nouveaux</option>
+        <option value="oldest" {% if request.args.get('sort') == 'oldest' %}selected{% endif %}>Anciens</option>
+        <option value="price" {% if request.args.get('sort') == 'price' %}selected{% endif %}>Prix</option>
+        <option value="stock" {% if request.args.get('sort') == 'stock' %}selected{% endif %}>Stock</option>
+      </select>
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-outline">Appliquer</button>
+        <a href="{{ url_for('admin') }}" class="btn btn-outline">Réinitialiser</a>
+      </div>
+    </form>
+
+    <div class="product-list">
+      {% if products %}
+        {% for product in products %}
+        <article class="product-item">
+          <div class="product-item__image">
+            <img src="{{ product_image_url(product['image']) }}" alt="{{ product['name'] }}" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+          </div>
+          <div class="product-item__info">
+            <div class="product-item__top">
+              <h3>{{ product['name'] }}</h3>
+              <span class="badge-category">{{ product['category_name'] or 'Sans catégorie' }}</span>
+            </div>
+            <div class="product-item__meta">
+              <span>Prix: {{ product['price_eur']|MAD }}</span>
+              <span>Stock: {{ product['stock'] }}</span>
+              <span>Slug: {{ product['slug'] }}</span>
+            </div>
+            <div class="product-item__id">Produit #{{ product['id'] }}</div>
+          </div>
+          <div class="product-item__actions">
+            <a href="{{ url_for('admin_product_edit', pid=product['id']) }}" class="btn btn-primary">Éditer</a>
+            <form method="post" action="{{ url_for('admin_product_delete', pid=product['id']) }}" class="action-form">
+              <button class="btn btn-danger" type="submit" onclick="return confirm('Supprimer ce produit ?');">Supprimer</button>
+            </form>
+            <a href="{{ url_for('product_detail', slug=product['slug']) }}" class="btn btn-outline">Aperçu</a>
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <p class="empty-state">Aucun produit disponible pour le moment.</p>
+      {% endif %}
+    </div>
+
+    <nav class="pagination-bar" aria-label="Pagination produits">
+      <ul class="pagination justify-content-end">
+        <li class="page-item disabled"><span class="page-link" tabindex="-1">Précédent</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item disabled"><span class="page-link">Suivant</span></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+{% endblock %}

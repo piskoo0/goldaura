@@ -1,0 +1,1140 @@
+{% extends "account_base.html" %}
+{% block title %}Mon Profil — GOLD Aura{% endblock %}
+{% block site_main_class %}{{ super() }} site-main--customer-account-profile{% endblock %}
+{% block account_content %}
+<section class="premium-profile">
+  <div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="profile-avatar-section">
+        <div class="profile-avatar-wrapper">
+          <img src="{{ profile_image_url(user['username']) if user['username'] else url_for('static', filename='img/avatar-default.svg') }}" alt="Profile" class="profile-avatar" id="profile-avatar" loading="lazy" onerror="this.src='{{ url_for('static', filename='img/avatar-default.svg') }}'">
+          <label for="avatar-upload" class="avatar-upload-btn" title="Changer la photo de profil">
+            <i class="bi bi-camera-fill"></i>
+          </label>
+          <input type="file" id="avatar-upload" accept="image/*" style="display:none">
+        </div>
+        <div class="profile-name">
+          <h1>{{ user['full_name'] or user['username'] or user['email'].split('@')[0] }}</h1>
+          <p class="profile-email">{{ user['email'] }}</p>
+          <p class="profile-member">Membre depuis {{ user['created_at'][:4] if user['created_at'] else '2024' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="profile-tabs-nav">
+      <button class="tab-button active" data-tab="profile">
+        <i class="bi bi-person"></i> Mon Profil
+      </button>
+      <button class="tab-button" data-tab="orders">
+        <i class="bi bi-box"></i> Mes Commandes
+      </button>
+      <button class="tab-button" data-tab="favorites">
+        <i class="bi bi-heart"></i> Mes Favoris
+      </button>
+      <button class="tab-button" data-tab="addresses">
+        <i class="bi bi-geo-alt"></i> Adresses
+      </button>
+      <button class="tab-button" data-tab="security">
+        <i class="bi bi-shield"></i> Sécurité
+      </button>
+      <button class="tab-button" data-tab="preferences">
+        <i class="bi bi-sliders"></i> Préférences
+      </button>
+    </div>
+
+    <!-- SECTION 1: Profile Information -->
+    <div class="profile-section active" id="profile">
+      <div class="section-header">
+        <h2>Mes Informations</h2>
+        <p>Gérez vos informations personnelles</p>
+      </div>
+
+      <form id="profile-form" class="profile-form" method="POST" action="{{ url_for('profile_update') }}">
+        <div class="form-section">
+          <h3>Informations Personnelles</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="full_name">Nom Complet</label>
+              <input type="text" id="full_name" name="full_name" value="{{ user['full_name'] or '' }}" placeholder="Entrez votre nom complet" required>
+            </div>
+            <div class="form-group">
+              <label for="username">Nom d'utilisateur</label>
+              <input type="text" id="username" name="username" value="{{ user['username'] or '' }}" placeholder="Nom d'utilisateur" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" value="{{ user['email'] or '' }}" readonly class="form-control-static">
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone" value="{{ user['phone']|format_phone or '' }}" placeholder="+212 6 XX XX XX XX">
+            </div>
+            <div class="form-group">
+              <label for="birthday">Date de Naissance</label>
+              <input type="date" id="birthday" name="birthday" value="{{ user['birthday']|default('', true) }}">
+            </div>
+            <div class="form-group">
+              <label for="country">Pays</label>
+              <input type="text" id="country" name="country" value="{{ user['country']|default('', true) }}" placeholder="Pays">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Adresse Principale</h3>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="address">Adresse</label>
+              <input type="text" id="address" name="address" value="{{ user['address']|default('', true) }}" placeholder="Rue et numéro">
+            </div>
+            <div class="form-group">
+              <label for="city">Ville</label>
+              <input type="text" id="city" name="city" value="{{ user['city']|default('', true) }}" placeholder="Ville">
+            </div>
+            <div class="form-group">
+              <label for="postal_code">Code Postal</label>
+              <input type="text" id="postal_code" name="postal_code" value="{{ user['postal_code']|default('', true) }}" placeholder="Code postal">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-gold">Enregistrer les modifications</button>
+          <button type="button" class="btn-outline" onclick="resetProfileForm()">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SECTION 2: Orders -->
+    <div class="profile-section" id="orders">
+      <div class="section-header">
+        <h2>Mes Commandes</h2>
+        <p>Consultez l'historique et le suivi de vos commandes</p>
+      </div>
+
+      {% if orders %}
+        <div class="orders-grid">
+          {% for order in orders %}
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <p class="order-number">Commande #{{ order['id'] }}</p>
+                <p class="order-date">{{ order['created_at'] }}</p>
+              </div>
+              <span class="order-status {{ order['status']|lower }}">{{ order['status'] }}</span>
+            </div>
+            <div class="order-details">
+              <div class="detail-row">
+                <span>Total:</span>
+                <span class="total">{{ (order['total_eur'] / 100)|round(2) }} DH</span>
+              </div>
+              <div class="detail-row">
+                <span>Paiement:</span>
+                <span>{{ order['payment_method'] }}</span>
+              </div>
+              <div class="detail-row">
+                <span>Statut Paiement:</span>
+                <span class="payment-status {{ order['payment_status']|lower }}">{{ order['payment_status'] }}</span>
+              </div>
+              {% if order['tracking_number'] %}
+              <div class="detail-row">
+                <span>Suivi:</span>
+                <span>{{ order['tracking_number'] }}</span>
+              </div>
+              {% endif %}
+            </div>
+            <div class="order-actions">
+              <a href="{{ url_for('account_order_detail', oid=order['id']) }}" class="btn-small">Voir Détails</a>
+              {% if order['tracking_number'] %}
+              <a href="{{ url_for('account_order_tracking', oid=order['id']) }}" class="btn-small outline">Suivre</a>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <i class="bi bi-box"></i>
+          <p>Aucune commande enregistrée</p>
+          <a href="{{ url_for('boutique') }}" class="btn-gold">Découvrir nos produits</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- SECTION 3: Favorites -->
+    <div class="profile-section" id="favorites">
+      <div class="section-header">
+        <h2>Mes Favoris</h2>
+        <p>Vos produits préférés en un coup d'œil</p>
+      </div>
+
+      {% if favorites %}
+        <div class="favorites-grid">
+          {% for product in favorites %}
+          <div class="product-card-favorite">
+            <div class="product-image">
+              <img src="{{ product_image_url('uploads/products/' + product['image']) }}" alt="{{ product['name'] }}" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+              <button class="favorite-btn active" data-product-id="{{ product['id'] }}" title="Retirer des favoris">
+                <i class="bi bi-heart-fill"></i>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>{{ product['name'] }}</h3>
+              <p class="price">{{ (product['price_eur'] / 100)|round(2) }} DH</p>
+              <a href="{{ url_for('product_detail', slug=product['slug']) }}" class="btn-small">Voir le produit</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <i class="bi bi-heart"></i>
+          <p>Aucun favori pour le moment</p>
+          <a href="{{ url_for('boutique') }}" class="btn-gold">Explorer la collection</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- SECTION 4: Addresses -->
+    <div class="profile-section" id="addresses">
+      <div class="section-header">
+        <h2>Mes Adresses</h2>
+        <p>Gérez vos adresses de livraison</p>
+      </div>
+
+      <div class="addresses-container">
+        <div class="address-card primary">
+          <div class="address-badge">Adresse principale</div>
+          <p class="address-name">{{ user['full_name'] }}</p>
+          <p class="address-text">{{ user['address']|default('Non définie') }}</p>
+          <p class="address-text">{{ user['postal_code']|default('') }} {{ user['city']|default('') }}</p>
+          <p class="address-text">{{ user['country']|default('Maroc') }}</p>
+          <div class="address-actions">
+            <button class="btn-small" onclick="editAddress('primary')">Modifier</button>
+          </div>
+        </div>
+
+        <div class="add-address-card">
+          <button class="add-address-btn" onclick="showAddAddressForm()">
+            <i class="bi bi-plus-circle"></i>
+            <span>Ajouter une adresse</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden form for adding addresses -->
+      <form id="add-address-form" style="display:none" class="address-form">
+        <h3>Nouvelle Adresse</h3>
+        <div class="form-grid">
+          <input type="text" placeholder="Nom (ex: Bureau)" required>
+          <input type="text" placeholder="Rue et numéro" required>
+          <input type="text" placeholder="Ville" required>
+          <input type="text" placeholder="Code postal" required>
+          <input type="text" placeholder="Pays" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-gold">Ajouter</button>
+          <button type="button" class="btn-outline" onclick="hideAddAddressForm()">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SECTION 5: Security -->
+    <div class="profile-section" id="security">
+      <div class="section-header">
+        <h2>Sécurité</h2>
+        <p>Protégez votre compte</p>
+      </div>
+
+      <form id="password-form" class="profile-form" method="POST" action="{{ url_for('profile_password') }}">
+        <div class="form-section">
+          <h3>Changer le mot de passe</h3>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="current_password">Mot de passe actuel</label>
+              <input type="password" id="current_password" name="current_password" placeholder="Entrez votre mot de passe actuel" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="new_password">Nouveau mot de passe</label>
+              <input type="password" id="new_password" name="new_password" placeholder="Entrez un nouveau mot de passe" required>
+              <small>Minimum 8 caractères, avec majuscules, minuscules et chiffres</small>
+            </div>
+            <div class="form-group full-width">
+              <label for="confirm_password">Confirmer le mot de passe</label>
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirmez votre nouveau mot de passe" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-gold">Mettre à jour le mot de passe</button>
+          <button type="reset" class="btn-outline">Réinitialiser</button>
+        </div>
+      </form>
+
+      <div class="security-info">
+        <h3>Autres actions de sécurité</h3>
+        <div class="security-card">
+          <div>
+            <p>Sessions actives</p>
+            <small>Gérez vos sessions sur différents appareils</small>
+          </div>
+          <button class="btn-small outline">Gérer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Preferences -->
+    <div class="profile-section" id="preferences">
+      <div class="section-header">
+        <h2>Préférences</h2>
+        <p>Personnalisez vos notifications et préférences</p>
+      </div>
+
+      <form id="preferences-form" class="profile-form" method="POST" action="{{ url_for('profile_preferences') }}">
+        <div class="form-section">
+          <h3>Notifications par Email</h3>
+          
+          <div class="preference-item">
+            <div class="preference-content">
+              <label for="email_orders">Notifications de commande</label>
+              <small>Recevez des mises à jour sur l'état de vos commandes</small>
+            </div>
+            <input type="checkbox" id="email_orders" name="email_orders" class="toggle-switch" {{ 'checked' if user['email_orders']|default(true, true) else '' }}>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-content">
+              <label for="email_promo">Offres promotionnelles</label>
+              <small>Recevez nos meilleures offres et promotions exclusives</small>
+            </div>
+            <input type="checkbox" id="email_promo" name="email_promo" class="toggle-switch" {{ 'checked' if user['email_promo']|default(true, true) else '' }}>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-content">
+              <label for="newsletter">Newsletter</label>
+              <small>Restez informé de nos actualités et nouvelles collections</small>
+            </div>
+            <input type="checkbox" id="newsletter" name="newsletter" class="toggle-switch" {{ 'checked' if user['newsletter']|default(true, true) else '' }}>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-content">
+              <label for="sms_notifications">Notifications SMS</label>
+              <small>Recevez les alertes importantes par SMS</small>
+            </div>
+            <input type="checkbox" id="sms_notifications" name="sms_notifications" class="toggle-switch" {{ 'checked' if user['sms_notifications']|default(false, true) else '' }}>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-gold">Enregistrer les préférences</button>
+          <button type="reset" class="btn-outline">Réinitialiser</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .premium-profile {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--bg) 100%);
+    padding: 3rem 0;
+    min-height: 100vh;
+  }
+
+  .profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Profile Header */
+  .profile-header {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .profile-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .profile-avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+  }
+
+  .avatar-upload-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+
+  .avatar-upload-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+  }
+
+  .profile-name h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .profile-email {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .profile-member {
+    color: var(--secondary);
+    font-size: 0.9rem;
+  }
+
+  /* Tabs Navigation */
+  .profile-tabs-nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    padding-bottom: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-button {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--secondary);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    bottom: -2px;
+  }
+
+  .tab-button:hover {
+    color: var(--text);
+  }
+
+  .tab-button.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* Profile Sections */
+  .profile-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .profile-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--secondary);
+  }
+
+  /* Form Styles */
+  .profile-form,
+  .address-form {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .form-section {
+    margin-bottom: 2rem;
+  }
+
+  .form-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  }
+
+  .form-group input:readonly {
+    background: var(--cream);
+    cursor: not-allowed;
+  }
+
+  .form-group small {
+    margin-top: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.85rem;
+  }
+
+  .form-control-static {
+    background: var(--cream);
+    cursor: not-allowed;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-gold {
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-small {
+    padding: 0.6rem 1.2rem;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-small.outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-small.outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Orders */
+  .orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .order-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .order-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.15);
+  }
+
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .order-number {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .order-date {
+    color: var(--secondary);
+    font-size: 0.85rem;
+  }
+
+  .order-status {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  .order-status.delivered {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+  }
+
+  .order-status.pending {
+    background: rgba(255, 152, 0, 0.2);
+    color: #FF9800;
+  }
+
+  .order-status.cancelled {
+    background: rgba(244, 67, 54, 0.2);
+    color: #F44336;
+  }
+
+  .order-details {
+    margin-bottom: 1rem;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .detail-row .total {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  .payment-status {
+    padding: 0.2rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .payment-status.paid {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+  }
+
+  .payment-status.pending {
+    background: rgba(255, 152, 0, 0.2);
+    color: #FF9800;
+  }
+
+  .order-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  /* Favorites */
+  .favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card-favorite {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .product-card-favorite:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card-favorite:hover .product-image img {
+    transform: scale(1.05);
+  }
+
+  .favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+  }
+
+  .favorite-btn:hover {
+    transform: scale(1.15);
+  }
+
+  .product-info {
+    padding: 1rem;
+  }
+
+  .product-info h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-info .price {
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* Addresses */
+  .addresses-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .address-card,
+  .add-address-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .address-card {
+    position: relative;
+    padding-top: 2.5rem;
+  }
+
+  .address-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .address-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .address-text {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0.25rem;
+  }
+
+  .address-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .add-address-btn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--secondary);
+    transition: all 0.3s ease;
+    font-size: 1.5rem;
+  }
+
+  .add-address-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+  }
+
+  .add-address-btn span {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Preferences */
+  .preference-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background: var(--bg);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+  }
+
+  .preference-content label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .preference-content small {
+    color: var(--secondary);
+    display: block;
+  }
+
+  .toggle-switch {
+    width: 50px;
+    height: 28px;
+    cursor: pointer;
+    accent-color: var(--gold);
+  }
+
+  /* Security */
+  .security-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .security-card p {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .security-card small {
+    color: var(--secondary);
+  }
+
+  /* Empty States */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--card);
+    border-radius: 12px;
+  }
+
+  .empty-state i {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .empty-state p {
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .profile-header {
+      padding: 2rem 1.5rem;
+    }
+
+    .profile-avatar-section {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .profile-name h1 {
+      font-size: 1.5rem;
+    }
+
+    .profile-tabs-nav {
+      gap: 0;
+    }
+
+    .tab-button {
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .tab-button i {
+      display: none;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .orders-grid,
+    .favorites-grid,
+    .addresses-container {
+      grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .btn-gold,
+    .btn-outline {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Tab switching
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabSections = document.querySelectorAll('.profile-section');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const tabName = this.dataset.tab;
+        
+        // Remove active class from all buttons and sections
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabSections.forEach(s => s.classList.remove('active'));
+        
+        // Add active class to clicked button and corresponding section
+        this.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+      });
+    });
+
+    // Avatar upload
+    const avatarUpload = document.getElementById('avatar-upload');
+    if (avatarUpload) {
+      avatarUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            document.getElementById('profile-avatar').src = event.target.result;
+            uploadAvatar(file);
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    // Form submissions
+    const profileForm = document.getElementById('profile-form');
+    if (profileForm) {
+      profileForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm(this, 'profile');
+      });
+    }
+
+    const passwordForm = document.getElementById('password-form');
+    if (passwordForm) {
+      passwordForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (validatePasswordForm()) {
+          submitForm(this, 'password');
+        }
+      });
+    }
+
+    const preferencesForm = document.getElementById('preferences-form');
+    if (preferencesForm) {
+      preferencesForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm(this, 'preferences');
+      });
+    }
+  });
+
+  function resetProfileForm() {
+    document.getElementById('profile-form').reset();
+  }
+
+  function validatePasswordForm() {
+    const newPassword = document.getElementById('new_password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+
+    if (newPassword !== confirmPassword) {
+      alert('Les mots de passe ne correspondent pas.');
+      return false;
+    }
+
+    if (newPassword.length < 8) {
+      alert('Le mot de passe doit contenir au moins 8 caractères.');
+      return false;
+    }
+
+    return true;
+  }
+
+  function submitForm(form, type) {
+    const formData = new FormData(form);
+    fetch(form.action, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        alert('Modifications enregistrées avec succès.');
+      } else {
+        alert('Erreur: ' + (data.message || 'Une erreur s\'est produite'));
+      }
+    })
+    .catch(error => console.error('Error:', error));
+  }
+
+  function uploadAvatar(file) {
+    const formData = new FormData();
+    formData.append('avatar', file);
+    
+    fetch('{{ url_for("profile_avatar") }}', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (!data.success) {
+        alert('Erreur lors du téléchargement de la photo.');
+      }
+    })
+    .catch(error => console.error('Error:', error));
+  }
+
+  function showAddAddressForm() {
+    document.getElementById('add-address-form').style.display = 'block';
+  }
+
+  function hideAddAddressForm() {
+    document.getElementById('add-address-form').style.display = 'none';
+  }
+
+  function editAddress(addressId) {
+    alert('Modification non implémentée');
+  }
+</script>
+{% endblock %}

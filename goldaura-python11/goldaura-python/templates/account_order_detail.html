@@ -1,0 +1,57 @@
+{% extends "account_base.html" %}
+{% block title %}Commande #{{ order['id'] }} — GOLD Aura{% endblock %}
+{% block account_content %}
+<section class="container section">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1>Commande #{{ order['id'] }}</h1>
+      <p class="text-muted">État actuel : {{ order['status'] }}</p>
+    </div>
+    <div>
+      <a href="{{ url_for('account_orders') }}" class="btn btn-outline">Retour aux commandes</a>
+      <a href="{{ url_for('account_order_tracking', oid=order['id']) }}" class="btn btn-outline">Voir le suivi</a>
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card p-4">
+        <h2 class="h5">Articles</h2>
+        <ul class="list-group list-group-flush">
+          {% for item in items %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ item['product_name'] }} × {{ item['quantity'] }}</span>
+            <span>{{ (item['unit_price_eur'] * item['quantity'])|MAD }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card p-4">
+        <h2 class="h5">Résumé</h2>
+        <p><strong>Montant total :</strong> {{ order['total_eur']|MAD }}</p>
+        <p><strong>Méthode de paiement :</strong> {{ order['payment_method'] }}</p>
+        <p><strong>Statut de paiement :</strong>
+          {% if (order['payment_status'] or 'pending') == 'cod_awaiting' %}
+            Cash on Delivery (Awaiting Payment)
+          {% else %}
+            {{ order['payment_status'] or 'pending' }}
+          {% endif %}
+        </p>
+        <p><strong>Suivi :</strong> {{ order['tracking_number'] or '—' }}</p>
+        <p><strong>Livraison estimée :</strong> {{ order['estimated_delivery'] or '—' }}</p>
+      </div>
+    </div>
+  </div>
+  {% if history %}
+  <div class="card p-4 mt-4">
+    <h2 class="h5">Historique</h2>
+    <ul class="timeline list-unstyled mt-3">
+      {% for event in history %}
+      <li class="mb-3"><strong>{{ event['changed_at'] }}</strong> — {{ event['status'] }} / {% if event['payment_status'] == 'cod_awaiting' %}Cash on Delivery (Awaiting Payment){% else %}{{ event['payment_status'] or 'pending' }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

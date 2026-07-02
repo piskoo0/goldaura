@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}Panier — GOLD Aura{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="page-hero">
+    <span class="eyebrow">Conciergerie</span>
+    <h1>Mon panier</h1>
+    <p>Préparez votre sélection avec la même élégance que nos pièces.</p>
+  </div>
+  {% if not items %}
+    <div class="empty-cart">
+      <div class="empty-cart__illustration">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+      <h2>Votre panier est vide.</h2>
+      <p>Retournez à la boutique et découvrez de nouvelles pièces élégantes.</p>
+      <a href="{{ url_for('boutique') }}" class="btn btn-gold">Continuer mes achats</a>
+    </div>
+  {% else %}
+  <div class="page-card" id="cart-content">
+    <div class="cart-page-inner">
+      <div class="cart-layout">
+        <section class="cart-products">
+          <div class="cart-table-headings">
+            <span>Produit</span>
+            <span>Prix</span>
+            <span>Quantité</span>
+            <span>Sous-total</span>
+            <span></span>
+          </div>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th>Quantité</th>
+                <th>Sous-total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-items-body">
+            {% for it in items %}
+              <tr data-product-id="{{ it.product['id'] }}">
+                <td><img src="{{ product_image_url(it.product['image']) }}" alt="{{ it.product['name'] or 'Produit' }}" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'"></td>
+                <td>{{ it.product['name'] }}</td>
+                <td>{{ it.product['price_eur']|MAD }}</td>
+                <td class="quantity-cell">
+                  <input type="number" name="qty" class="cart-qty-input" data-product-id="{{ it.product['id'] }}" value="{{ it.qty }}" min="0" max="20">
+                </td>
+                <td class="subtotal-cell">{{ it.subtotal|MAD }}</td>
+                <td class="remove-cell">
+                  <button type="button" class="cart-remove-btn" data-product-id="{{ it.product['id'] }}" data-bs-toggle="tooltip" data-bs-placement="top" title="Supprimer du panier" aria-label="Supprimer du panier">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </section>
+        <aside class="cart-summary" aria-label="Résumé de la commande">
+          <div class="cart-summary__header">
+            <span>Résumé de la commande</span>
+            <p>Livraison calculée à la caisse</p>
+          </div>
+          <div class="cart-summary__row">
+            <span>Sous-total</span>
+            <strong id="cart-subtotal">{{ total|MAD }}</strong>
+          </div>
+          <div class="cart-summary__row">
+            <span>Livraison</span>
+            <strong>Calculée au checkout</strong>
+          </div>
+          <div class="cart-summary__row cart-summary__total">
+            <span>Total</span>
+            <strong id="cart-grand">{{ total|MAD }}</strong>
+          </div>
+          <a href="{{ url_for('checkout') }}" class="btn btn-gold cart-summary__button" id="checkout-button">Passer commande</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const cartBody = document.getElementById('cart-items-body');
+    const checkoutButton = document.getElementById('checkout-button');
+    const subtotalElement = document.getElementById('cart-subtotal');
+    const grandElement = document.getElementById('cart-grand');
+    const cartBadge = document.querySelector('.header-cart .badge');
+    const cartContent = document.getElementById('cart-content');
+
+    const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+      new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+
+    function formatMAD(value) {
+      return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'MAD', minimumFractionDigits: 2 }).format(value);
+    }
+
+    function updateCartSummary(data) {
+      if (!data) return;
+      subtotalElement.textContent = formatMAD(data.subtotal);
+      // cart page shows subtotal as total (shipping displayed at checkout only)
+      grandElement.textContent = formatMAD(data.subtotal);
+      if (cartBadge) cartBadge.textContent = data.cart_count;
+      if (checkoutButton) {
+        checkoutButton.classList.toggle('disabled', data.cart_count === 0);
+        checkoutButton.setAttribute('aria-disabled', data.cart_count === 0 ? 'true' : 'false');
+        if (data.cart_count === 0) {
+          checkoutButton.removeAttribute('href');
+        }
+      }
+    }
+
+    function showEmptyCart() {
+      if (cartContent) {
+        cartContent.remove();
+      }
+      const section = document.querySelector('.container.section');
+      if (!section) return;
+      if (section.querySelector('.empty-cart')) return;
+      const emptyNode = document.createElement('div');
+      emptyNode.className = 'empty-cart';
+      emptyNode.innerHTML = `
+        <div class="empty-cart__illustration">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <h2>Votre panier est vide.</h2>
+        <p>Retournez à la boutique et découvrez de nouvelles pièces élégantes.</p>
+        <a href="{{ url_for('boutique') }}" class="btn btn-gold">Continuer mes achats</a>
+      `;
+      section.appendChild(emptyNode);
+    }
+
+    cartBody?.addEventListener('click', function (event) {
+      const button = event.target.closest('.cart-remove-btn');
+      if (!button) return;
+      const productId = button.dataset.productId;
+      if (!productId) return;
+      const confirmed = window.confirm('Voulez-vous vraiment supprimer ce produit du panier ?');
+      if (!confirmed) return;
+
+      const row = button.closest('tr');
+      row?.classList.add('cart-row-fade-out');
+
+      fetch(`/cart/remove/${productId}`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data?.success) {
+            if (row) {
+              row.addEventListener('transitionend', function () {
+                row.remove();
+                if (!cartBody.querySelector('tr')) {
+                  showEmptyCart();
+                }
+              });
+            }
+            updateCartSummary(data);
+            if (data.cart_count === 0) {
+              showEmptyCart();
+            }
+          }
+        })
+        .catch((error) => {
+          console.error('Impossible de supprimer le produit du panier', error);
+          if (row) row.classList.remove('cart-row-fade-out');
+        });
+    });
+
+    // Handle quantity changes via AJAX
+    cartBody?.addEventListener('change', function (event) {
+      const input = event.target.closest('.cart-qty-input');
+      if (!input) return;
+      const pid = input.dataset.productId;
+      let qty = parseInt(input.value || 0) || 0;
+      // send update
+      fetch(`/cart/update/${pid}`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({ qty: qty }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data) return;
+          if (data.success === false) return;
+          // update row subtotal
+          const row = cartBody.querySelector(`tr[data-product-id="${pid}"]`);
+          if (row) {
+            const subCell = row.querySelector('.subtotal-cell');
+            if (subCell && typeof data.item_subtotal !== 'undefined') {
+              subCell.textContent = formatMAD(data.item_subtotal);
+            }
+            if (qty === 0) {
+              row.remove();
+              if (!cartBody.querySelector('tr')) showEmptyCart();
+            }
+          }
+          updateCartSummary(data);
+          if (data.cart_count === 0) showEmptyCart();
+        })
+        .catch((err) => {
+          console.error('Erreur mise à jour quantité', err);
+        });
+    });
+  });
+</script>
+{% endblock %}
+{% endblock %}

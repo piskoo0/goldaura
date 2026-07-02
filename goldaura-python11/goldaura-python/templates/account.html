@@ -1,0 +1,24 @@
+{% extends "account_base.html" %}
+{% block title %}Mon compte — GOLD Aura{% endblock %}
+{% block account_content %}
+<section class="container section">
+  <h1>Bonjour, {{ user['full_name'] or user['email'] }}</h1>
+  <p class="text-muted">Gérez votre espace client, vos commandes et votre suivi en toute simplicité.</p>
+  <div class="row g-3 mt-3">
+    <div class="col-md-6">
+      <div class="card p-4 h-100">
+        <h2 class="h5">Mes commandes</h2>
+        <p>{{ orders|length }} commande{% if orders|length != 1 %}s{% endif %} enregistrée{% if orders|length != 1 %}s{% endif %}.</p>
+        <a href="{{ url_for('account_orders') }}" class="btn btn-outline">Voir mes commandes</a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-4 h-100">
+        <h2 class="h5">Favoris</h2>
+        <p>Retrouvez vos produits préférés à tout moment.</p>
+        <a href="{{ url_for('favorites') }}" class="btn btn-outline">Voir mes favoris</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

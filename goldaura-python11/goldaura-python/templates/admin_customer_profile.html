@@ -1,0 +1,305 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Profil Client — GOLD Aura{% endblock %}
+{% block page_title %}Profil Client{% endblock %}
+{% block sidebar_active %}users{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+    <!-- Header with back button -->
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Administration</span>
+        <h1>Profil Client</h1>
+        <p class="note">Informations complètes du client et historique des commandes.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="{{ url_for('admin_users') }}" class="btn btn-outline">← Retour aux clients</a>
+      </div>
+    </div>
+
+    <!-- Customer Info Section -->
+    <div class="user-detail-card">
+      <div class="user-detail-header">
+        <h2>Informations du Client</h2>
+        <span class="user-badge {{ 'active' if customer['is_active'] else 'disabled' }}">
+          {{ 'Actif' if customer['is_active'] else 'Désactivé' }}
+        </span>
+      </div>
+
+      <div class="customer-info-grid">
+        <div class="info-group">
+          <label>ID Client</label>
+          <p>{{ customer['id'] }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Nom complet</label>
+          <p>{{ customer['full_name'] or '-' }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Nom d'utilisateur</label>
+          <p>{{ customer['username'] or '-' }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Email</label>
+          <p>
+            <a href="mailto:{{ customer['email'] }}">{{ customer['email'] }}</a>
+          </p>
+        </div>
+
+        <div class="info-group">
+          <label>Téléphone</label>
+          <p>{{ customer['phone']|format_phone or '-' }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Date d'inscription</label>
+          <p>{{ customer['created_at'] or '-' }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Dernier accès</label>
+          <p>{{ customer['last_login'] or 'Jamais' }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Total de commandes</label>
+          <p class="stat-highlight">{{ total_orders }}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Montant total dépensé</label>
+          <p class="stat-highlight">{{ (total_spent / 100)|round(2) }} DH</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order History Section -->
+    <div class="user-detail-card">
+      <div class="user-detail-header">
+        <h2>Historique des Commandes</h2>
+        <span class="order-badge">{{ orders|length }} commande{{ 's' if orders|length != 1 else '' }}</span>
+      </div>
+
+      {% if orders %}
+        <div class="table-responsive">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Numéro</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Frais de livraison</th>
+                <th>Paiement</th>
+                <th>Statut de paiement</th>
+                <th>Statut de commande</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+              <tr>
+                <td>#{{ order['id'] }}</td>
+                <td>{{ order['created_at'] }}</td>
+                <td>{{ (order['total_eur'] / 100)|round(2) }} DH</td>
+                <td>{{ (order['shipping_fee_eur'] / 100)|round(2) }} DH</td>
+                <td>{{ order['payment_method'] or '-' }}</td>
+                <td>
+                  <span class="user-badge {{ 'success' if order['payment_status']|lower == 'paid' else 'warning' if order['payment_status']|lower == 'pending' else 'danger' }}">
+                    {{ order['payment_status'] }}
+                  </span>
+                </td>
+                <td>
+                  <span class="user-badge {{ 'success' if order['status']|lower == 'delivered' else 'warning' if order['status']|lower == 'pending' else 'info' }}">
+                    {{ order['status'] }}
+                  </span>
+                </td>
+                <td>
+                  <a href="{{ url_for('admin_order_view', oid=order['id']) }}" class="btn btn-outline small" title="Voir la commande">
+                    <i class="bi bi-eye"></i> Voir
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="no-orders">
+          <p>Aucune commande enregistrée pour ce client.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .customer-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    padding: 24px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .info-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #999;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .info-group p {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+    word-break: break-word;
+  }
+
+  .info-group a {
+    color: #d4af37;
+    text-decoration: none;
+  }
+
+  .info-group a:hover {
+    text-decoration: underline;
+  }
+
+  .stat-highlight {
+    font-size: 18px;
+    font-weight: 600;
+    color: #d4af37;
+  }
+
+  .user-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .user-detail-header h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .order-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #e8e8e8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+  }
+
+  .no-orders {
+    padding: 40px 24px;
+    text-align: center;
+    color: #999;
+    background: #f9f9f9;
+    border-radius: 8px;
+  }
+
+  .user-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .user-badge.success {
+    background: #d4f1d4;
+    color: #2d6a2d;
+  }
+
+  .user-badge.warning {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  .user-badge.danger {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .user-badge.info {
+    background: #d1ecf1;
+    color: #0c5460;
+  }
+
+  .user-badge.active {
+    background: #d4f1d4;
+    color: #2d6a2d;
+  }
+
+  .user-badge.disabled {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .user-table thead {
+    background: #f0f0f0;
+  }
+
+  .user-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #d4af37;
+  }
+
+  .user-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .user-table tbody tr:hover {
+    background: #f9f9f9;
+  }
+
+  @media (max-width: 768px) {
+    .customer-info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .user-table {
+      font-size: 12px;
+    }
+
+    .user-table th,
+    .user-table td {
+      padding: 8px;
+    }
+  }
+</style>
+{% endblock %}

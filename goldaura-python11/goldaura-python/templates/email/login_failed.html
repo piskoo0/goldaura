@@ -1,0 +1,55 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Security Alert – Failed Login Attempt — GOLD Aura{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Security Alert</div>
+
+<p class="email-intro">
+    Hello {{ username }},
+</p>
+
+<p class="email-intro">
+    We detected an unsuccessful attempt to access your GOLD Aura account.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Failed Login Attempt Details</div>
+    <div class="info-row">
+        <span class="info-label">Time</span>
+        <span class="info-value">{{ attempt_time }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">IP Address</span>
+        <span class="info-value">{{ ip_address }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Browser</span>
+        <span class="info-value">{{ browser }}</span>
+    </div>
+    {% if location %}
+    <div class="info-row">
+        <span class="info-label">Location</span>
+        <span class="info-value">{{ location }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<p class="email-intro">
+    <strong>If this was you:</strong> No further action is required. This is likely just an incorrect password attempt.
+</p>
+
+<p class="email-intro">
+    <strong>If this wasn't you:</strong> We strongly recommend changing your password immediately to secure your account.
+</p>
+
+<div class="button-wrapper">
+    <a href="{{ review_security_url }}" class="cta-button">Review Account Security</a>
+</div>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    If you have any questions, please contact our support team at <a href="mailto:support@goldaura.ma">support@goldaura.ma</a>
+</p>
+{% endblock %}

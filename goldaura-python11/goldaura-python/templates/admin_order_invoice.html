@@ -1,0 +1,104 @@
+{% extends "admin_base.html" %}
+{% block title %}Facture commande #{{ order['id'] }} | GOLD Aura Admin{% endblock %}
+{% block page_title %}Facture #{{ order['id'] }}{% endblock %}
+{% block sidebar_active %}orders{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-panel">
+    <div class="invoice-page">
+      <div class="invoice-header">
+        <div class="invoice-info">
+          <span class="invoice-label">Facture</span>
+          <h1>Commande #{{ order['id'] }}</h1>
+          <p class="invoice-meta">Le {{ order['created_at'] }}</p>
+        </div>
+        <div class="invoice-actions">
+          <div class="invoice-branding">
+            <img src="{{ url_for('static', filename='img/logo-goldaura.png') }}" alt="GOLD Aura">
+          </div>
+          <div class="invoice-actions-buttons">
+            <a href="{{ url_for('admin_order_invoice_pdf', oid=order['id']) }}" class="btn btn-primary" id="downloadPdfBtn">Télécharger PDF</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="invoice-status-grid">
+        <div class="invoice-status-row">
+          <span class="invoice-field-label">Date de facturation</span>
+          <span class="invoice-field-value">{{ order['created_at'] }}</span>
+        </div>
+        <div class="invoice-status-row">
+          <span class="invoice-field-label">Méthode de paiement</span>
+          <span class="invoice-field-value">{{ order['payment_method'] or '—' }}</span>
+        </div>
+        <div class="invoice-status-row">
+          <span class="invoice-field-label">Statut du paiement</span>
+          <span class="invoice-field-value">{{ order['payment_status'] or '—' }}</span>
+        </div>
+        <div class="invoice-status-row">
+          <span class="invoice-field-label">Statut de commande</span>
+          <span class="invoice-field-value">{{ order['status'] or '—' }}</span>
+        </div>
+        <div class="invoice-status-row">
+          <span class="invoice-field-label">Numéro de suivi</span>
+          <span class="invoice-field-value">{{ order['tracking_number'] or '—' }}</span>
+        </div>
+      </section>
+
+      <section class="invoice-block invoice-billed-to">
+        <h2>Facturé à</h2>
+        <p>{{ order['full_name'] or order['user_full_name'] or 'Client invité' }}</p>
+        <p>{{ order['email'] or order['user_email'] or '—' }}</p>
+        <p>{{ order['phone']|format_phone or '—' }}</p>
+        <p>{{ order['address'] or '—' }}</p>
+        <p>{{ order['city'] or '—' }} {{ order['zip'] or order['postal_code'] or '' }}</p>
+        <p>{{ order['country'] or 'Maroc' }}</p>
+      </section>
+
+      <section class="invoice-block invoice-table-block">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th class="invoice-table-product">Produit</th>
+              <th class="invoice-table-qty text-center">Quantité</th>
+              <th class="invoice-table-unit text-right">Prix unitaire</th>
+              <th class="invoice-table-total text-right">Sous-total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+            <tr>
+              <td>{{ item['product_name'] }}</td>
+              <td class="text-center">{{ item['quantity'] }}</td>
+              <td class="text-right">{{ item['unit_price_eur']|MAD }}</td>
+              <td class="text-right">{{ (item['unit_price_eur'] * item['quantity'])|MAD }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="invoice-block invoice-summary">
+        <div class="invoice-summary-row">
+          <span>Sous-total</span>
+          <span>{{ (order['total_eur'] - order['shipping_fee_eur'])|MAD }}</span>
+        </div>
+        <div class="invoice-summary-row">
+          <span>Livraison</span>
+          <span>{{ order['shipping_fee_eur']|MAD }}</span>
+        </div>
+        <div class="invoice-summary-row">
+          <span>Taxe</span>
+          <span>{{ order['tax_eur']|default(0)|MAD }}</span>
+        </div>
+        <div class="invoice-summary-divider"></div>
+        <div class="invoice-summary-row invoice-summary-total">
+          <span>TOTAL À PAYER</span>
+          <span>{{ order['total_eur']|MAD }}</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

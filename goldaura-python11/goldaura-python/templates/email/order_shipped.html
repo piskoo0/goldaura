@@ -1,0 +1,63 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}Your Order #{{ order['id'] }} Has Been Shipped — GOLD Aura{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Your Order is on the Way!</div>
+
+<p class="email-intro">
+    Hello,
+</p>
+
+<p class="email-intro">
+    Great news! Your order <strong>#{{ order['id'] }}</strong> has been shipped and is on its way to you.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Shipment Information</div>
+    <div class="info-row">
+        <span class="info-label">Order Number</span>
+        <span class="info-value">#{{ order['id'] }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Tracking Number</span>
+        <span class="info-value">{{ tracking_number }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Shipped Date</span>
+        <span class="info-value">{{ ship_date }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Estimated Delivery</span>
+        <span class="info-value">{{ estimated_delivery|default('3-5 business days') }}</span>
+    </div>
+    {% if carrier %}
+    <div class="info-row">
+        <span class="info-label">Carrier</span>
+        <span class="info-value">{{ carrier }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<p class="email-intro">
+    Use your tracking number to monitor your shipment in real-time. Your package is carefully handled every step of the way to ensure it arrives in pristine condition.
+</p>
+
+<div class="button-wrapper">
+    <a href="{{ tracking_url }}" class="cta-button">Track Shipment</a>
+</div>
+
+<p class="email-intro">
+    <strong>Delivery Address:</strong>
+</p>
+
+<p class="email-intro" style="background: #f9f7f4; border-left: 3px solid #d4af37; padding: 12px; border-radius: 4px;">
+    {{ delivery_address|default('Address on file') }}
+</p>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    Any questions? Our concierge team is ready to help at <a href="mailto:support@goldaura.ma">support@goldaura.ma</a>
+</p>
+{% endblock %}

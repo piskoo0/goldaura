@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block email_title %}GOLD Aura{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f2ee;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        table { border-collapse: collapse; }
+        img { max-width: 100%; height: auto; display: block; }
+        
+        /* Container */
+        .email-wrapper {
+            width: 100%;
+            background: #f5f2ee;
+            padding: 20px 0;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Header with Logo */
+        .email-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f7f4 100%);
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid #ede9e1;
+        }
+        
+        .email-logo {
+            height: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .brand-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #d4af37;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        
+        .brand-tagline {
+            font-size: 12px;
+            color: #8b8b8b;
+            letter-spacing: 0.05em;
+        }
+        
+        .brand-website {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-top: 8px;
+        }
+        
+        /* Status Banner */
+        .status-banner {
+            padding: 16px 30px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .status-success { 
+            background: #f0fdf4; 
+            color: #166534;
+            border-bottom: 2px solid #22c55e;
+        }
+        
+        .status-warning { 
+            background: #fffbeb; 
+            color: #92400e;
+            border-bottom: 2px solid #facc15;
+        }
+        
+        .status-alert { 
+            background: #fef2f2; 
+            color: #991b1b;
+            border-bottom: 2px solid #ef4444;
+        }
+        
+        .status-info { 
+            background: #eff6ff; 
+            color: #0c4a6e;
+            border-bottom: 2px solid #3b82f6;
+        }
+        
+        /* Main Content */
+        .email-content {
+            padding: 40px 30px;
+        }
+        
+        .email-greeting {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        .email-intro {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        
+        /* Info Card */
+        .info-card {
+            background: #fafaf8;
+            border: 1px solid #ede9e1;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        
+        .info-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #8b8b8b;
+            width: 140px;
+            flex-shrink: 0;
+        }
+        
+        .info-value {
+            color: #1a1a1a;
+            flex: 1;
+        }
+        
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            color: #000 !important;
+            padding: 14px 32px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            margin: 24px 0;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+        }
+        
+        .button-wrapper {
+            text-align: center;
+            margin: 32px 0;
+        }
+        
+        /* Divider */
+        .divider {
+            border: none;
+            border-top: 1px solid #ede9e1;
+            margin: 24px 0;
+        }
+        
+        /* Footer */
+        .email-footer {
+            background: #1a1a1a;
+            padding: 40px 30px;
+            text-align: center;
+            color: #999;
+        }
+        
+        .footer-logo-area {
+            margin-bottom: 24px;
+        }
+        
+        .footer-brand-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 4px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .footer-brand-tagline {
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact {
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .footer-contact a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+        
+        .footer-contact a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            margin: 20px 0;
+        }
+        
+        .social-link {
+            display: inline-block;
+            margin: 0 8px;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .footer-legal {
+            font-size: 11px;
+            color: #666;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container { border-radius: 8px; }
+            .email-header { padding: 30px 20px; }
+            .email-content { padding: 30px 20px; }
+            .email-footer { padding: 30px 20px; }
+            .info-row { flex-wrap: wrap; }
+            .info-label { width: 100%; margin-bottom: 4px; }
+            .info-value { width: 100%; }
+            .email-greeting { font-size: 16px; }
+            .email-intro { font-size: 13px; }
+            .cta-button { display: block; text-align: center; }
+        }
+        
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-gold { color: #d4af37; }
+        .mt-32 { margin-top: 32px; }
+        .mb-24 { margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Header -->
+            <div class="email-header">
+                <img src="cid:logo" alt="GOLD Aura" class="email-logo">
+                <div class="brand-name">GOLD Aura</div>
+                <div class="brand-tagline">Luxury Leather Goods</div>
+                <div class="brand-website">www.goldaura.ma</div>
+            </div>
+            
+            <!-- Status Banner (if needed) -->
+            {% if status_banner %}
+            <div class="status-banner status-{{ status_banner }}">
+                {% if status_banner == 'success' %}✓ SUCCESS
+                {% elif status_banner == 'warning' %}⚠ WARNING
+                {% elif status_banner == 'alert' %}🔒 SECURITY ALERT
+                {% elif status_banner == 'info' %}ℹ INFORMATION
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <!-- Main Content -->
+            <div class="email-content">
+                {% block email_content %}{% endblock %}
+            </div>
+            
+            <!-- Footer -->
+            <div class="email-footer">
+                <div class="footer-logo-area">
+                    <div class="footer-brand-name">GOLD Aura</div>
+                    <div class="footer-brand-tagline">Luxury Leather Goods</div>
+                </div>
+                
+                <div class="footer-contact">
+                    <div><a href="mailto:support@goldaura.ma">support@goldaura.ma</a></div>
+                    <div>+212 6 XX XX XX XX</div>
+                    <div><a href="https://www.goldaura.ma">www.goldaura.ma</a></div>
+                </div>
+                
+                <div class="footer-social">
+                    <a href="https://instagram.com/goldaura" class="social-link">Instagram</a>
+                </div>
+                
+                <div class="footer-legal">
+                    You received this email because you have an account with GOLD Aura.<br>
+                    © GOLD Aura. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

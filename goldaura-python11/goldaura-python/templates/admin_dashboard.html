@@ -1,0 +1,902 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}Dashboard â€” GOLD Aura{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block sidebar_active %}dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h1 class="header-greeting">Bonjour, <strong>{{ current_admin['username'] or current_admin['full_name'] or 'Admin' }}</strong> ðŸ‘‹</h1>
+      <p class="header-subtitle">Tableau de bord</p>
+    </div>
+    
+    <div class="header-right">
+      <div class="header-meta">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">{{ now.strftime('%d %b %Y') }}</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">DerniÃ¨re sync</span>
+          <span class="meta-value">Ã€ l'instant</span>
+        </div>
+      </div>
+      <button class="btn-refresh" title="Actualiser les donnÃ©es">â†»</button>
+    </div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="dashboard-search">
+    <input type="search" placeholder="Rechercher produits, commandes, clients..." aria-label="Recherche globale" class="search-input">
+    <span class="search-icon">ðŸ”</span>
+  </div>
+
+  <!-- STATS GRID - 4 columns -->
+  <div class="stats-grid">
+    <div class="stat-card stat-card--revenue">
+      <div class="stat-icon">ðŸ’°</div>
+      <div class="stat-content">
+        <p class="stat-label">Chiffre d'affaires</p>
+        <p class="stat-value">{{ total_revenue|MAD }}</p>
+        <p class="stat-change positive">+12% vs pÃ©riode prÃ©cÃ©dente</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--orders">
+      <div class="stat-icon">ðŸ“¦</div>
+      <div class="stat-content">
+        <p class="stat-label">Commandes</p>
+        <p class="stat-value">{{ total_orders }}</p>
+        <p class="stat-change positive">+8% this period</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--customers">
+      <div class="stat-icon">ðŸ‘¥</div>
+      <div class="stat-content">
+        <p class="stat-label">Clients</p>
+        <p class="stat-value">{{ total_customers }}</p>
+        <p class="stat-change positive">+5 nouveaux</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--products">
+      <div class="stat-icon">ðŸ›</div>
+      <div class="stat-content">
+        <p class="stat-label">Produits</p>
+        <p class="stat-value">{{ total_products }}</p>
+        <p class="stat-change neutral">{{ low_stock_products|length }} en alerte</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--categories">
+      <div class="stat-icon">ðŸ“‚</div>
+      <div class="stat-content">
+        <p class="stat-label">CatÃ©gories</p>
+        <p class="stat-value">{{ total_categories }}</p>
+        <p class="stat-change neutral">Bien organisÃ©</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--shipping">
+      <div class="stat-icon">ðŸšš</div>
+      <div class="stat-content">
+        <p class="stat-label">Livraisons</p>
+        <p class="stat-value">{{ delivered_orders }}</p>
+        <p class="stat-change positive">{{ pending_orders }} en attente</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--stock">
+      <div class="stat-icon">âš </div>
+      <div class="stat-content">
+        <p class="stat-label">Stock faible</p>
+        <p class="stat-value">{{ low_stock_products|length }}</p>
+        <p class="stat-change negative">Ã€ rÃ©approvisionner</p>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--favorites">
+      <div class="stat-icon">â­</div>
+      <div class="stat-content">
+        <p class="stat-label">Favoris</p>
+        <p class="stat-value">{{ total_favorites }}</p>
+        <p class="stat-change neutral">Produits aimÃ©s</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID: 2 columns - Charts -->
+  <div class="dashboard-grid-2">
+    <!-- Revenue Chart -->
+    <section class="card card-lg">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Chiffre d'affaires</h2>
+          <p class="card-subtitle">Ã‰volution quotidienne</p>
+        </div>
+        <div class="card-controls">
+          <button class="btn-period {% if period == 'today' %}active{% endif %}" data-period="today">Aujourd'hui</button>
+          <button class="btn-period {% if period == '7d' %}active{% endif %}" data-period="7d">7 jours</button>
+          <button class="btn-period {% if period == '30d' %}active{% endif %}" data-period="30d">30 jours</button>
+          <button class="btn-period {% if period == '12m' %}active{% endif %}" data-period="12m">12 mois</button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-bars">
+          {% for item in revenue_series %}
+          <div class="chart-bar-wrapper">
+            <div class="chart-bar" style="height: {{ ([8, 20 + (item.value / (total_revenue or 1)) * 140]|max) }}px;"></div>
+            <span class="chart-label">{{ item.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders Chart -->
+    <section class="card card-lg">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Commandes</h2>
+          <p class="card-subtitle">Volume par jour</p>
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-bars chart-bars--accent">
+          {% for item in order_series %}
+          <div class="chart-bar-wrapper">
+            <div class="chart-bar" style="height: {{ (10 + (item.value * 4)) }}px;"></div>
+            <span class="chart-label">{{ item.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN GRID: 3 columns - Tables and Lists -->
+  <div class="dashboard-grid-3">
+    <!-- Recent Orders -->
+    <section class="card card-full">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">DerniÃ¨res commandes</h2>
+          <p class="card-subtitle">5 derniÃ¨res transactions</p>
+        </div>
+        <a href="{{ url_for('history') }}" class="btn-link">Voir tout â†’</a>
+      </div>
+      {% if recent_orders %}
+      <div class="table-compact">
+        <div class="table-header">
+          <div class="col-order">Commande</div>
+          <div class="col-client">Client</div>
+          <div class="col-amount">Montant</div>
+          <div class="col-status">Statut</div>
+          <div class="col-date">Date</div>
+        </div>
+        <div class="table-body">
+          {% for order in recent_orders[:5] %}
+          <div class="table-row">
+            <div class="col-order"><strong>#{{ order['id'] }}</strong></div>
+            <div class="col-client">{{ order['user_username'] or order['full_name'] or 'InvitÃ©' }}</div>
+            <div class="col-amount">{{ order['total_eur']|MAD }}</div>
+            <div class="col-status"><span class="badge badge-{{ order['status']|lower|replace(' ', '-') }}">{{ order['status'] }}</span></div>
+            <div class="col-date">{{ order['created_at'][:10] }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <p class="empty-state">Aucune commande pour le moment.</p>
+      {% endif %}
+    </section>
+
+    <!-- Top Products -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Produits populaires</h2>
+        <p class="card-subtitle">Top 5 ventes</p>
+      </div>
+      {% if top_products %}
+      <div class="list-stack">
+        {% for product in top_products %}
+        <div class="list-item">
+          <div class="item-badge">{{ loop.index }}</div>
+          <div class="item-info">
+            <strong>{{ product['name'] }}</strong>
+            <p>{{ product['units_sold'] }} unitÃ©s â€¢ {{ product['revenue']|MAD }}</p>
+          </div>
+          <div class="item-meta">ðŸ“ˆ</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty-state">Aucun produit vendu encore.</p>
+      {% endif %}
+    </section>
+
+    <!-- Low Stock Products -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Stock faible</h2>
+        <p class="card-subtitle">Ã€ rÃ©approvisionner</p>
+      </div>
+      {% if low_stock_products %}
+      <div class="list-stack">
+        {% for product in low_stock_products[:5] %}
+        <div class="list-item">
+          <div class="item-badge warning">âš </div>
+          <div class="item-info">
+            <strong>{{ product['name'] }}</strong>
+            <p>{{ product['stock'] }} unitÃ©(s) restante(s)</p>
+          </div>
+          <div class="item-meta">{{ product['stock'] }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty-state">Tous les produits bien approvisionnÃ©s.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- SECONDARY GRID: 2 columns -->
+  <div class="dashboard-grid-2">
+    <!-- Activity Feed -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">ActivitÃ© rÃ©cente</h2>
+        <p class="card-subtitle">Derniers changements</p>
+      </div>
+      <div class="activity-feed">
+        <div class="activity-item">
+          <div class="activity-dot">âœ”</div>
+          <div class="activity-text">
+            <strong>Nouvelle commande</strong>
+            <p>Commande #1245 reÃ§ue de Pierre L.</p>
+            <span>Il y a 2 minutes</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot">âœŽ</div>
+          <div class="activity-text">
+            <strong>Produit modifiÃ©</strong>
+            <p>"Sac Signature" prix mis Ã  jour</p>
+            <span>Il y a 15 minutes</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot">ðŸ“¦</div>
+          <div class="activity-text">
+            <strong>Livraison confirmÃ©e</strong>
+            <p>Commande #1244 livrÃ©e</p>
+            <span>Il y a 1 heure</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot">ðŸ‘¥</div>
+          <div class="activity-text">
+            <strong>Nouveau client</strong>
+            <p>Sarah M. inscrite</p>
+            <span>Il y a 3 heures</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Actions rapides</h2>
+        <p class="card-subtitle">AccÃ¨s directs</p>
+      </div>
+      <div class="action-buttons">
+        <a href="{{ url_for('admin_product_add') }}" class="action-btn">âž• Produit</a>
+        <a href="{{ url_for('admin_categories') }}" class="action-btn">âž• CatÃ©gorie</a>
+        <a href="{{ url_for('history') }}" class="action-btn">ðŸ“‹ Commandes</a>
+        <a href="{{ url_for('admin_shipping') }}" class="action-btn">ðŸšš Livraison</a>
+        {% if is_ceo(user) %}
+        <a href="{{ url_for('admin_users') }}" class="action-btn">ðŸ‘¥ Utilisateurs</a>
+        <a href="{{ url_for('admin_settings') }}" class="action-btn">âš™ ParamÃ¨tres</a>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: #faf7f1;
+    min-height: 100vh;
+  }
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .header-left {
+    flex: 1;
+  }
+
+  .header-greeting {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+    color: var(--text-primary);
+  }
+
+  .header-greeting strong {
+    color: #C9A227;
+  }
+
+  .header-subtitle {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .meta-label {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 500;
+  }
+
+  .meta-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .meta-divider {
+    width: 1px;
+    height: 24px;
+    background: #eee;
+  }
+
+  .btn-refresh {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-refresh:hover {
+    background: #f5f5f5;
+    border-color: #ddd;
+  }
+
+  .dashboard-search {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 2.5rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #C9A227;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.1);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 1400px) {
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 992px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    transition: all 0.25s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    border-color: #C9A227;
+  }
+
+  .stat-icon {
+    font-size: 1.75rem;
+    min-width: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stat-content {
+    flex: 1;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: #999;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0.25rem 0;
+    color: var(--text-primary);
+  }
+
+  .stat-change {
+    font-size: 0.8rem;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .stat-change.positive {
+    color: #10b981;
+  }
+
+  .stat-change.neutral {
+    color: #999;
+  }
+
+  .stat-change.negative {
+    color: #ef4444;
+  }
+
+  .dashboard-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1200px) {
+    .dashboard-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dashboard-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1200px) {
+    .dashboard-grid-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-lg {
+    grid-column: span 1;
+  }
+
+  .card-full {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 768px) {
+    .card-full {
+      grid-column: span 1;
+    }
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .card-subtitle {
+    font-size: 0.825rem;
+    color: #999;
+    margin: 0.25rem 0 0;
+  }
+
+  .card-controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn-period {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: #f9f9f9;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-period:hover {
+    border-color: #C9A227;
+    color: #C9A227;
+  }
+
+  .btn-period.active {
+    background: #C9A227;
+    color: #fff;
+    border-color: #C9A227;
+  }
+
+  .btn-link {
+    color: #C9A227;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-link:hover {
+    color: #A87D1F;
+  }
+
+  .chart-container {
+    height: 240px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    width: 100%;
+    height: 100%;
+  }
+
+  .chart-bar-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .chart-bar {
+    width: 100%;
+    background: linear-gradient(180deg, #C9A227 0%, #A87D1F 100%);
+    border-radius: 4px 4px 0 0;
+    min-height: 8px;
+    transition: all 0.25s ease;
+  }
+
+  .chart-bars--accent .chart-bar {
+    background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+  }
+
+  .chart-label {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 500;
+  }
+
+  .table-compact {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr 1fr 1fr;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #999;
+  }
+
+  .table-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr 1fr 1fr;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid #f5f5f5;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+
+  .table-row:hover {
+    background: #fafafa;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .badge-pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .badge-delivered {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  .badge-processing {
+    background: #bfdbfe;
+    color: #1e3a8a;
+  }
+
+  .list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .list-item:hover {
+    background: #f0f0f0;
+  }
+
+  .item-badge {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #C9A227;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .item-badge.warning {
+    background: #ef4444;
+    font-size: 1rem;
+  }
+
+  .item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-info strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .item-info p {
+    font-size: 0.825rem;
+    color: #999;
+    margin: 0;
+  }
+
+  .item-meta {
+    font-weight: 600;
+    color: #C9A227;
+  }
+
+  .activity-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+
+  .activity-dot {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .activity-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .activity-text p {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0.25rem 0;
+  }
+
+  .activity-text span {
+    font-size: 0.75rem;
+    color: #999;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .action-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 0.875rem 1rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #f9f9f9;
+    color: var(--text-primary);
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .action-btn:hover {
+    background: #fff;
+    border-color: #C9A227;
+    color: #C9A227;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #999;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .header-right {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .table-header,
+    .table-row {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .col-date {
+      display: none;
+    }
+  }
+</style>
+{% endblock %}
+

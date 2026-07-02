@@ -1,0 +1,497 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}Hero | GOLD Aura Admin{% endblock %}
+{% block page_title %}Hero d'accueil{% endblock %}
+{% block sidebar_active %}home_hero{% endblock %}
+{% block extra_head %}
+<style>
+  .hero-editor-shell {
+    display: grid;
+    grid-template-columns: minmax(320px, 1.25fr) minmax(320px, 0.85fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .hero-editor-panel,
+  .hero-preview-panel {
+    background: #121212;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.35);
+    padding: 1.75rem;
+  }
+  .hero-editor-panel h2,
+  .hero-preview-panel h2 {
+    margin: 0 0 1rem;
+    color: #f5f3ef;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-section-card {
+    background: #181818;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 24px;
+    padding: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero-section-card:last-child {
+    margin-bottom: 0;
+  }
+  .hero-section-card .section-title {
+    display: block;
+    margin-bottom: 1rem;
+    color: #f0e8d3;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .hero-field {
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+  .hero-field label {
+    color: #c8b985;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .hero-field input[type="text"],
+  .hero-field input[type="url"],
+  .hero-field input[type="number"],
+  .hero-field select,
+  .hero-field textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #0f0f0f;
+    color: #f7f4ef;
+    font-size: 0.95rem;
+  }
+  .hero-field textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .hero-field input[type="color"] {
+    width: 4.5rem;
+    height: 3rem;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .hero-field input[type="range"] {
+    width: 100%;
+    accent-color: #c9a84c;
+  }
+  .hero-field .range-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: #bbb4a5;
+  }
+  .hero-preview-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hero-preview-card {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    min-height: 520px;
+    background: linear-gradient(180deg, rgba(24,24,24,0.95) 0%, rgba(10,10,10,0.98) 100%);
+  }
+  .hero-preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .hero-preview-top .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(201,168,76,0.18);
+    color: #f8e8c0;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .hero-visual {
+    position: relative;
+    min-height: 420px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.82));
+    pointer-events: none;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    pointer-events: none;
+    transition: background 0.25s ease;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 90%);
+    max-width: 760px;
+    text-align: center;
+    color: var(--hero-text-color, #ffffff);
+    display: grid;
+    gap: 1rem;
+  }
+  .hero-copy[data-position="left"] { text-align: left; justify-items: start; }
+  .hero-copy[data-position="right"] { text-align: right; justify-items: end; }
+  .hero-copy[data-position="center"] { text-align: center; justify-items: center; }
+  .hero-copy .eyebrow {
+    color: #f8e3b0;
+    letter-spacing: 0.26em;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+  .hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 4vw, 4.6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    text-transform: var(--hero-transform, none);
+  }
+  .hero-copy .hero-highlight {
+    color: var(--hero-highlight-color, #c9a84c);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-copy p {
+    margin: 0;
+    max-width: 720px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--hero-text-color, #ece7dc);
+  }
+  .hero-copy .hero-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--hero-button-color, #c9a84c);
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .hero-copy .hero-action:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+  .hero-editor-notice {
+    color: #d0c29c;
+    font-size: 0.92rem;
+    display: block;
+    margin-top: -0.5rem;
+  }
+  .editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+  }
+  .btn.btn-gold {
+    background: #c9a84c;
+    color: var(--text-primary);
+    border: 1px solid rgba(201,168,76,0.9);
+    box-shadow: 0 18px 30px rgba(201,168,76,0.15);
+  }
+  .btn.btn-gold:hover {
+    background: #d4b46d;
+  }
+  .btn.btn-ghost {
+    color: #e3dfd4;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn.btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  @media (max-width: 1120px) {
+    .hero-editor-shell { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero-editor-panel, .hero-preview-panel { padding: 1.25rem; }
+    .hero-copy h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="hero-editor-shell">
+    <div class="hero-editor-panel">
+      <div class="hero-preview-top" style="margin-bottom:1.5rem;">
+        <div>
+          <span class="eyebrow">Administration Hero</span>
+          <h1 style="margin:0; color:#f4eedf;">Modifier le Hero d'accueil</h1>
+          <p class="hero-editor-notice">Organisation claire, sections logiques et aperÃ§u dynamique en direct.</p>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-gold" type="submit" form="hero-form">Enregistrer</button>
+          <button class="btn btn-ghost" type="submit" form="hero-form" name="action" value="reset_hero_defaults">RÃ©initialiser</button>
+        </div>
+      </div>
+
+      <form id="hero-form" method="post" enctype="multipart/form-data" action="{{ url_for('admin_home_hero') }}">
+        <div class="hero-section-card">
+          <span class="section-title">Contenu textuel</span>
+          <div class="hero-field">
+            <label for="eyebrow">Ã‰tiquette supÃ©rieure</label>
+            <input id="eyebrow" name="eyebrow" type="text" value="{{ hero.eyebrow }}" placeholder="Collection 2026" />
+          </div>
+          <div class="hero-field">
+            <label for="headline">Titre principal</label>
+            <input id="headline" name="headline" type="text" value="{{ hero.headline }}" required />
+          </div>
+          <div class="hero-field">
+            <label for="highlight">Texte en Ã©vidence</label>
+            <input id="highlight" name="highlight" type="text" value="{{ hero.highlight }}" />
+          </div>
+          <div class="hero-field">
+            <label for="subheadline">Sous-titre</label>
+            <textarea id="subheadline" name="subheadline" rows="4" placeholder="Phrase d'accroche...">{{ hero.subheadline }}</textarea>
+          </div>
+        </div>
+
+        <div class="hero-section-card">
+          <span class="section-title">MÃ©dia de fond</span>
+          <div class="hero-field">
+            <label for="media_url">URL image, vidÃ©o ou lien YouTube</label>
+            <input id="media_url" name="media_url" type="text" value="{{ hero.background_video_url or hero.background_url or '' }}" placeholder="URL image, vidÃ©o ou lien YouTube..." />
+          </div>
+          <div class="hero-field hero-upload-field">
+            <label for="media_file_video">Uploader une vidÃ©o MP4</label>
+            <div class="upload-button-row">
+              <button type="button" id="uploadVideoButton" class="btn btn-secondary">Uploader une vidÃ©o</button>
+            </div>
+            <input id="media_file_video" name="media_file_video" type="file" accept="video/mp4" style="display:none;" />
+          </div>
+          <p class="hero-editor-notice">La vidÃ©o uploadÃ©e remplace l'image de fond et joue en autoplay, muet, en boucle, plein Ã©cran.</p>
+        </div>
+
+        <div class="hero-section-card">
+          <span class="section-title">Apparence</span>
+          <div class="hero-field">
+            <label for="text_position">Position du texte</label>
+            <select id="text_position" name="text_position">
+              <option value="left" {% if hero.text_position == 'left' %}selected{% endif %}>Gauche</option>
+              <option value="center" {% if hero.text_position == 'center' %}selected{% endif %}>Centre</option>
+              <option value="right" {% if hero.text_position == 'right' %}selected{% endif %}>Droite</option>
+            </select>
+          </div>
+          <div class="hero-field">
+            <div class="range-label"><span>OpacitÃ© du masque</span><span id="opacityValue">{{ hero.overlay_opacity or 30 }}%</span></div>
+            <input id="overlay_opacity" name="overlay_opacity" type="range" min="0" max="100" value="{{ hero.overlay_opacity or 30 }}" />
+          </div>
+          <div class="hero-field">
+            <label for="text_color">Couleur du texte</label>
+            <input id="text_color" name="text_color" type="color" value="{{ hero.text_color }}" />
+          </div>
+          <div class="hero-field">
+            <label for="button_color">Couleur du bouton</label>
+            <input id="button_color" name="button_color" type="color" value="{{ hero.button_color }}" />
+          </div>
+          <div class="hero-field">
+            <label for="animation">Animation du Hero</label>
+            <select id="animation" name="animation">
+              <option value="fade" {% if hero.animation == 'fade' %}selected{% endif %}>Fondu</option>
+              <option value="slide" {% if hero.animation == 'slide' %}selected{% endif %}>Glissement</option>
+              <option value="zoom" {% if hero.animation == 'zoom' %}selected{% endif %}>Zoom</option>
+              <option value="bounce" {% if hero.animation == 'bounce' %}selected{% endif %}>Rebond</option>
+              <option value="none" {% if hero.animation == 'none' %}selected{% endif %}>Aucune</option>
+            </select>
+          </div>
+          <div class="hero-field">
+            <label for="text_transform">Transformation du texte</label>
+            <select id="text_transform" name="text_transform">
+              <option value="none" {% if hero.text_transform == 'none' %}selected{% endif %}>Normal</option>
+              <option value="uppercase" {% if hero.text_transform == 'uppercase' %}selected{% endif %}>Majuscules</option>
+              <option value="capitalize" {% if hero.text_transform == 'capitalize' %}selected{% endif %}>CapitalisÃ©</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="hero-preview-panel">
+      <div class="hero-preview-top">
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <span class="badge"><i class="bi bi-eye-fill"></i> AperÃ§u live</span>
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('index') }}" target="_blank" rel="noopener">Voir la page</a>
+        </div>
+        <div class="hero-editor-notice">Toutes les modifications sont visibles immÃ©diatement.</div>
+      </div>
+      <div class="hero-preview-card">
+        <div id="heroVisual" class="hero-visual" style="{% if hero.background_url %}background-image: url('{{ hero.background_url }}');{% else %}background: linear-gradient(135deg, rgba(18,18,18,0.98), rgba(30,30,30,0.95));{% endif %}">
+          <iframe id="heroIframe" src="" frameborder="0" allowfullscreen style="display:none; position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" style="display: none;">
+            <source id="heroVideoSource" src="" type="video/mp4">
+          </video>
+          <div id="heroOverlay" class="hero-overlay" style="background: rgba(0,0,0,{{ (hero.overlay_opacity or 30) / 100 }});"></div>
+          <div id="heroCopy" class="hero-copy" data-position="{{ hero.text_position or 'center' }}" style="--hero-text-color: {{ hero.text_color or '#ffffff' }}; --hero-transform: {{ hero.text_transform or 'none' }};">
+            <span id="previewEyebrow" class="eyebrow">{{ hero.eyebrow or 'Collection 2026' }}</span>
+            <h1 id="previewHeadline">{{ hero.headline or 'GOLD Aura â€” L\'Ã‰lÃ©gance dorÃ©e' }}</h1>
+            {% if hero.highlight %}<div id="previewHighlight" class="hero-highlight">{{ hero.highlight }}</div>{% else %}<div id="previewHighlight" class="hero-highlight"></div>{% endif %}
+            <p id="previewSubheadline">{{ hero.subheadline or 'DÃ©couvrez nos crÃ©ations de parfumerie et cosmÃ©tiques de prestige.' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('hero-form');
+    const preview = {
+      visual: document.getElementById('heroVisual'),
+      video: document.getElementById('heroVideo'),
+      videoSource: document.getElementById('heroVideoSource'),
+      iframe: document.getElementById('heroIframe'),
+      overlay: document.getElementById('heroOverlay'),
+      copy: document.getElementById('heroCopy'),
+      eyebrow: document.getElementById('previewEyebrow'),
+      headline: document.getElementById('previewHeadline'),
+      highlight: document.getElementById('previewHighlight'),
+      subheadline: document.getElementById('previewSubheadline'),
+      opacityValue: document.getElementById('opacityValue'),
+    };
+
+    const fields = [
+      'eyebrow','headline','highlight','subheadline','media_url','text_position','overlay_opacity','text_color','button_color','animation','text_transform'
+    ];
+
+    const uploadVideoButton = document.getElementById('uploadVideoButton');
+    const mediaFileInput = document.getElementById('media_file_video');
+    let uploadedVideoPreviewUrl = '';
+
+    if (uploadVideoButton && mediaFileInput) {
+      uploadVideoButton.addEventListener('click', function () {
+        mediaFileInput.click();
+      });
+      mediaFileInput.addEventListener('change', function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+        uploadedVideoPreviewUrl = URL.createObjectURL(file);
+        const mediaUrlField = document.getElementById('media_url');
+        if (mediaUrlField) {
+          mediaUrlField.value = '/static/uploads/' + file.name;
+        }
+        updatePreview();
+      });
+    }
+
+    function updatePreview() {
+      const values = {};
+      fields.forEach((name) => {
+        const field = form.querySelector('[name="' + name + '"]');
+        values[name] = field ? field.value : '';
+      });
+
+      preview.eyebrow.textContent = values.eyebrow || 'Collection 2026';
+      preview.headline.textContent = values.headline || 'GOLD Aura â€” L\'Ã‰lÃ©gance dorÃ©e';
+      preview.highlight.textContent = values.highlight || '';
+      preview.subheadline.textContent = values.subheadline || 'DÃ©couvrez nos crÃ©ations de parfumerie et cosmÃ©tiques de prestige.';
+      preview.copy.dataset.position = values.text_position || 'center';
+      preview.copy.style.setProperty('--hero-text-color', values.text_color || '#ffffff');
+      preview.copy.style.setProperty('--hero-button-color', values.button_color || '#c9a84c');
+      preview.copy.style.setProperty('--hero-transform', values.text_transform || 'none');
+
+      const opacity = Number(values.overlay_opacity || 30);
+      preview.overlay.style.background = 'rgba(0,0,0,' + (opacity / 100) + ')';
+      preview.opacityValue.textContent = opacity + '%';
+
+      const mediaUrl = (values.media_url || '').trim();
+      const youtubeRx = /(?:youtube\.com.*v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i;
+      const isYoutube = youtubeRx.test(mediaUrl);
+      const videoExtRx = /\.(mp4|webm|ogv|mov|avi|mkv)(?:\?.*)?$/i;
+      if (isYoutube) {
+        const id = (mediaUrl.match(youtubeRx) || [])[1];
+        if (id) {
+          preview.iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playlist=' + id + '&playsinline=1';
+          preview.iframe.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
+          preview.iframe.style.display = 'block';
+          preview.video.style.display = 'none';
+          preview.visual.style.backgroundImage = 'none';
+        }
+      } else if (videoExtRx.test(mediaUrl) || uploadedVideoPreviewUrl) {
+        preview.videoSource.src = uploadedVideoPreviewUrl || mediaUrl;
+        preview.video.load();
+        preview.video.style.display = 'block';
+        preview.video.play().catch(() => {});
+        preview.iframe.style.display = 'none';
+        preview.visual.style.backgroundImage = 'none';
+      } else {
+        preview.video.pause();
+        preview.videoSource.src = '';
+        preview.video.load();
+        preview.video.style.display = 'none';
+        preview.iframe.style.display = 'none';
+        preview.visual.style.background = mediaUrl ? 'url(' + mediaUrl + ')' : 'linear-gradient(135deg, rgba(18,18,18,0.98), rgba(30,30,30,0.95))';
+      }
+
+      const animation = values.animation || 'fade';
+      const animationMap = {
+        fade: 'opacity 0.9s ease',
+        slide: 'transform 0.9s ease',
+        zoom: 'transform 0.9s ease',
+        bounce: 'transform 0.9s cubic-bezier(.68,-0.55,.27,1.55)',
+        none: 'none'
+      };
+      preview.copy.style.animation = animationMap[animation] === 'none' ? 'none' : animationMap[animation];
+      if (animation === 'slide') {
+        preview.copy.style.transform = 'translateY(0)';
+      } else if (animation === 'zoom') {
+        preview.copy.style.transform = 'scale(1)';
+      } else if (animation === 'bounce') {
+        preview.copy.style.transform = 'translateY(0)';
+      } else {
+        preview.copy.style.transform = 'none';
+      }
+    }
+
+    form.querySelectorAll('input, textarea, select').forEach((field) => {
+      field.addEventListener('input', updatePreview);
+      field.addEventListener('change', updatePreview);
+    });
+
+    updatePreview();
+  });
+</script>
+{% endblock %}
+

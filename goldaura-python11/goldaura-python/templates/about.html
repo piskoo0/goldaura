@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ about.title or 'La Maison' }} — GOLD Aura{% endblock %}
+{% block content %}
+<section class="about-page">
+  {% set story = none %}
+  {% set vision = none %}
+  {% if about.paragraphs %}
+    {% for paragraph in about.paragraphs %}
+      {% if loop.index == 1 %}{% set story = paragraph %}{% endif %}
+      {% if loop.index == 2 %}{% set vision = paragraph %}{% endif %}
+    {% endfor %}
+  {% endif %}
+  <div class="about-hero">
+    <div class="about-copy">
+      <span class="eyebrow gold-label">{{ about.highlighted_value or 'Notre Maison' }}</span>
+      <h1>{{ about.title or 'La Maison' }}</h1>
+      {% if about.subtitle %}
+        <p class="eyebrow about-subtitle">{{ about.subtitle }}</p>
+      {% endif %}
+      <p class="about-intro">{{ about.summary or 'Depuis sa création, GOLD Aura célèbre l’élégance intemporelle à travers une maroquinerie d’exception. Chaque pièce est pensée pour durer et façonnée pour briller.' }}</p>
+      {% if about.alternate_summary %}
+        <p class="about-text">{{ about.alternate_summary }}</p>
+      {% endif %}
+    </div>
+    <div class="about-media">
+      {% set about_media = about.video_url or about.image_url or '' %}
+      {% if about_media and get_media_type(about_media) == 'youtube' %}
+        {% set yid = extract_youtube_id(about_media) %}
+        {% if yid %}
+          <iframe src="https://www.youtube.com/embed/{{ yid }}" frameborder="0" allowfullscreen class="about-media-frame"></iframe>
+        {% endif %}
+      {% elif about_media and get_media_type(about_media) == 'video' %}
+        <video controls muted loop class="about-media-frame">
+          <source src="{{ about_media }}" type="video/mp4">
+          Votre navigateur ne supporte pas la lecture vidéo.
+        </video>
+      {% elif about.image_url %}
+        <img src="{{ product_image_url(about.image_url) }}" alt="{{ about.title or 'La Maison' }}" class="about-media-image" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'" />
+      {% else %}
+        <div class="about-media-fallback"></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="about-section-grid">
+    <article class="about-section about-story">
+      <span class="eyebrow gold-label">Notre histoire</span>
+      <h2>{{ story.title or 'Origines & intention' }}</h2>
+      <p>{{ story.content or 'Chaque collection naît d’un dialogue entre matériaux nobles et savoir-faire contemporain. Nos créations sont pensées comme des pièces de caractère, délicates et puissantes à la fois.' }}</p>
+    </article>
+    <article class="about-section about-vision">
+      <span class="eyebrow gold-label">Notre vision</span>
+      <h2>{{ vision.title or 'Une esthétique d’exception' }}</h2>
+      <p>{{ vision.content or 'Nous imaginons un univers où le luxe se vit avec simplicité, où l’or s’exprime dans des lignes épurées et un confort infiniment raffiné.' }}</p>
+    </article>
+  </div>
+
+  <div class="about-cards">
+    <article class="about-card">
+      <div class="about-card-icon">A</div>
+      <h3>Artisanat</h3>
+      <p>Chaque pièce est façonnée à la main selon des techniques d’orfèvrerie pour un rendu résolument luxueux.</p>
+    </article>
+    <article class="about-card">
+      <div class="about-card-icon">M</div>
+      <h3>Matériaux Nobles</h3>
+      <p>Seuls les cuirs les plus fins, les textures enrichies et les détails dorés viennent sublimer nos collections.</p>
+    </article>
+    <article class="about-card">
+      <div class="about-card-icon">S</div>
+      <h3>Service Client</h3>
+      <p>Un service attentionné accompagne chaque expérience d’achat pour garantir une relation d’exception.</p>
+    </article>
+  </div>
+
+  <div class="about-banner">
+    <div class="about-banner-copy">
+      <span class="eyebrow gold-label">Maison GOLD Aura</span>
+      <h2>L’élégance intemporelle commence ici.</h2>
+      <a href="{{ url_for('boutique') }}" class="btn btn-gold">Découvrir la Collection</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

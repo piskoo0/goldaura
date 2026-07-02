@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}GOLD Aura{% endblock %}</title>
+<meta name="description" content="GOLD Aura — sacs et accessoires de luxe. Or, noir, élégance intemporelle.">
+<link rel="icon" href="{{ url_for('static', filename='img/logo-goldaura.png') }}">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.4/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+<style>
+  html { background: #111111; color: #f5f5f5; color-scheme: dark; }
+  body { background: inherit; color: inherit; }
+  .site-main {
+    padding: 0;
+    margin: 0;
+  }
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/swiper-homepage.css') }}">
+{% block extra_head %}{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/luxury-overrides.css') }}">
+</head>
+<body
+  data-builder-preview="{{ '1' if request.args.get('builder_preview') == '1' else '0' }}"
+  data-builder-page-key="{{ g.cms_page.page_key if g.cms_page else '' }}"
+>
+<header class="site-header">
+  <div class="container-fluid nav navbar">
+    <div class="mobile-header-shell">
+      <div class="navbar-left">
+        <a href="{{ url_for('index') }}" class="logo" aria-label="GOLD Aura">
+          <img src="{{ url_for('static', filename='img/logo-goldaura.png') }}" alt="GOLD Aura" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+          <span class="logo-text">
+            <strong>GOLD <em>Aura</em></strong>
+          </span>
+        </a>
+      </div>
+
+      <div class="navbar-right">
+        <a href="{{ url_for('cart') }}" class="cart-btn header-cart" aria-label="Voir le panier">
+          <i class="bi bi-cart-fill" aria-hidden="true"></i>
+          <span class="cart-text">Panier</span>
+          <span class="badge">{{ cart_count }}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="desktop-header-shell" aria-label="Desktop navigation">
+      <div class="desktop-brand-group">
+        <a href="{{ url_for('index') }}" class="desktop-logo">
+          <img src="{{ url_for('static', filename='img/logo-goldaura.png') }}" alt="GOLD Aura" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+          <span class="desktop-brand-copy">
+            <strong>GOLD Aura</strong>
+            <span>L'ÉLÉGANCE DORÉE</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-main-nav" aria-label="Navigation principale">
+        <a href="{{ url_for('index') }}"><i class="bi bi-house-door"></i><span>Accueil</span></a>
+        <a href="{{ url_for('boutique') }}"><i class="bi bi-bag"></i><span>Boutique</span></a>
+        <a href="{{ url_for('about') }}"><i class="bi bi-gem"></i><span>À propos</span></a>
+      </nav>
+
+      <div class="desktop-header-actions">
+        <a href="{{ url_for('boutique') }}" class="desktop-action-icon" aria-label="Recherche">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </a>
+        <a href="{{ url_for('favorites') }}" class="desktop-action-icon" aria-label="Wishlist">
+          <i class="bi bi-heart" aria-hidden="true"></i>
+        </a>
+        <a href="{{ url_for('contact') }}" class="desktop-concierge-link" aria-label="Help">
+          <i class="bi bi-headset"></i>
+          <span>Help</span>
+        </a>
+        {% if user %}
+        {% if is_admin_user(user) %}
+        <a href="{{ url_for('admin_dashboard') }}" class="desktop-concierge-link desktop-admin-link" aria-label="Admin Dashboard">
+          <i class="bi bi-speedometer2" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        {% endif %}
+        <div class="desktop-profile-menu user-menu-wrapper">
+          <button id="user-menu-toggle" class="desktop-action-icon desktop-profile-toggle" type="button" aria-label="My account" aria-haspopup="true" aria-expanded="false">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+          </button>
+          <div id="user-menu-dropdown" class="user-dropdown desktop-user-dropdown" role="menu" aria-label="Profile menu">
+            <a href="{{ url_for('account') }}" class="dropdown-item" role="menuitem">
+              <i class="bi bi-person" aria-hidden="true"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="{{ url_for('account_orders') }}" class="dropdown-item" role="menuitem">
+              <i class="bi bi-box-seam" aria-hidden="true"></i>
+              <span>My Orders</span>
+            </a>
+            <a href="{{ url_for('favorites') }}" class="dropdown-item" role="menuitem">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+              <span>Wishlist</span>
+            </a>
+            <a href="{{ url_for('account') }}#preferences" class="dropdown-item" role="menuitem">
+              <i class="bi bi-gear" aria-hidden="true"></i>
+              <span>Account Settings</span>
+            </a>
+            <div class="dropdown-divider" role="separator"></div>
+            <a href="{{ url_for('logout') }}" class="dropdown-item logout-item" role="menuitem">
+              <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="desktop-connexion-link" aria-label="Connexion">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span>Connexion</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+{% set mobile_path = request.path %}
+<nav class="mobile-bottom-nav" aria-label="Navigation mobile">
+  <a href="{{ url_for('index') }}" class="mobile-bottom-nav__item{% if mobile_path == '/' %} is-active{% endif %}">
+    <i class="bi bi-house" aria-hidden="true"></i>
+    <span>Accueil</span>
+  </a>
+  <a href="{{ url_for('boutique') }}" class="mobile-bottom-nav__item{% if mobile_path.startswith('/boutique') or mobile_path.startswith('/produit') %} is-active{% endif %}">
+    <i class="bi bi-bag" aria-hidden="true"></i>
+    <span>Boutique</span>
+  </a>
+  {% if mobile_whatsapp_url %}
+  <a href="{{ mobile_whatsapp_url }}" class="mobile-bottom-nav__center mobile-bottom-nav__center--whatsapp" aria-label="Contacter GOLD Aura sur WhatsApp" target="_blank" rel="noopener noreferrer">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+  {% else %}
+  <button class="mobile-bottom-nav__center mobile-bottom-nav__center--disabled" type="button" aria-label="Num?ro WhatsApp non configur?" disabled>
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </button>
+  {% endif %}
+  <a href="{{ url_for('favorites') }}" class="mobile-bottom-nav__item{% if mobile_path.startswith('/favoris') %} is-active{% endif %}">
+    <i class="bi bi-heart" aria-hidden="true"></i>
+    <span>Favoris</span>
+  </a>
+  <a href="{{ url_for('profile') if user else url_for('login') }}" class="mobile-bottom-nav__item{% if mobile_path.startswith('/profil') or mobile_path.startswith('/login') %} is-active{% endif %}">
+    <i class="bi bi-person" aria-hidden="true"></i>
+    <span>Compte</span>
+  </a>
+</nav>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}<div class="container flashes">
+    {% for c, m in msgs %}<div class="flash {{c}}">{{ m }}</div>{% endfor %}
+  </div>{% endif %}
+{% endwith %}
+
+<main class="site-main{% block site_main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div class="footer-column footer-brand">
+      <div class="footer-logo">
+        <img src="{{ url_for('static', filename='img/logo-goldaura.png') }}" alt="GOLD Aura" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-goldaura.png') }}'">
+        <div class="footer-logo-text">
+          <h4>GOLD Aura</h4>
+          <span>Pièces d'or, élégance intemporelle.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-column">
+      <h5 class="footer-column-title">NAVIGATION</h5>
+      <div class="footer-links">
+        <a href="{{ url_for('boutique') }}">Boutique</a>
+        <a href="{{ url_for('about') }}">La Maison</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+      </div>
+    </div>
+    <div class="footer-column">
+      <h5 class="footer-column-title">CONCIERGERIE</h5>
+      <div class="footer-conciergerie">
+        <p>support@goldaura.ma<br>+212 6 XX XX XX XX</p>
+      </div>
+    </div>
+    <div class="footer-column">
+      <h5 class="footer-column-title">SUIVEZ-NOUS</h5>
+      <div class="footer-social">
+        {% if settings.instagram_url %}
+        <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram GOLD Aura">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+        {% if settings.facebook_url %}
+        <a href="{{ settings.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook GOLD Aura">
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+        {% if settings.tiktok_url %}
+        <a href="{{ settings.tiktok_url }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok GOLD Aura">
+          <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="copyright">© 2026 GOLD Aura — Tous droits réservés.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/draft.js') }}"></script>
+<script src="{{ url_for('static', filename='js/site-header.js') }}"></script>
+<script src="{{ url_for('static', filename='js/user-menu.js') }}"></script>
+{% if g.cms_page %}
+<script id="cms-page-runtime" type="application/json">{{ g.cms_page|tojson }}</script>
+<script src="{{ url_for('static', filename='js/page_builder_runtime.js') }}"></script>
+{% endif %}
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

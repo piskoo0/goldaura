@@ -1,0 +1,234 @@
+{% extends "admin_base.html" %}
+{% block title %}Paramètres | GOLD Aura Admin{% endblock %}
+{% block page_title %}Paramètres{% endblock %}
+{% block sidebar_active %}settings{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <form method="post" action="{{ url_for('admin_settings') }}" enctype="multipart/form-data" class="admin-panel">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Centre de configuration</span>
+        <h1>Paramètres du magasin</h1>
+        <p class="note">Configurez l'apparence, la livraison, la sécurité et les notifications de votre boutique.</p>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-primary" type="submit" name="action" value="save_settings">Enregistrer les modifications</button>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-sliders"></i></div>
+          <div>
+            <h3>Général</h3>
+            <p>Informations principales de la boutique</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label>Nom du magasin<input type="text" name="shop_name" value="{{ settings.shop_name }}"></label>
+          <label>Logo<input type="file" name="shop_logo"></label>
+          <label>Favicon<input type="file" name="shop_favicon"></label>
+          <label>Email boutique<input type="email" name="shop_email" value="{{ settings.shop_email }}"></label>
+          <label>Téléphone<input type="text" name="shop_phone" value="{{ settings.shop_phone }}"></label>
+          <label>Numéro WhatsApp<input type="text" name="shop_whatsapp" value="{{ settings.shop_whatsapp }}" placeholder="+212600000000"></label>
+          <label>Adresse<input type="text" name="shop_address" value="{{ settings.shop_address }}"></label>
+          <label>Instagram URL<input type="url" name="instagram_url" value="{{ settings.instagram_url }}" placeholder="https://www.instagram.com/votreprofil"></label>
+          <label>Devise<select name="shop_currency"><option value="DH"{% if settings.shop_currency == 'DH' %} selected{% endif %}>DH</option></select></label>
+          <label>Fuseau horaire<select name="shop_timezone"><option value="Africa/Casablanca"{% if settings.shop_timezone == 'Africa/Casablanca' %} selected{% endif %}>Africa/Casablanca</option></select></label>
+          <label>Langue<select name="shop_language"><option value="fr"{% if settings.shop_language == 'fr' %} selected{% endif %}>Français</option></select></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-gem"></i></div>
+          <div>
+            <h3>Apparence</h3>
+            <p>Identité visuelle premium BLACK + GOLD de l'administration</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <input type="hidden" name="theme_primary" value="#D4AF37">
+          <input type="hidden" name="theme_secondary" value="#E8C75A">
+          <input type="hidden" name="theme_admin" value="sombre">
+          <div class="settings-theme-lockup">
+            <span class="settings-theme-lockup__swatch" aria-hidden="true"></span>
+            <div>
+              <strong>Luxury Black + Gold</strong>
+              <p>Le thème premium unique est appliqué sur toute la plateforme.</p>
+            </div>
+          </div>
+          <label>Arrière-plan login<input type="file" name="login_background"></label>
+          <label>Logo admin<input type="file" name="admin_logo"></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-cart-check"></i></div>
+          <div>
+            <h3>Checkout</h3>
+            <p>Options d'achat et validation</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label class="switch-row"><span>Passer commande en invité</span><input type="checkbox" name="checkout_guest" value="1"{% if settings and settings.checkout_guest %} checked{% endif %}></label>
+          <label class="switch-row"><span>Exiger un compte pour commander</span><input type="checkbox" name="checkout_require_account" value="1"{% if settings and settings.checkout_require_account %} checked{% endif %}></label>
+          <label class="switch-row"><span>Paiement à la livraison</span><input type="checkbox" name="checkout_cash_on_delivery" value="1"{% if settings and settings.checkout_cash_on_delivery %} checked{% endif %}></label>
+          <label class="switch-row"><span>Virement bancaire</span><input type="checkbox" name="checkout_bank_transfer" value="1"{% if settings and settings.checkout_bank_transfer %} checked{% endif %}></label>
+          <label>Montant minimum<input type="number" name="checkout_min_amount" value="{{ settings.checkout_min_amount }}"></label>
+          <label>Seuil livraison gratuite<input type="number" name="shipping_threshold_eur" min="0" step="1" value="{{ settings.shipping_threshold_eur }}"></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-truck"></i></div>
+          <div>
+            <h3>Livraison</h3>
+            <p>Tarifs et délais estimés</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label>Prix de livraison par défaut<input type="number" name="shipping_fee_eur" min="0" step="1" value="{{ settings.shipping_fee_eur }}"></label>
+          <label class="switch-row"><span>Utiliser des prix selon la ville</span><input type="checkbox" name="shipping_city_pricing" value="1"{% if settings and settings.shipping_city_pricing %} checked{% endif %}></label>
+          <label>Prix pour villes inconnues<input type="number" name="shipping_unknown_city_fee" min="0" step="1" value="{{ settings.shipping_unknown_city_fee }}"></label>
+          <label>Délai estimé<input type="text" name="shipping_delay" value="{{ settings.shipping_delay }}"></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-shield-lock"></i></div>
+          <div>
+            <h3>Sécurité</h3>
+            <p>Gestion des accès et sessions</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label>Changer le mot de passe<input type="password" name="security_password"></label>
+          <label>Changer le nom d'utilisateur<input type="text" name="security_username" value="{{ settings.security_username }}"></label>
+          <label class="switch-row"><span>Authentification à deux facteurs</span><input type="checkbox" name="security_2fa" value="1"{% if settings and settings.security_2fa %} checked{% endif %}></label>
+          <label>Temps de session<input type="number" name="security_session_timeout" value="{{ settings.security_session_timeout }}"></label>
+          <label>Historique de connexion<button class="btn btn-outline small" type="button" name="security_history_button">Voir l'historique</button></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-tools"></i></div>
+          <div>
+            <h3>Maintenance</h3>
+            <p>Activer ou personnaliser l'écran de maintenance du site.</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label class="switch-row"><span>Maintenance activée</span><input type="checkbox" name="maintenance_mode_enabled" value="1"{% if settings and settings.maintenance_mode_enabled %} checked{% endif %}></label>
+          <label>Message de maintenance<input type="text" name="maintenance_message" value="{{ settings.maintenance_message }}" placeholder="Ex: Retour dans quelques instants"></label>
+          <label>Réouverture prévue<input type="datetime-local" name="maintenance_end_at" value="{{ settings.maintenance_end_at }}"></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <h3>Email</h3>
+            <p>Configuration SMTP et envois</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label>Email boutique<input type="email" name="smtp_shop_email" value="{{ settings.smtp_shop_email }}"></label>
+          <label>SMTP Host<input type="text" name="smtp_host" value="{{ settings.smtp_host }}"></label>
+          <label>SMTP Port<input type="number" name="smtp_port" value="{{ settings.smtp_port }}"></label>
+          <label>SMTP Username<input type="text" name="smtp_username" value="{{ settings.smtp_username }}"></label>
+          <label>SMTP Password<input type="password" name="smtp_password" value="{{ settings.smtp_password }}"></label>
+          <label>Nom de l'expéditeur<input type="text" name="smtp_sender" value="{{ settings.smtp_sender }}"></label>
+          <button class="btn btn-outline" type="submit" name="action" value="smtp_test">Tester l'email</button>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-bell"></i></div>
+          <div>
+            <h3>Notifications</h3>
+            <p>Alertes et rappels automatiques</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label class="switch-row"><span>Nouvelle commande</span><input type="checkbox" name="notification_new_order" value="1"{% if settings and settings.notification_new_order %} checked{% endif %}></label>
+          <label class="switch-row"><span>Commande annulée</span><input type="checkbox" name="notification_cancelled_order" value="1"{% if settings and settings.notification_cancelled_order %} checked{% endif %}></label>
+          <label class="switch-row"><span>Alerte stock faible</span><input type="checkbox" name="notification_low_stock" value="1"{% if settings and settings.notification_low_stock %} checked{% endif %}></label>
+          <label class="switch-row"><span>Nouveau client</span><input type="checkbox" name="notification_new_customer" value="1"{% if settings and settings.notification_new_customer %} checked{% endif %}></label>
+          <label class="switch-row"><span>Échec de connexion</span><input type="checkbox" name="notification_login_failure" value="1"{% if settings and settings.notification_login_failure %} checked{% endif %}></label>
+          <label class="switch-row"><span>Alerte erreurs système</span><input type="checkbox" name="notification_system_errors" value="1"{% if settings and settings.notification_system_errors %} checked{% endif %}></label>
+          <label class="switch-row"><span>Alerte de sécurité</span><input type="checkbox" name="notification_security_alerts" value="1"{% if settings and settings.notification_security_alerts %} checked{% endif %}></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-box-seam"></i></div>
+          <div>
+            <h3>Produits</h3>
+            <p>Valeurs par défaut des produits</p>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <label>Stock par défaut<input type="number" name="product_default_stock" value="{{ settings.product_default_stock }}"></label>
+          <label class="switch-row"><span>Gestion du stock</span><input type="checkbox" name="product_stock_management" value="1"{% if settings and settings.product_stock_management %} checked{% endif %}></label>
+          <label class="switch-row"><span>Produits sans stock</span><input type="checkbox" name="product_out_of_stock" value="1"{% if settings and settings.product_out_of_stock %} checked{% endif %}></label>
+          <label>Image par défaut<input type="file" name="product_default_image"></label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-cloud-arrow-down"></i></div>
+          <div>
+            <h3>Sauvegarde</h3>
+            <p>Exports et restaurations</p>
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button class="btn btn-outline" type="submit" name="action" value="backup_save">Sauvegarder la base</button>
+          <button class="btn btn-outline" type="submit" name="action" value="backup_restore">Restaurer la base</button>
+          <button class="btn btn-outline" type="submit" name="action" value="backup_export_products">Exporter les produits (CSV)</button>
+          <button class="btn btn-outline" type="submit" name="action" value="backup_import_products">Importer les produits (CSV)</button>
+          <button class="btn btn-outline" type="submit" name="action" value="backup_export_customers">Exporter les clients</button>
+          <button class="btn btn-outline" type="submit" name="action" value="backup_export_orders">Exporter les commandes</button>
+          <label>Fichier de sauvegarde<input type="file" name="restore_backup_file" accept=".db"></label>
+          <label>Fichier produits CSV<input type="file" name="import_products_file" accept=".csv"></label>
+        </div>
+      </section>
+
+      <section class="settings-card settings-card--system">
+        <div class="settings-card__header">
+          <div class="settings-card__icon"><i class="bi bi-cpu"></i></div>
+          <div>
+            <h3>Informations système</h3>
+            <p>État technique du site</p>
+          </div>
+        </div>
+        <div class="settings-info-list">
+          <div><span>Version du site</span><strong>1.0.0</strong></div>
+          <div><span>Version base de données</span><strong>SQLite</strong></div>
+          <div><span>Flask</span><strong>3.x</strong></div>
+          <div><span>Python</span><strong>3.15</strong></div>
+          <div><span>Produits</span><strong>8</strong></div>
+          <div><span>Catégories</span><strong>2</strong></div>
+          <div><span>Utilisateurs</span><strong>1</strong></div>
+          <div><span>Commandes</span><strong>0</strong></div>
+          <div><span>Heure serveur</span><strong>26/06/2026 00:00</strong></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="settings-floating-save">
+      <button class="btn btn-primary" type="submit">Enregistrer les modifications</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ "Inscription" if mode=='register' else "Connexion" }} — GOLD Aura{% endblock %}
+{% block content %}
+<section class="container section auth-page narrow">
+  <form method="post" class="stack">
+    <h1>{{ "Créer un compte" if mode=='register' else "Connexion" }}</h1>
+    {% if mode=='register' %}
+      <label>Nom d'utilisateur<input name="username" required value="{{ username|default('') }}"></label>
+      <label>Nom complet<input name="full_name" value="{{ full_name|default('') }}"></label>
+      <label>Email<input name="email" type="email" required value="{{ email|default('') }}"></label>
+      <label>Téléphone<input name="phone" type="tel" value="{{ phone|default('') }}"></label>
+      <label>Mot de passe<input name="password" type="password" required minlength="6"></label>
+      <button class="btn btn-gold">S'inscrire</button>
+      <p>Déjà inscrit ? <a href="{{ url_for('login', email=email|default('')) }}">Se connecter</a></p>
+  {% elif mode=='forgot' %}
+      <label>Email<input name="email" type="email" required></label>
+      <button class="btn btn-gold">Demander le lien</button>
+      <p>Retour à la <a href="{{ url_for('login') }}">connexion</a></p>
+  {% elif mode=='reset' %}
+      <label>Nouveau mot de passe<input name="password" type="password" required minlength="6"></label>
+      <label>Confirmer le mot de passe<input name="confirm_password" type="password" required minlength="6"></label>
+      <button class="btn btn-gold">Réinitialiser</button>
+      <p>Retour à la <a href="{{ url_for('login') }}">connexion</a></p>
+  {% else %}
+      <label>Nom d'utilisateur<input name="username" required value="{{ email|default('') }}"></label>
+      <label>Mot de passe<input name="password" type="password" required minlength="6"></label>
+      <button class="btn btn-gold">Se connecter</button>
+      <p>Pas de compte ? <a href="{{ url_for('register', email=email|default('')) }}">S'inscrire</a></p>
+      <p><a href="{{ url_for('forgot_password') }}">Mot de passe oublié ?</a></p>
+  {% endif %}
+  </form>
+</section>
+{% endblock %}

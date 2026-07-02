@@ -1,0 +1,67 @@
+{% extends "email/base_email.html" %}
+
+{% block email_title %}We Received Your Message — GOLD Aura{% endblock %}
+
+{% block email_content %}
+<div class="email-greeting">Thank You for Contacting Us</div>
+
+<p class="email-intro">
+    Hello {{ contact_name }},
+</p>
+
+<p class="email-intro">
+    We've received your message and appreciate you reaching out to GOLD Aura. Your inquiry is important to us.
+</p>
+
+<div class="info-card">
+    <div class="info-card-title">Message Details</div>
+    <div class="info-row">
+        <span class="info-label">Submitted</span>
+        <span class="info-value">{{ submission_time }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Reference Number</span>
+        <span class="info-value">{{ reference_number }}</span>
+    </div>
+    {% if category %}
+    <div class="info-row">
+        <span class="info-label">Category</span>
+        <span class="info-value">{{ category }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<p class="email-intro">
+    Our concierge team typically responds within <strong>24-48 hours</strong> during business days. We're committed to providing you with personalized assistance.
+</p>
+
+<p class="email-intro">
+    <strong>What to expect:</strong>
+</p>
+
+<ul style="margin: 12px 0; padding-left: 20px; font-size: 13px; line-height: 1.8; color: #555;">
+    <li>A personalized response from our team</li>
+    <li>Dedicated attention to your inquiry</li>
+    <li>Expert guidance for your needs</li>
+</ul>
+
+<div class="info-card">
+    <div class="info-card-title">Keep This Reference</div>
+    <p style="font-size: 13px; color: #555; margin: 0;">
+        Reference number: <strong>{{ reference_number }}</strong><br>
+        Please include this number if you need to follow up or reference this conversation.
+    </p>
+</div>
+
+<p class="email-intro">
+    If you have urgent needs, feel free to reply to this email or call our support line.
+</p>
+
+<hr class="divider">
+
+<p class="email-intro text-center">
+    <strong>Contact Information:</strong><br>
+    Email: <a href="mailto:support@goldaura.ma">support@goldaura.ma</a><br>
+    Website: <a href="https://goldaura.ma">goldaura.ma</a>
+</p>
+{% endblock %}
