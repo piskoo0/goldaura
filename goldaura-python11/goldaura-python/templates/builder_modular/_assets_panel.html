@@ -17,10 +17,19 @@
     </label>
   </div>
 
+  <div class="builder-library-toolbar builder-library-toolbar--row">
+    <div class="builder-asset-view-toggle" aria-label="Asset view mode">
+      <button type="button" class="is-active" data-builder-asset-view="grid" aria-pressed="true"><i class="bi bi-grid-3x3-gap"></i><span>Grid</span></button>
+      <button type="button" data-builder-asset-view="list" aria-pressed="false"><i class="bi bi-list-ul"></i><span>List</span></button>
+    </div>
+    <button type="button" class="builder-asset-filter-pill" data-builder-asset-filter="recent" aria-pressed="false"><i class="bi bi-clock-history"></i><span>Recent</span></button>
+  </div>
+
   <div class="builder-asset-filter-row" aria-label="Asset filters">
     <button type="button" class="is-active" data-builder-asset-filter="all" aria-pressed="true">All <span data-builder-asset-filter-count="all">{{ builder_media_assets|length }}</span></button>
     <button type="button" data-builder-asset-filter="image" aria-pressed="false">Images <span data-builder-asset-filter-count="image">0</span></button>
     <button type="button" data-builder-asset-filter="video" aria-pressed="false">Video <span data-builder-asset-filter-count="video">0</span></button>
+    <button type="button" data-builder-asset-filter="folder" aria-pressed="false">Folders <span data-builder-asset-filter-count="folder">0</span></button>
   </div>
 
   <p class="builder-panel-note" data-builder-asset-summary>{{ builder_media_assets|length }} assets available</p>

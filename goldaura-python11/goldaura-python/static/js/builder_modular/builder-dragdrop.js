@@ -1,6 +1,5 @@
 export function createDragDropModule(core) {
   var dom = core.dom;
-  var store = core.store;
 
   function hideDropIndicator() {
     if (dom.dropIndicator) {
@@ -47,17 +46,6 @@ export function createDragDropModule(core) {
 
       dom.previewSurface.addEventListener("drop", function (event) {
         event.preventDefault();
-        if (!event.dataTransfer) {
-          return;
-        }
-        var componentKey = event.dataTransfer.getData("application/x-builder-component");
-        if (!componentKey) {
-          return;
-        }
-        var selection = store.getState().ui.selection;
-        store.actions.insertSectionFromComponent(componentKey, selection.sectionId || "", selection.sectionId ? "after" : "append");
-        store.actions.pushHistorySnapshot();
-        store.actions.setFeedback("Component dropped into the canvas.");
         hideDropIndicator();
       });
     },

@@ -5,9 +5,91 @@
   </div>
 </div>
 
+<div class="builder-hover-box" data-builder-hover-box hidden></div>
+
+<div class="builder-selection-box" data-builder-selection-box hidden>
+  <div class="builder-selection-box__label" data-builder-selection-box-label>Section</div>
+  <div class="builder-selection-box__metrics">
+    <span class="builder-selection-box__metric" data-builder-selection-size hidden></span>
+    <span class="builder-selection-box__metric" data-builder-selection-position hidden></span>
+  </div>
+  <span class="builder-selection-box__handle builder-selection-box__handle--nw" data-builder-resize-handle="nw"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--n" data-builder-resize-handle="n"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--ne" data-builder-resize-handle="ne"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--e" data-builder-resize-handle="e"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--se" data-builder-resize-handle="se"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--s" data-builder-resize-handle="s"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--sw" data-builder-resize-handle="sw"></span>
+  <span class="builder-selection-box__handle builder-selection-box__handle--w" data-builder-resize-handle="w"></span>
+</div>
+
+<div class="builder-alignment-guide builder-alignment-guide--vertical" data-builder-guide-vertical hidden>
+  <span class="builder-alignment-guide__label" data-builder-guide-vertical-label hidden></span>
+</div>
+<div class="builder-alignment-guide builder-alignment-guide--horizontal" data-builder-guide-horizontal hidden>
+  <span class="builder-alignment-guide__label" data-builder-guide-horizontal-label hidden></span>
+</div>
+
+<div class="builder-inline-toolbar" data-builder-inline-toolbar hidden>
+  <button type="button" data-builder-inline-command="bold" title="Bold"><i class="bi bi-type-bold"></i></button>
+  <button type="button" data-builder-inline-command="italic" title="Italic"><i class="bi bi-type-italic"></i></button>
+  <button type="button" data-builder-inline-command="underline" title="Underline"><i class="bi bi-type-underline"></i></button>
+  <button type="button" data-builder-inline-command="insertUnorderedList" title="Bullet list"><i class="bi bi-list-ul"></i></button>
+  <button type="button" data-builder-inline-command="insertOrderedList" title="Numbered list"><i class="bi bi-list-ol"></i></button>
+  <button type="button" data-builder-inline-command="justifyLeft" title="Align left"><i class="bi bi-text-left"></i></button>
+  <button type="button" data-builder-inline-command="justifyCenter" title="Align center"><i class="bi bi-text-center"></i></button>
+  <button type="button" data-builder-inline-command="justifyRight" title="Align right"><i class="bi bi-text-right"></i></button>
+  <button type="button" data-builder-inline-command="createLink" title="Link"><i class="bi bi-link-45deg"></i></button>
+</div>
+
+<div class="builder-context-menu" data-builder-context-menu hidden>
+  <button type="button" data-builder-context-action="duplicate"><i class="bi bi-copy"></i><span>Duplicate</span></button>
+  <button type="button" data-builder-context-action="copy"><i class="bi bi-clipboard"></i><span>Copy</span></button>
+  <button type="button" data-builder-context-action="paste"><i class="bi bi-clipboard-check"></i><span>Paste</span></button>
+  <button type="button" data-builder-context-action="hide"><i class="bi bi-eye-slash"></i><span>Hide on device</span></button>
+  <button type="button" data-builder-context-action="lock"><i class="bi bi-lock"></i><span>Lock</span></button>
+  <button type="button" data-builder-context-action="backward"><i class="bi bi-arrow-up-square"></i><span>Send backward</span></button>
+  <button type="button" data-builder-context-action="forward"><i class="bi bi-arrow-down-square"></i><span>Bring forward</span></button>
+  <button type="button" data-builder-context-action="delete"><i class="bi bi-trash3"></i><span>Delete</span></button>
+</div>
+
 <div class="builder-preview-overlay" data-builder-preview-overlay hidden>
   <div class="builder-preview-overlay__message">
     <i class="bi bi-window-stack"></i>
     <p>Loading the live storefront preview...</p>
+  </div>
+</div>
+
+<div class="builder-command-palette" data-builder-command-palette hidden aria-hidden="true">
+  <div class="builder-command-palette__panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="builder-command-palette__search">
+      <i class="bi bi-command"></i>
+      <input type="search" placeholder="Search pages, actions, assets, components..." data-builder-command-search aria-label="Search commands">
+    </div>
+    <div class="builder-command-palette__results" data-builder-command-results role="listbox" aria-label="Command results"></div>
+  </div>
+</div>
+
+<div class="builder-quick-insert" data-builder-quick-insert hidden aria-hidden="true">
+  <div class="builder-quick-insert__panel" role="dialog" aria-modal="true" aria-label="Quick insert">
+    <div class="builder-command-palette__search">
+      <i class="bi bi-slash-lg"></i>
+      <input type="search" placeholder="Insert a component..." data-builder-quick-insert-search aria-label="Search components to insert">
+    </div>
+    <div class="builder-command-palette__results" data-builder-quick-insert-results role="listbox" aria-label="Quick insert results"></div>
+  </div>
+</div>
+
+<div class="builder-onboarding" data-builder-onboarding hidden aria-hidden="true">
+  <div class="builder-onboarding__card" role="dialog" aria-modal="true" aria-label="Builder onboarding">
+    <div class="builder-onboarding__copy">
+      <span class="eyebrow">Welcome to GOLD Aura</span>
+      <h3 data-builder-onboarding-title>Design faster</h3>
+      <p data-builder-onboarding-body>Add a section, edit text, publish, and use AI generation directly from the canvas.</p>
+    </div>
+    <div class="builder-onboarding__actions">
+      <button type="button" class="builder-toolbar__button builder-toolbar__button--accent" data-builder-onboarding-next>Next</button>
+      <button type="button" class="builder-toolbar__button" data-builder-onboarding-skip>Skip tour</button>
+    </div>
   </div>
 </div>
