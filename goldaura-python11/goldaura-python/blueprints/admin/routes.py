@@ -2034,7 +2034,7 @@ def admin_settings():
                 )
             else:
                 db.execute(
-                    "INSERT INTO settings(shop_name, shop_logo, shop_favicon, shop_email, shop_phone, shop_whatsapp, shop_address, shop_currency, shop_timezone, shop_language, theme_primary, theme_secondary, theme_admin, login_background, admin_logo, checkout_guest, checkout_require_account, checkout_cash_on_delivery, checkout_bank_transfer, checkout_min_amount, shipping_threshold_eur, shipping_fee_eur, shipping_city_pricing, shipping_unknown_city_fee, shipping_delay, security_password, security_username, security_2fa, security_session_timeout, smtp_shop_email, smtp_host, smtp_port, smtp_username, smtp_password, smtp_sender, instagram_url, maintenance_mode_enabled, maintenance_message, maintenance_end_at, notification_new_order, notification_cancelled_order, notification_low_stock, notification_new_customer, notification_login_failure, notification_system_errors, notification_security_alerts, product_default_stock, product_stock_management, product_out_of_stock, product_default_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO settings(shop_name, shop_logo, shop_favicon, shop_email, shop_phone, shop_whatsapp, shop_address, shop_currency, shop_timezone, shop_language, theme_primary, theme_secondary, theme_admin, login_background, admin_logo, checkout_guest, checkout_require_account, checkout_cash_on_delivery, checkout_bank_transfer, checkout_min_amount, shipping_threshold_eur, shipping_fee_eur, shipping_city_pricing, shipping_unknown_city_fee, shipping_delay, security_password, security_username, security_2fa, security_session_timeout, smtp_shop_email, smtp_host, smtp_port, smtp_username, smtp_password, smtp_sender, instagram_url, maintenance_mode_enabled, maintenance_message, maintenance_end_at, notification_new_order, notification_cancelled_order, notification_low_stock, notification_new_customer, notification_login_failure, notification_system_errors, notification_security_alerts, product_default_stock, product_stock_management, product_out_of_stock, product_default_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (
                         shop_name,
                         upload_paths["shop_logo"] or "",
@@ -2404,7 +2404,7 @@ def admin_users_details(uid):
     ).fetchone()
 
     # format phone for display
-    phone_display = format_moroccan_phone(user.get("phone", "") or "")
+    phone_display = format_moroccan_phone(user["phone"] or "")
 
     return jsonify({
         "ok": True,

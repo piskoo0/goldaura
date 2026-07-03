@@ -9,12 +9,14 @@ import { createLayersModule } from "./builder-layers.js";
 import { createPagesModule } from "./builder-pages.js";
 import { createPreviewModule } from "./builder-preview.js";
 import { createSelectionModule } from "./builder-selection.js";
+import { createSidebarModule } from "./builder-sidebar.js";
 import { createToolbarModule } from "./builder-toolbar.js";
 
 var root = document.querySelector('[data-builder-app][data-builder-architecture="modular"]');
 
 if (root) {
   createBuilderCore(root)
+    .register(createSidebarModule)
     .register(createPagesModule)
     .register(createLayersModule)
     .register(createAssetsModule)

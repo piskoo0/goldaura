@@ -139,9 +139,11 @@ export function createCanvasModule(core) {
       handle.addEventListener("pointerdown", function (event) {
         var side = handle.getAttribute("data-builder-resizer");
         var startX = event.clientX;
-        var initialWidth = side === "left"
-          ? parseFloat(getComputedStyle(dom.root).getPropertyValue("--builder-left-width")) || 310
-          : parseFloat(getComputedStyle(dom.root).getPropertyValue("--builder-right-width")) || 340;
+        var panel = side === "left"
+          ? dom.root.querySelector(".builder-rail--left")
+          : dom.root.querySelector(".builder-rail--right");
+        var fallbackWidth = side === "left" ? 280 : 320;
+        var initialWidth = panel ? panel.getBoundingClientRect().width : fallbackWidth;
 
         function onMove(moveEvent) {
           var delta = moveEvent.clientX - startX;

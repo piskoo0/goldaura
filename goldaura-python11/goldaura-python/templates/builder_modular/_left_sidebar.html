@@ -1,10 +1,37 @@
 <aside class="builder-sidebar builder-rail builder-rail--left" id="builder-modular-sidebar">
+  <nav class="builder-sidebar-tabs" aria-label="Builder panels">
+    <button type="button" class="builder-sidebar-tab is-active" data-builder-sidebar-tab="pages" aria-controls="builder-sidebar-panel-pages" aria-selected="true">
+      <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+      <span>Pages</span>
+    </button>
+    <button type="button" class="builder-sidebar-tab" data-builder-sidebar-tab="layers" aria-controls="builder-sidebar-panel-layers" aria-selected="false">
+      <i class="bi bi-layers" aria-hidden="true"></i>
+      <span>Layers</span>
+    </button>
+    <button type="button" class="builder-sidebar-tab" data-builder-sidebar-tab="assets" aria-controls="builder-sidebar-panel-assets" aria-selected="false">
+      <i class="bi bi-images" aria-hidden="true"></i>
+      <span>Assets</span>
+    </button>
+    <button type="button" class="builder-sidebar-tab" data-builder-sidebar-tab="components" aria-controls="builder-sidebar-panel-components" aria-selected="false">
+      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+      <span>Components</span>
+    </button>
+    <button type="button" class="builder-sidebar-tab" data-builder-sidebar-tab="ai" aria-controls="builder-sidebar-panel-ai" aria-selected="false">
+      <i class="bi bi-stars" aria-hidden="true"></i>
+      <span>AI</span>
+    </button>
+    <button type="button" class="builder-sidebar-tab" data-builder-sidebar-tab="styles" aria-controls="builder-sidebar-panel-styles" aria-selected="false">
+      <i class="bi bi-palette2" aria-hidden="true"></i>
+      <span>Styles</span>
+    </button>
+  </nav>
+
   <div class="builder-rail__scroll">
-    {% include "builder_modular/_ai_panel.html" %}
-    {% include "builder_modular/_global_styles_panel.html" %}
     {% include "builder_modular/_page_navigator.html" %}
     {% include "builder_modular/_layers_panel.html" %}
     {% include "builder_modular/_assets_panel.html" %}
     {% include "builder_modular/_components_panel.html" %}
+    {% include "builder_modular/_ai_panel.html" %}
+    {% include "builder_modular/_global_styles_panel.html" %}
   </div>
 </aside>

@@ -43,6 +43,8 @@ export function mapBuilderDom(root) {
     onboardingBody: query(root, "[data-builder-onboarding-body]"),
     onboardingNext: query(root, "[data-builder-onboarding-next]"),
     onboardingSkip: query(root, "[data-builder-onboarding-skip]"),
+    sidebarTabs: queryAll(root, "[data-builder-sidebar-tab]"),
+    sidebarSections: queryAll(root, "[data-builder-sidebar-section]"),
     pageList: query(root, "[data-builder-page-list]"),
     pageSelect: query(root, "[data-builder-page-select]"),
     layerList: query(root, "[data-builder-layer-list]"),

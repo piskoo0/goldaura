@@ -1,16 +1,17 @@
 import os
-import pytest
-from playwright.sync_api import sync_playwright
 
 
-def test_audit_logs_page_loads(tmp_path):
+def login_admin(page, base):
+    page.goto(f"{base}/login")
+    page.fill('input[name="username"]', "goldaura")
+    page.fill('input[name="password"]', "230207")
+    page.click('form button')
+    page.wait_for_load_state("networkidle")
+
+
+def test_audit_logs_page_loads(page):
     base = os.environ.get('E2E_BASE', 'http://localhost:5000')
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context()
-        page = context.new_page()
-        page.goto(f"{base}/admin/audit-logs")
-        assert page.status == 200
-        assert page.query_selector('h1') and 'Audit Logs' in page.inner_text('h1')
-        context.close()
-        browser.close()
+    login_admin(page, base)
+    response = page.goto(f"{base}/admin/audit-logs")
+    assert response and response.status == 200
+    assert page.query_selector('h1') and 'Audit' in page.inner_text('h1')

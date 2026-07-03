@@ -47,8 +47,10 @@ def get_db():
             g.db = _connect_db(db_path, check_same_thread=False)
         return g.db
 
-    # Outside an application context (scripts/tests), return a fresh connection.
-    return _connect_db(db_path, check_same_thread=False)
+    # Outside an application context (scripts/tests), return a fresh autocommit connection.
+    db = _connect_db(db_path, check_same_thread=False)
+    db.isolation_level = None
+    return db
 
 
 def close_db(_=None):

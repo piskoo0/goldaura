@@ -252,7 +252,7 @@ def checkout():
         create_checkout_order({
             'user_id': session.get('user_id'),
             'full_name': full_name,
-            'phone': normalize_phone_value(phone) if phone else '',
+            'phone': phone,
             'email': email,
             'address': address,
             'city': entered_city,
