@@ -1,0 +1,52 @@
+<aside class="builder-inspector builder-rail builder-rail--right" id="builder-modular-inspector">
+  <div class="builder-rail__scroll builder-rail__scroll--inspector">
+    <div class="builder-inspector__header">
+      <span class="eyebrow">Inspector</span>
+      <h2 data-builder-selected-label>Select a section</h2>
+      <p data-builder-selected-component>Choose a layer or drop a component to start editing.</p>
+      <span class="builder-inspector__chip" data-builder-inspector-device>Desktop</span>
+    </div>
+
+    <div class="builder-inspector-tabs" role="tablist" aria-label="Inspector sections">
+      <button type="button" class="builder-inspector-tab is-active" data-builder-inspector-tab="content"><span>Content</span></button>
+      <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="style"><span>Style</span></button>
+      <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="layout"><span>Layout</span></button>
+      <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="responsive"><span>Responsive</span></button>
+      <button type="button" class="builder-inspector-tab" data-builder-inspector-tab="advanced"><span>Advanced</span></button>
+    </div>
+
+    {% set accordion_key = "content" %}
+    {% set accordion_title = "Content" %}
+    {% set accordion_target = "data-builder-content-controls" %}
+    {% set accordion_active = true %}
+    {% include "builder_modular/_property_accordion.html" %}
+
+    {% set accordion_key = "style" %}
+    {% set accordion_title = "Style" %}
+    {% set accordion_target = "data-builder-style-controls" %}
+    {% set accordion_active = false %}
+    {% include "builder_modular/_property_accordion.html" %}
+
+    {% set accordion_key = "layout" %}
+    {% set accordion_title = "Layout" %}
+    {% set accordion_target = "data-builder-spacing-controls" %}
+    {% set accordion_active = false %}
+    {% include "builder_modular/_property_accordion.html" %}
+
+    {% set accordion_key = "responsive" %}
+    {% set accordion_title = "Responsive" %}
+    {% set accordion_target = "data-builder-visibility-controls" %}
+    {% set accordion_active = false %}
+    {% include "builder_modular/_property_accordion.html" %}
+
+    {% set accordion_key = "advanced" %}
+    {% set accordion_title = "Advanced" %}
+    {% set accordion_target = "data-builder-advanced-properties" %}
+    {% set accordion_active = false %}
+    {% include "builder_modular/_property_accordion.html" %}
+
+    <div data-builder-media-controls hidden></div>
+    <div data-builder-typography-controls hidden></div>
+    <div data-builder-animation-controls hidden></div>
+  </div>
+</aside>

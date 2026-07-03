@@ -1,0 +1,22 @@
+<span data-builder-toolbar-page-title hidden></span>
+<span data-builder-toolbar-page-route hidden></span>
+<span data-builder-page-title hidden></span>
+<span data-builder-page-route hidden></span>
+<span data-builder-selection-status hidden><span>No section selected</span></span>
+<span data-builder-feedback hidden>Ready.</span>
+<span data-builder-page-count hidden>{{ builder_pages|length }}</span>
+<span data-builder-layer-count hidden>0</span>
+<span data-builder-draft-status hidden></span>
+<span data-builder-published-status hidden></span>
+<span data-builder-active-page-label hidden></span>
+<span data-builder-library-title hidden></span>
+<span data-builder-library-description hidden></span>
+<span data-builder-library-count hidden></span>
+<span data-builder-library-tab-count="assets" hidden>{{ builder_media_assets|length }}</span>
+<span data-builder-library-tab-count="components" hidden>{{ builder_components|length }}</span>
+<div data-builder-history-list hidden></div>
+
+<script id="builder-initial-state" type="application/json">{{ builder_state|tojson }}</script>
+<script id="builder-initial-pages" type="application/json">{{ builder_pages|tojson }}</script>
+<script id="builder-initial-components" type="application/json">{{ builder_components|tojson }}</script>
+<script id="builder-initial-assets" type="application/json">{{ builder_media_assets|tojson }}</script>

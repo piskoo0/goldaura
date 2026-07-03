@@ -1,0 +1,51 @@
+<header class="builder-toolbar builder-toolbar--modular" data-builder-toolbar>
+  <div class="builder-toolbar__group builder-toolbar__group--start">
+    <a href="{{ url_for('admin_dashboard') }}" class="builder-toolbar__back">
+      <i class="bi bi-arrow-left"></i>
+      <span>Back</span>
+    </a>
+
+    <label class="builder-page-switcher">
+      <span>Page</span>
+      <select data-builder-page-select aria-label="Builder page selector"></select>
+    </label>
+  </div>
+
+  <div class="builder-toolbar__group builder-toolbar__group--center">
+    <div class="builder-device-switch" role="tablist" aria-label="Preview device">
+      <button type="button" class="builder-device-button is-active" data-builder-device="desktop" aria-selected="true">
+        <i class="bi bi-display"></i>
+        <span>Desktop</span>
+      </button>
+      <button type="button" class="builder-device-button" data-builder-device="tablet" aria-selected="false">
+        <i class="bi bi-tablet"></i>
+        <span>Tablet</span>
+      </button>
+      <button type="button" class="builder-device-button" data-builder-device="mobile" aria-selected="false">
+        <i class="bi bi-phone"></i>
+        <span>Mobile</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="builder-toolbar__group builder-toolbar__group--end">
+    <button type="button" class="builder-toolbar__button builder-toolbar__button--icon" data-builder-undo disabled aria-label="Undo" title="Undo">
+      <i class="bi bi-arrow-counterclockwise"></i>
+    </button>
+    <button type="button" class="builder-toolbar__button builder-toolbar__button--icon" data-builder-redo disabled aria-label="Redo" title="Redo">
+      <i class="bi bi-arrow-clockwise"></i>
+    </button>
+    <a href="{{ builder_state.page.preview_url if builder_state.page else '#' }}" target="_blank" rel="noopener" class="builder-toolbar__button" data-builder-preview-link>
+      <i class="bi bi-eye"></i>
+      <span>Preview</span>
+    </a>
+    <button type="button" class="builder-toolbar__button builder-toolbar__button--accent" data-builder-save>
+      <i class="bi bi-save2"></i>
+      <span>Save</span>
+    </button>
+    <button type="button" class="builder-toolbar__button builder-toolbar__button--gold" data-builder-publish>
+      <i class="bi bi-send"></i>
+      <span>Publish</span>
+    </button>
+  </div>
+</header>

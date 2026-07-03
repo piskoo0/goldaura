@@ -1,0 +1,32 @@
+{% extends "admin_base.html" %}
+{% block title %}Website Builder | GOLD Aura Admin{% endblock %}
+{% block page_title %}Website Builder{% endblock %}
+{% block sidebar_active %}website_builder{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_website_builder_modular.css') }}">
+{% endblock %}
+
+{% block content %}
+<section
+  class="admin-page builder-page builder-page--modular"
+  data-builder-app
+  data-builder-architecture="modular"
+  data-initial-page="{{ active_builder_page_key }}"
+  data-pages-api="{{ url_for('admin_website_builder_pages_api') }}"
+  data-page-api-base="{{ url_for('admin_website_builder_page_api', page_key='__page_key__') }}"
+  data-components-api="{{ url_for('admin_website_builder_components_api') }}"
+  data-media-api="{{ url_for('admin_website_builder_media_api') }}"
+  data-draft-api-base="{{ url_for('admin_website_builder_page_draft_api', page_key='__page_key__') }}"
+  data-publish-api-base="{{ url_for('admin_website_builder_page_publish_api', page_key='__page_key__') }}"
+>
+  {% include "builder_modular/_builder_shell.html" %}
+  {% include "builder_modular/_builder_bootstrap_state.html" %}
+</section>
+
+<div class="builder-drag-ghost" data-builder-drag-ghost hidden></div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script type="module" src="{{ url_for('static', filename='js/builder_modular/builder-bootstrap.js') }}"></script>
+{% endblock %}

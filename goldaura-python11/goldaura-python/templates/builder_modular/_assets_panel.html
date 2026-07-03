@@ -1,0 +1,30 @@
+<section class="builder-sidebar__section" data-builder-sidebar-section="assets" aria-expanded="true">
+  <button type="button" class="builder-sidebar__section-toggle" data-builder-sidebar-toggle="assets">
+    <span><h3>Assets Panel</h3></span>
+    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+  </button>
+
+  <div class="builder-library-toolbar">
+    <label class="builder-search-field">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" placeholder="Search assets" data-builder-asset-search>
+    </label>
+
+    <label class="builder-upload-button" title="Upload asset">
+      <input type="file" accept="image/*,video/*" data-builder-asset-upload hidden>
+      <i class="bi bi-cloud-upload" aria-hidden="true"></i>
+      <span>Upload</span>
+    </label>
+  </div>
+
+  <div class="builder-asset-filter-row" aria-label="Asset filters">
+    <button type="button" class="is-active" data-builder-asset-filter="all" aria-pressed="true">All <span data-builder-asset-filter-count="all">{{ builder_media_assets|length }}</span></button>
+    <button type="button" data-builder-asset-filter="image" aria-pressed="false">Images <span data-builder-asset-filter-count="image">0</span></button>
+    <button type="button" data-builder-asset-filter="video" aria-pressed="false">Video <span data-builder-asset-filter-count="video">0</span></button>
+  </div>
+
+  <p class="builder-panel-note" data-builder-asset-summary>{{ builder_media_assets|length }} assets available</p>
+  <div class="builder-library-pane is-active" data-builder-library-pane="assets">
+    <div class="builder-asset-list builder-card-grid" data-builder-asset-list></div>
+  </div>
+</section>

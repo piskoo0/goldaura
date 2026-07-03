@@ -1,9 +1,9 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block extra_head %}
 <style>
   /* ============================================================
-     GOLD Aura â€” Accueil (modern luxury redesign)
+     GOLD Aura — Accueil (modern luxury redesign)
      Drop-in styles scoped to the home page only.
      ============================================================ */
   :root {
@@ -482,8 +482,8 @@
     {% if hero.highlight %}
     <p class="ga-hero-highlight">{{ hero.highlight }}</p>
     {% endif %}
-    <h1 style="text-transform: {{ hero.text_transform or 'none' }};">{{ hero.headline or 'L\'Ã©clat de l\'Or, la puretÃ© du Noir.' }}</h1>
-    <p class="lede">{{ hero.subheadline or 'Maroquinerie d\'exception, faÃ§onnÃ©e Ã  la main pour celles qui inspirent. PiÃ¨ces rares, finitions dorÃ©es, Ã©lÃ©gance intemporelle.' }}</p>
+    <h1 style="text-transform: {{ hero.text_transform or 'none' }};">{{ hero.headline or 'L\'éclat de l\'Or, la pureté du Noir.' }}</h1>
+    <p class="lede">{{ hero.subheadline or 'Maroquinerie d\'exception, façonnée à la main pour celles qui inspirent. Pièces rares, finitions dorées, élégance intemporelle.' }}</p>
     <div class="ga-cta-row">
       <a href="{{ url_for('about') }}" class="ga-btn ghost">La Maison</a>
     </div>
@@ -491,7 +491,7 @@
 
   <div class="ga-hero-marquee" aria-hidden="true" style="background: rgba(11,11,12,{{ (hero.overlay_opacity or 30) / 100 }});">
     <div class="ga-marquee-track">
-      <span>Cuir d'exception <i>âœ¦</i> FaÃ§onnÃ© Ã  la main <i>âœ¦</i> Ã‰dition limitÃ©e <i>âœ¦</i> Conciergerie 7j/7 <i>âœ¦</i> Livraison offerte <i>âœ¦</i></span><span>Cuir d'exception <i>âœ¦</i> FaÃ§onnÃ© Ã  la main <i>âœ¦</i> Ã‰dition limitÃ©e <i>âœ¦</i> Conciergerie 7j/7 <i>âœ¦</i> Livraison offerte <i>âœ¦</i></span>
+      <span>Cuir d'exception <i>✦</i> Façonné à la main <i>✦</i> Édition limitée <i>✦</i> Conciergerie 7j/7 <i>✦</i> Livraison offerte <i>✦</i></span><span>Cuir d'exception <i>✦</i> Façonné à la main <i>✦</i> Édition limitée <i>✦</i> Conciergerie 7j/7 <i>✦</i> Livraison offerte <i>✦</i></span>
     </div>
   </div>
 </section>
@@ -504,8 +504,8 @@
       <div class="ga-rule"></div>
     </div>
     <div>
-      <h2>Une Ã©lÃ©gance rÃ©servÃ©e Ã  celles qui aiment l'empreinte du luxe.</h2>
-      <p>Chaque crÃ©ation <strong>GOLD Aura</strong> mÃªle cuir d'exception, finitions dorÃ©es et une silhouette intemporelle pensÃ©e pour durer. Des piÃ¨ces conÃ§ues pour devenir des hÃ©ritages â€” discrÃ¨tes, prÃ©cieuses, inoubliables.</p>
+      <h2>Une élégance réservée à celles qui aiment l'empreinte du luxe.</h2>
+      <p>Chaque création <strong>GOLD Aura</strong> mêle cuir d'exception, finitions dorées et une silhouette intemporelle pensée pour durer. Des pièces conçues pour devenir des héritages — discrètes, précieuses, inoubliables.</p>
     </div>
   </div>
 </section>
@@ -520,7 +520,7 @@
           {% if section.subtitle %}<span class="ga-eyebrow eyebrow-dark">{{ section.subtitle }}</span>{% endif %}
           <h2>{{ section.title }}</h2>
         </div>
-        <a href="{{ url_for('boutique') }}">Voir tout â†’</a>
+        <a href="{{ url_for('boutique') }}">Voir tout →</a>
       </header>
 
       <div class="swiper section-swiper home-products-slider">
@@ -531,7 +531,7 @@
           </div>
           {% endfor %}
         </div>
-        <div class="swiper-button-prev" aria-label="Produit prÃ©cÃ©dent">
+        <div class="swiper-button-prev" aria-label="Produit précédent">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <polyline points="15,18 9,12 15,6" stroke="white" stroke-width="2" fill="none"/>
           </svg>
@@ -555,9 +555,9 @@
     <div>
       <span class="ga-eyebrow">Savoir-faire</span>
       <h2>Le geste d'un artisan,<br>l'audace d'une maison.</h2>
-      <p>Du choix du cuir Ã  la pose du dernier rivet dorÃ©, chaque piÃ¨ce traverse les mains d'artisans passionnÃ©s. Le temps n'est pas un coÃ»t â€” c'est un ingrÃ©dient.</p>
-      <p>Nos ateliers privilÃ©gient les cuirs pleine fleur et les finitions plaquÃ©es or 18 carats, pour une patine qui s'embellit au fil des annÃ©es.</p>
-      <a href="{{ url_for('about') }}" class="ga-btn" style="margin-top:1.5rem;">Notre histoire <span class="arrow">â†’</span></a>
+      <p>Du choix du cuir à la pose du dernier rivet doré, chaque pièce traverse les mains d'artisans passionnés. Le temps n'est pas un coût — c'est un ingrédient.</p>
+      <p>Nos ateliers privilégient les cuirs pleine fleur et les finitions plaquées or 18 carats, pour une patine qui s'embellit au fil des années.</p>
+      <a href="{{ url_for('about') }}" class="ga-btn" style="margin-top:1.5rem;">Notre histoire <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -568,17 +568,17 @@
     <div class="ga-usp">
       <div class="icon"><i class="fa-solid fa-truck"></i></div>
       <h4>Livraison offerte</h4>
-      <p>DÃ¨s 500 MAD au Maroc, emballage signature.</p>
+      <p>Dès 500 MAD au Maroc, emballage signature.</p>
     </div>
     <div class="ga-usp">
       <div class="icon"><i class="fa-solid fa-lock"></i></div>
-      <h4>Paiement sÃ©curisÃ©</h4>
-      <p>Carte, paiement Ã  la livraison, virement bancaire.</p>
+      <h4>Paiement sécurisé</h4>
+      <p>Carte, paiement à la livraison, virement bancaire.</p>
     </div>
     <div class="ga-usp">
       <div class="icon"><i class="fa-solid fa-headset"></i></div>
       <h4>Conciergerie</h4>
-      <p>7j/7 par tÃ©lÃ©phone ou email, rÃ©ponse rapide.</p>
+      <p>7j/7 par téléphone ou email, réponse rapide.</p>
     </div>
   </div>
 </section>
@@ -586,12 +586,12 @@
 <!-- ============== NEWSLETTER ============== -->
 <section class="ga-newsletter">
   <div class="ga-newsletter-inner">
-    <span class="ga-eyebrow eyebrow-dark">Cercle privÃ©</span>
-    <h2>Recevez nos piÃ¨ces en avant-premiÃ¨re.</h2>
-    <p>Inscrivez-vous pour dÃ©couvrir les nouveautÃ©s, ventes privÃ©es et Ã©ditions limitÃ©es.</p>
+    <span class="ga-eyebrow eyebrow-dark">Cercle privé</span>
+    <h2>Recevez nos pièces en avant-première.</h2>
+    <p>Inscrivez-vous pour découvrir les nouveautés, ventes privées et éditions limitées.</p>
     <form class="ga-news-form" action="{{ url_for('newsletter_subscribe') }}" method="POST">
       <input type="email" name="email" placeholder="Votre adresse email" aria-label="Votre adresse email" required>
-      <button type="submit">S'inscrire â†’</button>
+      <button type="submit">S'inscrire →</button>
     </form>
   </div>
 </section>

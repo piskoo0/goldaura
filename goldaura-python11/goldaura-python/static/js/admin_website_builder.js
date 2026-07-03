@@ -76,6 +76,59 @@
   var BUILDER_REFERENCE_TYPE = "builder_reference";
   var BUILDER_HIDDEN_REFERENCE_TYPE = "builder_reference_hidden";
   var BUILDER_CUSTOM_HTML_TYPE = "custom_html";
+  var EDITABLE_COMPONENT_LABELS = {
+    section: "Section",
+    hero: "Hero",
+    gallery: "Gallery",
+    product_grid: "Product Grid",
+    newsletter: "Newsletter",
+    footer: "Footer",
+    header: "Header",
+    contact: "Contact",
+    faq: "FAQ",
+    image: "Image",
+    text: "Text",
+    button: "Button"
+  };
+  var NON_EDITABLE_SELECTOR = [
+    ".swiper",
+    ".swiper-wrapper",
+    ".swiper-slide",
+    ".swiper-pagination",
+    ".swiper-pagination-bullet",
+    ".swiper-button-next",
+    ".swiper-button-prev",
+    ".splide",
+    ".splide__track",
+    ".splide__list",
+    ".splide__slide",
+    ".carousel",
+    ".carousel-inner",
+    ".carousel-item",
+    ".carousel-control-prev",
+    ".carousel-control-next",
+    ".slick-slider",
+    ".slick-list",
+    ".slick-track",
+    ".slick-slide",
+    ".slider",
+    ".slider-container",
+    ".loading-spinner",
+    ".spinner-circle",
+    ".mobile-nav-overlay",
+    ".ga-hero-video-container",
+    ".ga-hero-video-blocker",
+    ".ga-hero-marquee",
+    ".ga-marquee-track",
+    ".mobile-bottom-nav",
+    ".mobile-bottom-nav__item",
+    ".mobile-bottom-nav__center",
+    ".user-dropdown",
+    ".dropdown-item",
+    ".dropdown-divider",
+    "[aria-hidden='true']",
+    "[hidden]"
+  ].join(",");
 
   var pageApiBase = root.dataset.pageApiBase || "";
   var mediaApi = root.dataset.mediaApi || "";
@@ -1384,17 +1437,18 @@
   function renderInspector() {
     var selectedSection = getSelectedSection();
     var activeElement = getActiveElement();
+    var selectionName = selectedSection ? selectedSection.title : (activeElement ? activeElement.label : "");
     if (selectedLabel) {
-      selectedLabel.textContent = activeElement ? activeElement.label : (selectedSection ? selectedSection.title : "Select a section");
+      selectedLabel.textContent = selectionName || "Select a section";
     }
     if (selectedComponent) {
-      selectedComponent.textContent = activeElement ? activeElement.selector : (selectedSection ? selectedSection.selector : "Click a visible section in the live preview or choose one from Layers.");
+      selectedComponent.textContent = selectionName || "Click a visible section in the live preview or choose one from Layers.";
     }
     if (selectedSummary) {
-      selectedSummary.textContent = activeElement ? activeElement.label : (selectedSection ? selectedSection.title : "Nothing selected");
+      selectedSummary.textContent = selectionName || "Nothing selected";
     }
     if (selectedHelp) {
-      selectedHelp.textContent = activeElement
+      selectedHelp.textContent = activeElement && !selectedSection
         ? describeElementSelection(activeElement)
         : (selectedSection ? "Fine-tune the selected section and its visible content for this page." : "Select a section from the live page to edit its content, style, and visibility.");
     }
@@ -1402,10 +1456,10 @@
       inspectorDevice.textContent = capitalize(currentDevice);
     }
     if (selectionChip) {
-      selectionChip.textContent = activeElement ? activeElement.label + " selected" : (selectedSection ? selectedSection.title + " selected" : "Select a section in the preview to begin editing.");
+      selectionChip.textContent = selectionName ? selectionName + " selected" : "Select a section in the preview to begin editing.";
     }
     if (previewSelectionStatus) {
-      previewSelectionStatus.textContent = activeElement ? activeElement.label : (selectedSection ? selectedSection.title : "No section selected");
+      previewSelectionStatus.textContent = selectionName || "No section selected";
     }
     updateSelectionToolbar(selectedSection, activeElement);
     renderContentControls(activeElement, selectedSection);
@@ -1672,12 +1726,17 @@
     }
     var selectors = [
       "[data-cms-section-id]",
+      "body > header",
+      "body > footer",
       "main > section",
-      "main section",
-      "main header",
-      "main .page-hero",
-      "main .contact-layout",
+      "main > header",
+      "main > article",
       "main .about-hero",
+      "main .contact-layout",
+      "main .contact-faq-card",
+      "main .page-hero",
+      "main .ga-hero",
+      "main .ga-collection",
       "main .ga-editorial",
       "main .ga-usps",
       "main .ga-newsletter",
@@ -1691,6 +1750,9 @@
         if (!(node instanceof previewDocument.defaultView.HTMLElement)) {
           return;
         }
+        if (!isLayerCandidateNode(node)) {
+          return;
+        }
         if (node.offsetParent === null && getComputedStyleSafe(node).position !== "fixed") {
           return;
         }
@@ -1701,10 +1763,10 @@
         seen[sectionId] = true;
         layers.push({
           sectionId: sectionId,
-          title: deriveLayerTitle(node),
+          title: getLayerLabel(node),
           selector: deriveNodeSignature(node),
           icon: deriveLayerIcon(node),
-          typeLabel: deriveLayerTypeLabel(node),
+          typeLabel: getLayerLabel(node),
           depth: deriveLayerDepth(node),
           node: node
         });
@@ -1732,7 +1794,204 @@
     return node.dataset.builderSectionId;
   }
 
+  function resolveEditableComponentNode(target) {
+    if (!target || !previewDocument || !previewDocument.body) {
+      return null;
+    }
+    var current = target.nodeType === 3 ? target.parentElement : target;
+    if (!current || typeof current.closest !== "function") {
+      return null;
+    }
+    var instrumentedAncestor = current.closest(".builder-preview-section-node");
+    if (instrumentedAncestor && isLayerCandidateNode(instrumentedAncestor)) {
+      return instrumentedAncestor;
+    }
+    while (current && current !== previewDocument.body) {
+      if (current instanceof previewDocument.defaultView.HTMLElement && isLayerCandidateNode(current)) {
+        return current;
+      }
+      current = current.parentElement;
+    }
+    return null;
+  }
+
+  function isEditableComponentNode(node) {
+    if (!node || !previewDocument || !(node instanceof previewDocument.defaultView.HTMLElement)) {
+      return false;
+    }
+    if (isNonEditableBuilderNode(node)) {
+      return false;
+    }
+    if (isLayerCandidateNode(node) || getEditableComponentType(node)) {
+      return true;
+    }
+    return false;
+  }
+
+  function isNonEditableBuilderNode(node) {
+    if (!node || typeof node.matches !== "function") {
+      return true;
+    }
+    if (node.matches(NON_EDITABLE_SELECTOR)) {
+      return true;
+    }
+    var text = getNodeIdentityText(node);
+    return /\b(wrapper|inner|container|row|col|grid|track|slide|slider|swiper|pagination|bullet|arrow|control|overlay|helper|utility|spinner|loading|marquee|blocker)\b/.test(text)
+      && !/\b(hero|gallery|product|collection|newsletter|footer|header|contact|faq|image|text|button|section)\b/.test(text);
+  }
+
+  function isLayerCandidateNode(node) {
+    if (!node || isNonEditableBuilderNode(node)) {
+      return false;
+    }
+    var type = getLayerComponentType(node);
+    if (!type) {
+      return false;
+    }
+    if (type === "header" || type === "footer" || type === "hero" || type === "newsletter" || type === "faq" || type === "contact" || type === "product_grid" || type === "gallery") {
+      return true;
+    }
+    if (type === "section") {
+      return !!(node.dataset && node.dataset.cmsSectionId) || !!node.querySelector("h1, h2, h3, p, img, a, button, form, ul, ol");
+    }
+    return false;
+  }
+
+  function getEditableComponentType(node) {
+    if (!node || !node.tagName) {
+      return "";
+    }
+    var tag = node.tagName.toLowerCase();
+    if (tag === "img" || tag === "video" || tag === "iframe" || (node.getAttribute("data-cms-editable") || "") === "media") {
+      return "image";
+    }
+    if (tag === "a" || tag === "button" || node.getAttribute("role") === "button") {
+      return "button";
+    }
+    if (node.getAttribute("data-cms-editable") || /^(h1|h2|h3|h4|h5|h6|p|span|label|strong|em|small)$/i.test(tag)) {
+      return "text";
+    }
+    return getLayerComponentType(node);
+  }
+
+  function getLayerComponentType(node) {
+    if (!node || !node.tagName) {
+      return "";
+    }
+    var tag = node.tagName.toLowerCase();
+    var cmsType = normalizeEditableComponentType(node.getAttribute("data-cms-section-type") || "");
+    if (cmsType) {
+      return cmsType;
+    }
+    if (node.dataset && node.dataset.cmsSectionId) {
+      return normalizeEditableComponentType(node.dataset.cmsSectionId) || "section";
+    }
+    var text = getNodeIdentityText(node);
+    if (tag === "header" || /\b(site-header|navbar|nav|desktop-header|mobile-header|header)\b/.test(text)) {
+      return "header";
+    }
+    if (tag === "footer" || /\b(site-footer|footer)\b/.test(text)) {
+      return "footer";
+    }
+    if (/\b(hero|page-hero|about-hero|ga-hero|luxury-hero)\b/.test(text)) {
+      return "hero";
+    }
+    if (/\b(newsletter|ga-newsletter|news-form)\b/.test(text)) {
+      return "newsletter";
+    }
+    if (/\b(faq|questions)\b/.test(text)) {
+      return "faq";
+    }
+    if (/\b(contact|contact-page|contact-layout|contact-section)\b/.test(text)) {
+      return "contact";
+    }
+    if (/\b(product-grid|products-grid|product_grid|collection|ga-collection|commerce|catalog|boutique)\b/.test(text)) {
+      return "product_grid";
+    }
+    if (/\b(gallery|lookbook|media-gallery)\b/.test(text)) {
+      return "gallery";
+    }
+    if (tag === "section" || tag === "article") {
+      return "section";
+    }
+    return "";
+  }
+
+  function normalizeEditableComponentType(value) {
+    var text = String(value || "").toLowerCase().replace(/[_\s]+/g, "-");
+    if (!text) {
+      return "";
+    }
+    if (text.indexOf("hero") !== -1 || text.indexOf("banner") !== -1) {
+      return "hero";
+    }
+    if (text.indexOf("gallery") !== -1) {
+      return "gallery";
+    }
+    if (text.indexOf("product") !== -1 || text.indexOf("collection") !== -1 || text.indexOf("commerce") !== -1 || text.indexOf("catalog") !== -1) {
+      return "product_grid";
+    }
+    if (text.indexOf("newsletter") !== -1 || text.indexOf("email") !== -1) {
+      return "newsletter";
+    }
+    if (text.indexOf("footer") !== -1) {
+      return "footer";
+    }
+    if (text.indexOf("header") !== -1 || text.indexOf("navbar") !== -1 || text.indexOf("nav") !== -1) {
+      return "header";
+    }
+    if (text.indexOf("contact") !== -1 || text.indexOf("map") !== -1) {
+      return "contact";
+    }
+    if (text.indexOf("faq") !== -1 || text.indexOf("question") !== -1) {
+      return "faq";
+    }
+    if (text.indexOf("image") !== -1 || text.indexOf("media") !== -1 || text.indexOf("video") !== -1) {
+      return "image";
+    }
+    if (text.indexOf("button") !== -1 || text.indexOf("cta") !== -1 || text.indexOf("link") !== -1) {
+      return "button";
+    }
+    if (text.indexOf("text") !== -1 || text.indexOf("heading") !== -1 || text.indexOf("rich") !== -1 || text.indexOf("editorial") !== -1) {
+      return "text";
+    }
+    if (text.indexOf("section") !== -1 || text.indexOf("spacer") !== -1 || text.indexOf("divider") !== -1) {
+      return "section";
+    }
+    return "";
+  }
+
+  function getEditableComponentLabel(node) {
+    var type = getEditableComponentType(node) || "section";
+    return EDITABLE_COMPONENT_LABELS[type] || "Section";
+  }
+
+  function getLayerLabel(node) {
+    var type = getLayerComponentType(node) || "section";
+    return EDITABLE_COMPONENT_LABELS[type] || "Section";
+  }
+
+  function getNodeIdentityText(node) {
+    if (!node) {
+      return "";
+    }
+    return [
+      node.tagName || "",
+      node.id || "",
+      node.className && typeof node.className === "string" ? node.className : "",
+      node.getAttribute ? node.getAttribute("role") || "" : "",
+      node.getAttribute ? node.getAttribute("data-cms-section-type") || "" : "",
+      node.getAttribute ? node.getAttribute("data-cms-section-title") || "" : "",
+      node.dataset && node.dataset.cmsSectionId ? node.dataset.cmsSectionId : "",
+      node.dataset && node.dataset.builderSectionId ? node.dataset.builderSectionId : ""
+    ].join(" ").toLowerCase();
+  }
+
   function deriveLayerTitle(node) {
+    var editableLabel = getEditableComponentLabel(node);
+    if (editableLabel) {
+      return editableLabel;
+    }
     var titleFromData = node.getAttribute("data-cms-section-title");
     if (titleFromData) {
       return titleFromData;
@@ -1783,6 +2042,10 @@
   }
 
   function deriveLayerTypeLabel(node) {
+    var editableLabel = getLayerLabel(node);
+    if (editableLabel) {
+      return editableLabel;
+    }
     var text = ((node.className || "") + " " + (node.id || "") + " " + (node.getAttribute("data-cms-section-type") || "") + " " + node.tagName).toLowerCase();
     if (text.indexOf("announcement") !== -1) {
       return "Announcement bar";
@@ -1968,7 +2231,14 @@
     }
     ensurePreviewStyles();
     bindPreviewSurface();
+    bindPreviewSelectionEvents();
     previewLayers = collectPreviewLayers();
+    Array.prototype.forEach.call(previewDocument.querySelectorAll(".builder-preview-section-node"), function (node) {
+      if (!previewLayers.some(function (layer) { return layer.node === node; })) {
+        node.classList.remove("builder-preview-section-node", "is-builder-hovered", "is-builder-selected", "is-builder-drop-target");
+        node.removeAttribute("draggable");
+      }
+    });
     previewLayers.forEach(function (layer) {
       layer.node.classList.add("builder-preview-section-node");
       layer.node.setAttribute("draggable", "true");
@@ -1986,7 +2256,7 @@
       layer.node.addEventListener("click", function (event) {
         event.preventDefault();
         event.stopPropagation();
-        selectSectionById(layer.sectionId, true);
+        selectComponentFromPreviewEvent(event, layer);
       });
       layer.node.addEventListener("dblclick", function (event) {
         event.preventDefault();
@@ -2013,10 +2283,40 @@
       ".builder-preview-section-node.is-builder-hovered { outline-color: rgba(67, 123, 255, 0.92); box-shadow: 0 0 0 9999px rgba(67, 123, 255, 0.03) inset; }",
       ".builder-preview-section-node.is-builder-selected { outline-color: #d4af37; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18); }",
       ".builder-preview-section-node.is-builder-drop-target { outline-color: rgba(67, 123, 255, 1); box-shadow: 0 0 0 4px rgba(67, 123, 255, 0.18); }",
+      ".builder-preview-section-node .builder-preview-section-node { outline: 0 !important; box-shadow: none !important; }",
       ".builder-preview-inline-editing { outline-color: #d4af37 !important; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2) !important; }",
       "[data-builder-inline-editable='true'] { cursor: text !important; }"
     ].join("");
     previewDocument.head.appendChild(style);
+  }
+
+  function bindPreviewSelectionEvents() {
+    if (!previewDocument || !previewDocument.documentElement || previewDocument.documentElement.dataset.builderSelectionEventsBound === "true") {
+      return;
+    }
+    previewDocument.documentElement.dataset.builderSelectionEventsBound = "true";
+    previewDocument.addEventListener("click", function (event) {
+      var targetNode = resolveEditableComponentNode(event && event.target);
+      if (!targetNode || !isLayerCandidateNode(targetNode)) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      selectComponentFromPreviewEvent(event, getLayerByNode(targetNode));
+    }, true);
+  }
+
+  function selectComponentFromPreviewEvent(event, fallbackLayer) {
+    var targetNode = resolveEditableComponentNode(event && event.target ? event.target : (fallbackLayer ? fallbackLayer.node : null));
+    if (targetNode && isLayerCandidateNode(targetNode)) {
+      selectSectionById(ensureSectionId(targetNode), true);
+      return;
+    }
+    if (fallbackLayer && fallbackLayer.node && isLayerCandidateNode(fallbackLayer.node)) {
+      selectSectionById(ensureSectionId(fallbackLayer.node), true);
+      return;
+    }
+    clearSelectedSection();
   }
 
   function selectSectionById(sectionId, scrollIntoView) {
@@ -2040,9 +2340,9 @@
     if (!selectionToolbar) {
       return;
     }
-    var hasSelection = !!(selectedSection || activeElement);
+    var hasSelection = !!(selectedSection && selectedSection.node && isLayerCandidateNode(selectedSection.node));
     selectionToolbar.hidden = !hasSelection;
-    if (selectedSection && selectedSection.node) {
+    if (hasSelection) {
       updateSelectionToolbarPosition(selectedSection.node);
     }
     Array.prototype.forEach.call(selectionToolbar.querySelectorAll("[data-builder-selection-action]"), function (button) {
@@ -2206,7 +2506,7 @@
 
   function highlightSelectedSection(sectionId, scrollIntoView) {
     previewLayers.forEach(function (layer) {
-      var isSelected = layer.sectionId === sectionId;
+      var isSelected = layer.sectionId === sectionId && layer.node && isLayerCandidateNode(layer.node);
       layer.node.classList.toggle("is-builder-selected", isSelected);
       if (isSelected && scrollIntoView) {
         layer.node.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -2257,6 +2557,24 @@
     } catch (error) {
       return false;
     }
+  }
+
+  function getLayerByNode(node) {
+    if (!node) {
+      return null;
+    }
+    var sectionId = ensureSectionId(node);
+    return previewLayers.find(function (layer) {
+      return layer.node === node || layer.sectionId === sectionId;
+    }) || null;
+  }
+
+  function clearSelectedSection() {
+    selectedSectionIndex = -1;
+    activeElementIndex = -1;
+    highlightSelectedSection("", false);
+    renderLayers();
+    renderInspector();
   }
 
   function createElementFromLayer(layer) {

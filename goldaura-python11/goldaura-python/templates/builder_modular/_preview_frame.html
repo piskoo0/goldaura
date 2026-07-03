@@ -1,0 +1,16 @@
+<div class="builder-preview-viewport" data-builder-preview-viewport>
+  <div class="builder-preview-browser">
+    <div class="builder-preview-browser__topbar">
+      <div class="builder-preview-browser__traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="builder-preview-browser__address" data-builder-preview-address>
+        {{ builder_state.page.preview_url if builder_state.page and builder_state.page.preview_url else 'Live preview unavailable' }}
+      </div>
+      <div class="builder-preview-browser__badge" data-builder-preview-device-label>Desktop</div>
+    </div>
+    <div class="builder-preview-browser__canvas">
+      <div class="builder-preview-device builder-preview-device--desktop" data-builder-preview-device>
+        <iframe title="Website Builder Preview" data-builder-preview-frame loading="eager"></iframe>
+      </div>
+    </div>
+  </div>
+</div>

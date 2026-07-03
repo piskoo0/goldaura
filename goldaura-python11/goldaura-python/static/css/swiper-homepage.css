@@ -1,4 +1,4 @@
-﻿.section { padding-top: 3rem; padding-bottom: 3rem; }
+.section { padding-top: 3rem; padding-bottom: 3rem; }
 .section-head { text-align: left; margin-bottom: 1.8rem; }
 .section-head .eyebrow { display: block; margin-bottom: 0.5rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); }
 .section-head h2 { font-size: clamp(2rem, 2.8vw, 3.4rem); margin: 0; letter-spacing: -0.03em; }
@@ -271,7 +271,7 @@
   }
 }
 
-/* Restore original desktop arrow styles â€” only for desktop widths */
+/* Restore original desktop arrow styles — only for desktop widths */
 @media (min-width: 769px) {
   .swiper-button-next,
   .swiper-button-prev {
@@ -341,8 +341,8 @@
   font-size: 22px !important;
 }
 
-.ga-collection .section-swiper .swiper-button-prev::after { content: 'â€¹' !important; font-size: 20px; color: inherit; }
-.ga-collection .section-swiper .swiper-button-next::after { content: 'â€º' !important; font-size: 20px; color: inherit; }
+.ga-collection .section-swiper .swiper-button-prev::after { content: '‹' !important; font-size: 20px; color: inherit; }
+.ga-collection .section-swiper .swiper-button-next::after { content: '›' !important; font-size: 20px; color: inherit; }
 
 .ga-collection .section-swiper .swiper-button-prev { left: 5px !important; }
 .ga-collection .section-swiper .swiper-button-next { right: 5px !important; }
@@ -356,8 +356,8 @@
   border-color: rgba(0,0,0,0.06) !important;
 }
 
-.ga-collection .section-swiper .swiper-button-prev::after { content: 'â€¹' !important; font-size: 24px; color: #ffffff !important; }
-.ga-collection .section-swiper .swiper-button-next::after { content: 'â€º' !important; font-size: 24px; color: #ffffff !important; }
+.ga-collection .section-swiper .swiper-button-prev::after { content: '‹' !important; font-size: 24px; color: #ffffff !important; }
+.ga-collection .section-swiper .swiper-button-next::after { content: '›' !important; font-size: 24px; color: #ffffff !important; }
 /* Mobile override to hide collection arrows when .ga-collection rules use !important */
 @media (max-width: 768px) {
   .ga-collection .section-swiper .swiper-button-prev,

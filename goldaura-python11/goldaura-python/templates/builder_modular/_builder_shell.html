@@ -1,0 +1,30 @@
+<div class="builder-studio__frame builder-modular__frame">
+  <div class="builder-shell builder-shell--modular" data-builder-shell>
+    {% include "builder_modular/_left_sidebar.html" %}
+
+    <button
+      type="button"
+      class="builder-shell__resizer builder-shell__resizer--left"
+      data-builder-resizer="left"
+      aria-label="Resize left sidebar"
+      aria-controls="builder-modular-sidebar"
+      title="Resize left sidebar"
+    ></button>
+
+    <main class="builder-workspace" data-builder-workspace>
+      {% include "builder_modular/_top_toolbar.html" %}
+      {% include "builder_modular/_canvas_workspace.html" %}
+    </main>
+
+    <button
+      type="button"
+      class="builder-shell__resizer builder-shell__resizer--right"
+      data-builder-resizer="right"
+      aria-label="Resize right inspector"
+      aria-controls="builder-modular-inspector"
+      title="Resize right inspector"
+    ></button>
+
+    {% include "builder_modular/_right_inspector.html" %}
+  </div>
+</div>

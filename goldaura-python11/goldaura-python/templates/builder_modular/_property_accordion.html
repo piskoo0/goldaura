@@ -1,0 +1,7 @@
+<section class="builder-panel-card builder-panel-card--accordion{% if accordion_active %} is-active{% endif %}" data-builder-inspector-accordion="{{ accordion_key }}" aria-expanded="{{ 'true' if accordion_active else 'false' }}">
+  <button type="button" class="builder-panel-card__accordion-toggle" data-builder-inspector-tab="{{ accordion_key }}">
+    <span><h3>{{ accordion_title }}</h3></span>
+    <i class="bi bi-chevron-down"></i>
+  </button>
+  <div class="builder-control-stack builder-panel-card__accordion-body" {{ accordion_target }}></div>
+</section>
