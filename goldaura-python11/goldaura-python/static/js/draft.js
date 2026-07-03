@@ -101,6 +101,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
+  var debouncedSaveByForm = new WeakMap();
+
   function debounce(fn, delay) {
     var timer = null;
     return function () {
@@ -113,10 +115,44 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
+  function getDebouncedSave(form) {
+    if (!debouncedSaveByForm.has(form)) {
+      debouncedSaveByForm.set(form, debounce(function () {
+        sendDraft(form);
+      }, 1000));
+    }
+    return debouncedSaveByForm.get(form);
+  }
+
+  function getDraftActionForm(button) {
+    if (button.form) return button.form;
+    var formId = button.getAttribute("form");
+    if (formId) return document.getElementById(formId);
+    return button.closest("form");
+  }
+
+  function getEditableDraftFields(form) {
+    return getFormFields(form).filter(function (field) {
+      return ["city", "fee", "shipping_city_id", "postal_code"].includes(field.name);
+    });
+  }
+
+  function updateDraftDeletedState(button, shouldDelete) {
+    var form = getDraftActionForm(button);
+    if (!form) return;
+    var deletedField = form.querySelector("[data-deleted-field]");
+    if (!deletedField) return;
+
+    deletedField.value = shouldDelete ? "1" : "0";
+    getEditableDraftFields(form).forEach(function (input) {
+      input.disabled = shouldDelete;
+    });
+    updateDraftStatus(form, "dirty");
+    getDebouncedSave(form)();
+  }
+
   document.querySelectorAll("form[data-draft-save-url]").forEach(function (form) {
-    var debouncedSave = debounce(function () {
-      sendDraft(form);
-    }, 1000);
+    var debouncedSave = getDebouncedSave(form);
 
     var initialSaved = form.dataset.draftSaved === "true";
     updateDraftStatus(form, initialSaved ? "saved" : "none");
@@ -132,41 +168,20 @@ document.addEventListener("DOMContentLoaded", function () {
       field.addEventListener("change", markDirty);
     });
 
-    var deleteButton = form.querySelector("[data-delete-draft]");
+  });
+
+  document.addEventListener("click", function (event) {
+    var deleteButton = event.target.closest("[data-delete-draft]");
     if (deleteButton) {
-      deleteButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        var deletedField = form.querySelector("[data-deleted-field]");
-        if (!deletedField) return;
-        deletedField.value = deletedField.value === "1" ? "0" : "1";
-        var editableFields = form.querySelectorAll("input[name='city'], input[name='fee'], select[name='shipping_city_id'], input[name='postal_code']");
-        if (deletedField.value === "1") {
-          editableFields.forEach(function (input) {
-            input.disabled = true;
-          });
-        } else {
-          editableFields.forEach(function (input) {
-            input.disabled = false;
-          });
-        }
-        updateDraftStatus(form, "dirty");
-        debouncedSave();
-      });
+      event.preventDefault();
+      updateDraftDeletedState(deleteButton, true);
+      return;
     }
 
-    var restoreButton = form.querySelector("[data-restore-draft]");
+    var restoreButton = event.target.closest("[data-restore-draft]");
     if (restoreButton) {
-      restoreButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        var deletedField = form.querySelector("[data-deleted-field]");
-        if (!deletedField) return;
-        deletedField.value = "0";
-        form.querySelectorAll("input[name='city'], input[name='fee'], select[name='shipping_city_id'], input[name='postal_code']").forEach(function (input) {
-          input.disabled = false;
-        });
-        updateDraftStatus(form, "dirty");
-        debouncedSave();
-      });
+      event.preventDefault();
+      updateDraftDeletedState(restoreButton, false);
     }
   });
 
