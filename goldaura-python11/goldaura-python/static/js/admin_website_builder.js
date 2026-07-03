@@ -115,16 +115,16 @@
     left: {
       cssVar: "--builder-left-width",
       storageKey: "goldaura-builder-left-width",
-      defaultWidth: 300,
-      min: 220,
-      max: 420
+      defaultWidth: 280,
+      min: 280,
+      max: 280
     },
     right: {
       cssVar: "--builder-right-width",
       storageKey: "goldaura-builder-right-width",
-      defaultWidth: 360,
-      min: 280,
-      max: 460
+      defaultWidth: 320,
+      min: 300,
+      max: 380
     }
   };
   var shellCenterMinWidth = 480;
@@ -1475,20 +1475,11 @@
     }
     var styles = getDeviceStyles(activeElement);
     var groups = [
-      renderControlGroup("Typography", [
-        renderTextControl("Font size", styles.fontSize || "", "style-fontSize"),
-        renderTextControl("Font weight", styles.fontWeight || "", "style-fontWeight"),
-        renderTextControl("Text align", styles.textAlign || "", "style-textAlign")
-      ]),
       renderControlGroup("Colors", [
         renderTextControl("Text color", styles.color || "", "style-color"),
         renderTextControl("Background", styles.backgroundColor || "", "style-backgroundColor")
       ]),
-      renderControlGroup("Spacing", [
-        renderTextControl("Padding", styles.padding || "", "style-padding"),
-        renderTextControl("Margin", styles.margin || "", "style-margin")
-      ]),
-      renderControlGroup("Buttons and shape", [
+      renderControlGroup("Shape", [
         renderTextControl("Border radius", styles.borderRadius || "", "style-borderRadius")
       ])
     ];
@@ -1595,12 +1586,6 @@
         renderTextControl("Shadow", styles.boxShadow || "", "style-boxShadow")
       ]));
     }
-    if (sectionRecord && isManagedSectionRecord(sectionRecord) && !isCustomHtmlSectionRecord(sectionRecord)) {
-      html.push(renderControlGroup("Section", [
-        renderTextControl("Section title", sectionRecord.title || "", "section-title"),
-        renderTextareaControl("Description", sectionRecord.body || "", "section-body")
-      ]));
-    }
     advancedControls.innerHTML = html.join("");
     bindControlInputs(advancedControls, handleContentInput);
     bindControlInputs(advancedControls, handleStyleInput);
@@ -1659,8 +1644,9 @@
       if (section.getAttribute("data-builder-sidebar-section") !== key) {
         return;
       }
-      var isOpen = section.classList.toggle("is-collapsed");
-      section.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      var shouldCollapse = section.getAttribute("aria-expanded") !== "false";
+      section.classList.toggle("is-collapsed", shouldCollapse);
+      section.setAttribute("aria-expanded", shouldCollapse ? "false" : "true");
     });
   }
 
@@ -1668,14 +1654,13 @@
     if (!item) {
       return;
     }
-    var isActive = item.classList.toggle("is-active");
-    item.setAttribute("aria-expanded", isActive ? "true" : "false");
+    setInspectorTab(item.getAttribute("data-builder-inspector-accordion") || "content");
   }
 
   function syncInspectorAccordionState() {
     Array.prototype.forEach.call(inspectorAccordionItems, function (item) {
       var tabName = item.getAttribute("data-builder-inspector-accordion");
-      var isActive = tabName === currentInspectorTab || (currentInspectorTab === "advanced" && (tabName === "animation" || tabName === "advanced")) || (currentInspectorTab === "content" && tabName === "media") || (currentInspectorTab === "style" && (tabName === "spacing" || tabName === "typography"));
+      var isActive = tabName === currentInspectorTab;
       item.classList.toggle("is-active", isActive);
       item.setAttribute("aria-expanded", isActive ? "true" : "false");
     });
@@ -3586,6 +3571,9 @@
 
   function setInspectorTab(tab) {
     var nextTab = tab || "content";
+    if (["content", "style", "layout", "typography", "animation", "responsive", "advanced"].indexOf(nextTab) === -1) {
+      nextTab = "content";
+    }
     currentInspectorTab = nextTab;
     Array.prototype.forEach.call(inspectorTabs, function (button) {
       var isActive = button.getAttribute("data-builder-inspector-tab") === nextTab;

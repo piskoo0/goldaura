@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function pulseHeart(button) {
     button.classList.add('heart-pulse');
-    window.setTimeout(() => button.classList.remove('heart-pulse'), 250);
+    window.setTimeout(() => button.classList.remove('heart-pulse'), 420);
   }
 
   function syncButtons(productId, favorite) {
